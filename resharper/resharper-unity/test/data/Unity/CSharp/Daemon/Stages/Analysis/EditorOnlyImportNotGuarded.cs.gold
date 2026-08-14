@@ -1,0 +1,15 @@
+﻿|using UnityEditor;|(0)
+using UnityEngine;
+
+public class TestClass : MonoBehaviour
+{
+#if UNITY_EDITOR
+    public void Refresh()
+    {
+        AssetDatabase.Refresh();
+    }
+#endif
+}
+
+---------------------------------------------------------
+(0): ReSharper Suggestion: Namespace 'UnityEditor' is imported without an '#if UNITY_EDITOR' guard

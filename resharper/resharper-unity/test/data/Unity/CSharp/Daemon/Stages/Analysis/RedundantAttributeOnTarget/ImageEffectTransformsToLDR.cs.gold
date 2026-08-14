@@ -1,62 +1,62 @@
 ﻿using System;
 using UnityEngine;
-using UnityEditor;
+|using UnityEditor;|(0)
 
-[assembly: |ImageEffectTransformsToLDR|(0)]
+[assembly: |ImageEffectTransformsToLDR|(1)]
 
-[|ImageEffectTransformsToLDR|(1)]
+[|ImageEffectTransformsToLDR|(2)]
 public class Foo
 {
-    [|ImageEffectTransformsToLDR|(2)]
+    [|ImageEffectTransformsToLDR|(3)]
     public Foo()
     {
     }
 
-    [|ImageEffectTransformsToLDR|(3)]
+    [|ImageEffectTransformsToLDR|(4)]
     public string Field;
 
-    [|ImageEffectTransformsToLDR|(4)]
+    [|ImageEffectTransformsToLDR|(5)]
     public const string ConstField = "Hello world";
 
-    [|ImageEffectTransformsToLDR|(5)]
+    [|ImageEffectTransformsToLDR|(6)]
     public string Property { get; set; }
 
     [ImageEffectTransformsToLDR]
-    [return: |ImageEffectTransformsToLDR|(6)]
-    public string Method<[|ImageEffectTransformsToLDR|(7)] T>([|ImageEffectTransformsToLDR|(8)] int param1)
+    [return: |ImageEffectTransformsToLDR|(7)]
+    public string Method<[|ImageEffectTransformsToLDR|(8)] T>([|ImageEffectTransformsToLDR|(9)] int param1)
     {
         return null;
     }
 
-    [|ImageEffectTransformsToLDR|(9)]
+    [|ImageEffectTransformsToLDR|(10)]
     public event EventHandler MyEvent;
 
-    [field: |ImageEffectTransformsToLDR|(10)]
+    [field: |ImageEffectTransformsToLDR|(11)]
     public event EventHandler MyEvent2;
 }
 
-[|ImageEffectTransformsToLDR|(11)]
+[|ImageEffectTransformsToLDR|(12)]
 public delegate void MyEventHandler(object sender, EventArgs e);
 
-[|ImageEffectTransformsToLDR|(12)]
+[|ImageEffectTransformsToLDR|(13)]
 public struct Bar
 {
 }
 
-[|ImageEffectTransformsToLDR|(13)]
+[|ImageEffectTransformsToLDR|(14)]
 public enum Baz
 {
     One,
     Two
 }
 
-[|ImageEffectTransformsToLDR|(14)]
+[|ImageEffectTransformsToLDR|(15)]
 public interface Quux
 {
 }
 
 ---------------------------------------------------------
-(0): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectTransformsToLDR' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
+(0): ReSharper Suggestion: Namespace 'UnityEditor' is imported without an '#if UNITY_EDITOR' guard
 (1): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectTransformsToLDR' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
 (2): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectTransformsToLDR' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
 (3): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectTransformsToLDR' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
@@ -71,3 +71,4 @@ public interface Quux
 (12): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectTransformsToLDR' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
 (13): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectTransformsToLDR' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
 (14): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectTransformsToLDR' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
+(15): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectTransformsToLDR' is redundant on this declaration type. It is only used when applied to 'Method' declarations.

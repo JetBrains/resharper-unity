@@ -1,25 +1,25 @@
 ﻿using System;
 using UnityEngine;
-using UnityEditor;
+|using UnityEditor;|(0)
 using UnityEditor.Callbacks;
 
-[assembly: |DidReloadScripts|(0)]
+[assembly: |DidReloadScripts|(1)]
 
-[|DidReloadScripts|(1)]
+[|DidReloadScripts|(2)]
 public class Foo
 {
-    [|DidReloadScripts|(2)]
+    [|DidReloadScripts|(3)]
     public Foo()
     {
     }
 
-    [|DidReloadScripts|(3)]
+    [|DidReloadScripts|(4)]
     public string Field;
 
-    [|DidReloadScripts|(4)]
+    [|DidReloadScripts|(5)]
     public const string ConstField = "Hello world";
 
-    [|DidReloadScripts|(5)]
+    [|DidReloadScripts|(6)]
     public string Property { get; set; }
 
     [DidReloadScripts]
@@ -27,41 +27,41 @@ public class Foo
     {
     }
 
-    [return: |DidReloadScripts|(6)]
-    public string Method<[|DidReloadScripts|(7)] T>([|DidReloadScripts|(8)] int param1)
+    [return: |DidReloadScripts|(7)]
+    public string Method<[|DidReloadScripts|(8)] T>([|DidReloadScripts|(9)] int param1)
     {
         return null;
     }
 
-    [|DidReloadScripts|(9)]
+    [|DidReloadScripts|(10)]
     public event EventHandler MyEvent;
 
-    [field: |DidReloadScripts|(10)]
+    [field: |DidReloadScripts|(11)]
     public event EventHandler MyEvent2;
 }
 
-[|DidReloadScripts|(11)]
+[|DidReloadScripts|(12)]
 public delegate void MyEventHandler(object sender, EventArgs e);
 
-[|DidReloadScripts|(12)]
+[|DidReloadScripts|(13)]
 public struct Bar
 {
 }
 
-[|DidReloadScripts|(13)]
+[|DidReloadScripts|(14)]
 public enum Baz
 {
     One,
     Two
 }
 
-[|DidReloadScripts|(14)]
+[|DidReloadScripts|(15)]
 public interface Quux
 {
 }
 
 ---------------------------------------------------------
-(0): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.DidReloadScripts' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
+(0): ReSharper Suggestion: Namespace 'UnityEditor' is imported without an '#if UNITY_EDITOR' guard
 (1): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.DidReloadScripts' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
 (2): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.DidReloadScripts' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
 (3): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.DidReloadScripts' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
@@ -76,3 +76,4 @@ public interface Quux
 (12): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.DidReloadScripts' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
 (13): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.DidReloadScripts' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
 (14): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.DidReloadScripts' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
+(15): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.DidReloadScripts' is redundant on this declaration type. It is only used when applied to 'Method' declarations.

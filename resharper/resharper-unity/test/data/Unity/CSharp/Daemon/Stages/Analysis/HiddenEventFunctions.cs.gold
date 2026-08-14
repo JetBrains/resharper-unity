@@ -1,5 +1,5 @@
 ﻿// ReSharper disable Unity.RedundantEventFunction
-using UnityEditor;
+|using UnityEditor;|(0)
 using UnityEngine;
 
 public class Base : MonoBehaviour
@@ -21,7 +21,7 @@ public class Base : MonoBehaviour
     }
 
     // Not an event function
-	private void OnAudioFilterRead|()|(0)
+	private void OnAudioFilterRead|()|(1)
 	{
 	}
 }
@@ -29,22 +29,22 @@ public class Base : MonoBehaviour
 public class Derived : Base
 {
     // Requires "new" - inspection comes from R# core
-    public void |Start|(1)()
+    public void |Start|(2)()
     {
     }
 
     // Requires "new" - inspection comes from R# core
-    public void |OnEnable|(2)()
+    public void |OnEnable|(3)()
     {
     }
 
     // Requires "new" or "override" - inspection comes from R# core
-    public void |OnDestroy|(3)()
+    public void |OnDestroy|(4)()
     {
     }
 
     // Valid code, but show that it's hiding an event function
-    private void |Awake|(4)()
+    private void |Awake|(5)()
     {
     }
 
@@ -56,8 +56,9 @@ public class Derived : Base
 
 
 ---------------------------------------------------------
-(0): ReSharper Warning: Incorrect method parameters. Expected '(float[] data, int channels)'
-(1): ReSharper Hides: Hides event function from 'Base' class
+(0): ReSharper Suggestion: Namespace 'UnityEditor' is imported without an '#if UNITY_EDITOR' guard
+(1): ReSharper Warning: Incorrect method parameters. Expected '(float[] data, int channels)'
 (2): ReSharper Hides: Hides event function from 'Base' class
 (3): ReSharper Hides: Hides event function from 'Base' class
-(4): ReSharper Hides: Hides Unity event function from 'Base' class
+(4): ReSharper Hides: Hides event function from 'Base' class
+(5): ReSharper Hides: Hides Unity event function from 'Base' class

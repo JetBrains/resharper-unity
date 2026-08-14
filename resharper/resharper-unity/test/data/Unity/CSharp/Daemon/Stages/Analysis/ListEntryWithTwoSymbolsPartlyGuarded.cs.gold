@@ -1,0 +1,21 @@
+﻿#define FEATURE_A
+#define FEATURE_B
+#if FEATURE_A
+|using PlainLib;|(0)
+#endif
+using UnityEngine;
+
+namespace PlainLib
+{
+    public static class PlainGadget
+    {
+        public static void Run() { }
+    }
+}
+
+public class TestClass : MonoBehaviour
+{
+}
+
+---------------------------------------------------------
+(0): ReSharper Suggestion: Namespace 'PlainLib' is imported without an '#if FEATURE_A && FEATURE_B' guard

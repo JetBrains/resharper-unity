@@ -1,20 +1,28 @@
-﻿|using UnityEditor;|(0)
+﻿||using UnityEditor;|(0)|(1)
 using UnityEngine;
 
-public class Foo : |UnityEditor.|(1)AssetPostprocessor
+public class Foo : |UnityEditor.|(2)AssetPostprocessor
 {
-    public |void|(2) OnAssignMaterialModel(Material material, Renderer renderer)
+    public |void|(3) OnAssignMaterialModel(Material material, Renderer renderer)
     {
     }
 }
 
 ------------------------------------------------
-0: Using directive is not required by the code and can be safely removed
+0: Namespace 'UnityEditor' is imported without an '#if UNITY_EDITOR' guard
+QUICKFIXES:
+Guard with '#if UNITY_EDITOR'
+--Guard with '#if UNITY_EDITOR' in file
+--Guard with '#if UNITY_EDITOR' in project
+--Guard with '#if UNITY_EDITOR' in solution
+Guard with '#if UNITY_EDITOR' and remember it for 'UnityEditor'
+Never guard 'UnityEditor'
+1: Using directive is not required by the code and can be safely removed
 QUICKFIXES:
 Remove unused directives in file
 --Remove unused directives in project
 --Remove unused directives in solution
-1: Qualifier is redundant
+2: Qualifier is redundant
 QUICKFIXES:
 Remove redundant qualifier
 --Arrange qualifiers everywhere in file
@@ -23,6 +31,6 @@ Remove redundant qualifier
 Remove redundant code in file
 --Remove redundant code in project
 --Remove redundant code in solution
-2: Incorrect return type. Expected 'Material'
+3: Incorrect return type. Expected 'Material'
 QUICKFIXES:
 Change return type to 'Material'

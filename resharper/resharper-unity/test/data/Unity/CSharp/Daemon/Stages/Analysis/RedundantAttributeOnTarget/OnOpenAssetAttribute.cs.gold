@@ -1,25 +1,25 @@
 ﻿using System;
 using UnityEngine;
-using UnityEditor;
+|using UnityEditor;|(0)
 using UnityEditor.Callbacks;
 
-[assembly: |OnOpenAsset|(0)]
+[assembly: |OnOpenAsset|(1)]
 
-[|OnOpenAsset|(1)]
+[|OnOpenAsset|(2)]
 public class Foo
 {
-    [|OnOpenAsset|(2)]
+    [|OnOpenAsset|(3)]
     public Foo()
     {
     }
 
-    [|OnOpenAsset|(3)]
+    [|OnOpenAsset|(4)]
     public string Field;
 
-    [|OnOpenAsset|(4)]
+    [|OnOpenAsset|(5)]
     public const string ConstField = "Hello world";
 
-    [|OnOpenAsset|(5)]
+    [|OnOpenAsset|(6)]
     public string Property { get; set; }
 
     [OnOpenAsset]
@@ -28,41 +28,41 @@ public class Foo
         return true;
     }
 
-    [return: |OnOpenAsset|(6)]
-    public string Method<[|OnOpenAsset|(7)] T>([|OnOpenAsset|(8)] int param1)
+    [return: |OnOpenAsset|(7)]
+    public string Method<[|OnOpenAsset|(8)] T>([|OnOpenAsset|(9)] int param1)
     {
         return null;
     }
 
-    [|OnOpenAsset|(9)]
+    [|OnOpenAsset|(10)]
     public event EventHandler MyEvent;
 
-    [field: |OnOpenAsset|(10)]
+    [field: |OnOpenAsset|(11)]
     public event EventHandler MyEvent2;
 }
 
-[|OnOpenAsset|(11)]
+[|OnOpenAsset|(12)]
 public delegate void MyEventHandler(object sender, EventArgs e);
 
-[|OnOpenAsset|(12)]
+[|OnOpenAsset|(13)]
 public struct Bar
 {
 }
 
-[|OnOpenAsset|(13)]
+[|OnOpenAsset|(14)]
 public enum Baz
 {
     One,
     Two
 }
 
-[|OnOpenAsset|(14)]
+[|OnOpenAsset|(15)]
 public interface Quux
 {
 }
 
 ---------------------------------------------------------
-(0): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.OnOpenAssetAttribute' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
+(0): ReSharper Suggestion: Namespace 'UnityEditor' is imported without an '#if UNITY_EDITOR' guard
 (1): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.OnOpenAssetAttribute' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
 (2): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.OnOpenAssetAttribute' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
 (3): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.OnOpenAssetAttribute' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
@@ -77,3 +77,4 @@ public interface Quux
 (12): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.OnOpenAssetAttribute' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
 (13): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.OnOpenAssetAttribute' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
 (14): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.OnOpenAssetAttribute' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
+(15): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.OnOpenAssetAttribute' is redundant on this declaration type. It is only used when applied to 'Method' declarations.

@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine;
-using UnityEditor;
+|using UnityEditor;|(0)
 
-[assembly: |SerializeField|(0)]
+[assembly: |SerializeField|(1)]
 
-[|SerializeField|(1)]
+[|SerializeField|(2)]
 public class Foo
 {
-    [|SerializeField|(2)]
+    [|SerializeField|(3)]
     public Foo()
     {
     }
@@ -15,55 +15,55 @@ public class Foo
     [SerializeField] public string Field;
     [SerializeField] private int PrivateField;
 
-    [|SerializeField|(3)]
+    [|SerializeField|(4)]
     public const string ConstField = "Hello world";
 
-    [|SerializeField|(4)]
+    [|SerializeField|(5)]
     [field: SerializeField]
     public string Property { get; set; }
 
     [field: SerializeField]
     public string Property2 { get; private set; }
 
-    [field: |SerializeField|(5)]
+    [field: |SerializeField|(6)]
     public string Property3 { get; }
 
     [field: SerializeField]
     public string Property4 { get; init; }
 
-    [field: |SerializeField|(6)]
+    [field: |SerializeField|(7)]
     public static string Property5 { get; set; }
 
-    [|SerializeField|(7)]
-    [return: |SerializeField|(8)]
-    public string Method<[|SerializeField|(9)] T>([|SerializeField|(10)] int param1)
+    [|SerializeField|(8)]
+    [return: |SerializeField|(9)]
+    public string Method<[|SerializeField|(10)] T>([|SerializeField|(11)] int param1)
     {
         return null;
     }
 
-    [|SerializeField|(11)]
+    [|SerializeField|(12)]
     public event EventHandler MyEvent;
 
     [field: SerializeField]
     public event EventHandler MyEvent2;
 }
 
-[|SerializeField|(12)]
+[|SerializeField|(13)]
 public delegate void MyEventHandler(object sender, EventArgs e);
 
-[|SerializeField|(13)]
+[|SerializeField|(14)]
 public struct Bar
 {
 }
 
-[|SerializeField|(14)]
+[|SerializeField|(15)]
 public enum Baz
 {
     One,
     Two
 }
 
-[|SerializeField|(15)]
+[|SerializeField|(16)]
 public interface Quux
 {
 }
@@ -72,14 +72,14 @@ public interface Quux
 record struct SerializableRecord([field: SerializeField] float radius, [field: SerializeField] float speed);
 
 ---------------------------------------------------------
-(0): ReSharper Dead Code: Attribute 'UnityEngine.SerializeField' is redundant on this declaration type. It is only used when applied to 'Field' declarations.
+(0): ReSharper Suggestion: Namespace 'UnityEditor' is imported without an '#if UNITY_EDITOR' guard
 (1): ReSharper Dead Code: Attribute 'UnityEngine.SerializeField' is redundant on this declaration type. It is only used when applied to 'Field' declarations.
 (2): ReSharper Dead Code: Attribute 'UnityEngine.SerializeField' is redundant on this declaration type. It is only used when applied to 'Field' declarations.
-(3): ReSharper Dead Code: Redundant 'SerializeField' attribute
-(4): ReSharper Dead Code: Attribute 'UnityEngine.SerializeField' is redundant on this declaration type. It is only used when applied to 'Field' declarations.
-(5): ReSharper Dead Code: Redundant 'SerializeField' attribute
+(3): ReSharper Dead Code: Attribute 'UnityEngine.SerializeField' is redundant on this declaration type. It is only used when applied to 'Field' declarations.
+(4): ReSharper Dead Code: Redundant 'SerializeField' attribute
+(5): ReSharper Dead Code: Attribute 'UnityEngine.SerializeField' is redundant on this declaration type. It is only used when applied to 'Field' declarations.
 (6): ReSharper Dead Code: Redundant 'SerializeField' attribute
-(7): ReSharper Dead Code: Attribute 'UnityEngine.SerializeField' is redundant on this declaration type. It is only used when applied to 'Field' declarations.
+(7): ReSharper Dead Code: Redundant 'SerializeField' attribute
 (8): ReSharper Dead Code: Attribute 'UnityEngine.SerializeField' is redundant on this declaration type. It is only used when applied to 'Field' declarations.
 (9): ReSharper Dead Code: Attribute 'UnityEngine.SerializeField' is redundant on this declaration type. It is only used when applied to 'Field' declarations.
 (10): ReSharper Dead Code: Attribute 'UnityEngine.SerializeField' is redundant on this declaration type. It is only used when applied to 'Field' declarations.
@@ -88,3 +88,4 @@ record struct SerializableRecord([field: SerializeField] float radius, [field: S
 (13): ReSharper Dead Code: Attribute 'UnityEngine.SerializeField' is redundant on this declaration type. It is only used when applied to 'Field' declarations.
 (14): ReSharper Dead Code: Attribute 'UnityEngine.SerializeField' is redundant on this declaration type. It is only used when applied to 'Field' declarations.
 (15): ReSharper Dead Code: Attribute 'UnityEngine.SerializeField' is redundant on this declaration type. It is only used when applied to 'Field' declarations.
+(16): ReSharper Dead Code: Attribute 'UnityEngine.SerializeField' is redundant on this declaration type. It is only used when applied to 'Field' declarations.
