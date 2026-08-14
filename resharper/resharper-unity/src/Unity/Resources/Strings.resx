@@ -398,6 +398,48 @@
     <data name="ExpensiveMethodInvocationMessage" xml:space="preserve">
         <value>Expensive method invocation</value>
     </data>
+    <data name="EditorOnlyImportIsNotGuarded" xml:space="preserve">
+        <value>Editor-only namespace is imported without a conditional compilation guard</value>
+    </data>
+    <data name="EditorOnlyImportIsNotGuardedDescription" xml:space="preserve">
+        <value>The imported namespace only exists in the editor, so the 'using' directive does not compile in the player. Guard it with the same conditional compilation directive as its usages.</value>
+    </data>
+    <data name="EditorOnlyImportIsNotGuardedMessage" xml:space="preserve">
+        <value>Namespace '{0}' is imported without an '#if {1}' guard</value>
+    </data>
+    <data name="GuardEditorOnlyImport" xml:space="preserve">
+        <value>Guard with '#if {0}'</value>
+    </data>
+    <data name="AlwaysGuardImport" xml:space="preserve">
+        <value>Guard with '#if {1}' and remember it for '{0}'</value>
+    </data>
+    <data name="NeverGuardImport" xml:space="preserve">
+        <value>Never guard '{0}'</value>
+    </data>
+    <data name="ConditionalCompilation_Header_Text" xml:space="preserve">
+        <value>Conditional compilation</value>
+    </data>
+    <data name="ConditionalImportsOptionPageTitle" xml:space="preserve">
+        <value>Conditional Imports</value>
+    </data>
+    <data name="ScopeANewImportToTheConditionOfItsUsage_BoolOption_Text" xml:space="preserve">
+        <value>Add 'using' directives under the same conditional compilation directives as the usage</value>
+    </data>
+    <data name="AskWhichSymbolANewImportNeeds_BoolOption_Text" xml:space="preserve">
+        <value>Offer to remember which conditional compilation symbol an import needs</value>
+    </data>
+    <data name="GuardTheFollowingImportsWith_Text" xml:space="preserve">
+        <value>Guard the following imports with the conditional compilation symbol they need:</value>
+    </data>
+    <data name="ImportedNamespaceOrType_ColumnHeader_Text" xml:space="preserve">
+        <value>Imported namespace or type</value>
+    </data>
+    <data name="RequiredSymbol_ColumnHeader_Text" xml:space="preserve">
+        <value>Required symbol</value>
+    </data>
+    <data name="AnEmptyRequiredSymbolMeansNeverGuard_Text" xml:space="preserve">
+        <value>An empty symbol means the import is never guarded and never reported.</value>
+    </data>
     <data name="ExpensiveNullComparison" xml:space="preserve">
         <value>Expensive null comparison</value>
     </data>

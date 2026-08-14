@@ -18,14 +18,16 @@ namespace JetBrains.ReSharper.Plugins.Unity.AsmDef.Psi.Caches
 
         private readonly string[] myReferences;
         private readonly AsmDefVersionDefine[] myVersionDefines;
+        private readonly string[] myDefineConstraints;
 
         public AsmDefCacheItem(string name, int declarationOffset, string[] references,
-                               AsmDefVersionDefine[] versionDefines)
+                               AsmDefVersionDefine[] versionDefines, string[] defineConstraints)
         {
             Name = name;
             DeclarationOffset = declarationOffset;
             myReferences = references;
             myVersionDefines = versionDefines;
+            myDefineConstraints = defineConstraints;
         }
 
         public string Name { get; }
@@ -33,11 +35,16 @@ namespace JetBrains.ReSharper.Plugins.Unity.AsmDef.Psi.Caches
         public IEnumerable<string> References => myReferences;
         public IEnumerable<AsmDefVersionDefine> VersionDefines => myVersionDefines;
 
+        // The assembly is only compiled when every one of these expressions is met, so an import from it needs whatever
+        // they require
+        public IReadOnlyList<string> DefineConstraints => myDefineConstraints;
+
         public override string ToString()
         {
             var references = string.Join(", ", myReferences);
             var versionDefines = string.Join(", ", myVersionDefines.Select(d => d.ToString()));
-            return $"{Name}:{DeclarationOffset} references:[{references}] versionDefines:[{versionDefines}]";
+            var defineConstraints = string.Join(", ", myDefineConstraints);
+            return $"{Name}:{DeclarationOffset} references:[{references}] versionDefines:[{versionDefines}] defineConstraints:[{defineConstraints}]";
         }
 
         private static AsmDefCacheItem Read(UnsafeReader reader)
@@ -46,7 +53,8 @@ namespace JetBrains.ReSharper.Plugins.Unity.AsmDef.Psi.Caches
             var declarationOffset = reader.ReadInt();
             var references = UnsafeMarshallers.StringArrayMarshaller.Unmarshal(reader);
             var versionDefines = ourVersionDefinesMarshaller.Unmarshal(reader);
-            return new AsmDefCacheItem(name, declarationOffset, references, versionDefines);
+            var defineConstraints = UnsafeMarshallers.StringArrayMarshaller.Unmarshal(reader);
+            return new AsmDefCacheItem(name, declarationOffset, references, versionDefines, defineConstraints);
         }
 
         private static void Write(UnsafeWriter writer, AsmDefCacheItem value)
@@ -55,6 +63,7 @@ namespace JetBrains.ReSharper.Plugins.Unity.AsmDef.Psi.Caches
             writer.Write(value.DeclarationOffset);
             UnsafeMarshallers.StringArrayMarshaller.Marshal(writer, value.myReferences);
             ourVersionDefinesMarshaller.Marshal(writer, value.myVersionDefines);
+            UnsafeMarshallers.StringArrayMarshaller.Marshal(writer, value.myDefineConstraints);
         }
     }
 

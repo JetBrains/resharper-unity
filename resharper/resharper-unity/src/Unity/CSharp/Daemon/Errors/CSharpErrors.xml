@@ -54,6 +54,10 @@
         <Title resourceName="ExpectedTypeDerivedFromScriptableObject" resourceType="Strings" />
         <Description resourceName="ExpectedTypeDerivedFromScriptableObject3" resourceType="Strings" />
       </Tag>
+      <Tag externalName="EditorOnlyImportNotGuardedWarning.HIGHLIGHTING_ID" default="SUGGESTION">
+        <Title resourceName="EditorOnlyImportIsNotGuarded" resourceType="Strings" />
+        <Description resourceName="EditorOnlyImportIsNotGuardedDescription" resourceType="Strings" />
+      </Tag>
       <Tag externalName="ExplicitTagStringComparisonWarning.HIGHLIGHTING_ID" default="WARNING">
         <Title resourceName="UseCompareTagInsteadOfExplicitStringComparison" resourceType="Strings" />
         <Description resourceName="ExplicitStringComparisonWithGameObjectTagOrComponentTagIsInefficientUseTheCompareTagMethodInstead" resourceType="Strings" />
@@ -360,6 +364,18 @@
     <Parameter type="IReference" name="reference" />
     <Message resourceName="ExpectedTypeDerivedFromUnityEngineScriptableObjectMessage" resourceType="Strings" />
     <Range>Reference.GetDocumentRange()</Range>
+    <Behavour overlapResolvePolicy="WARNING" />
+  </Warning>
+
+  <Warning name="EditorOnlyImportNotGuarded" configurableSeverity="Unity.EditorOnlyImportNotGuarded">
+    <Parameter type="IUsingDirective" name="usingDirective" />
+    <Parameter type="string" name="importedName" />
+    <Parameter type="string" name="requiredSymbol" />
+    <Message resourceName="EditorOnlyImportIsNotGuardedMessage" resourceType="Strings">
+      <Argument>ImportedName</Argument>
+      <Argument>RequiredSymbol</Argument>
+    </Message>
+    <Range>UsingDirective.GetHighlightingRange()</Range>
     <Behavour overlapResolvePolicy="WARNING" />
   </Warning>
 

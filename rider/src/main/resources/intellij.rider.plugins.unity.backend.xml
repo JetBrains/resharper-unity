@@ -131,6 +131,12 @@
                              instance="com.jetbrains.rider.plugins.unity.settings.UnityProfilerOptionsPage"
                              key="configurable.name.unity.profiler"/>
 
+    <applicationConfigurable parentId="preferences.build.unityPlugin"
+                             id="preferences.build.unityPlugin.conditionalImports"
+                             bundle="messages.UnityBundle"
+                             instance="com.jetbrains.rider.plugins.unity.settings.ConditionalImportsOptionPage"
+                             key="configurable.name.conditional.imports"/>
+
     <!-- The kill switch of the whole feature. The default is written twice: here and in UnityForAgentsFeature. -->
     <registryKey key="rider.unity.agents.enabled"
                  defaultValue="true"

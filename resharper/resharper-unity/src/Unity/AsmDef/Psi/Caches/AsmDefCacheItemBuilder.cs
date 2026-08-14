@@ -10,6 +10,7 @@ namespace JetBrains.ReSharper.Plugins.Unity.AsmDef.Psi.Caches
         private readonly int myNameOffset;
         private readonly List<string> myReferences = new();
         private readonly List<AsmDefVersionDefine> myVersionDefines = new();
+        private readonly List<string> myDefineConstraints = new();
 
         public AsmDefCacheItemBuilder(string name, int nameOffset)
         {
@@ -23,7 +24,14 @@ namespace JetBrains.ReSharper.Plugins.Unity.AsmDef.Psi.Caches
                 myReferences.Add(reference);
         }
 
-        public AsmDefCacheItem Build() => new(myName, myNameOffset, myReferences.ToArray(), myVersionDefines.ToArray());
+        public void AddDefineConstraint(string? expression)
+        {
+            if (!string.IsNullOrWhiteSpace(expression))
+                myDefineConstraints.Add(expression!);
+        }
+
+        public AsmDefCacheItem Build() =>
+            new(myName, myNameOffset, myReferences.ToArray(), myVersionDefines.ToArray(), myDefineConstraints.ToArray());
 
         public void AddVersionDefine(string resourceName, string symbol, string expression)
         {

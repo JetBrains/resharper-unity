@@ -54,7 +54,7 @@ namespace JetBrains.ReSharper.Plugins.Unity.AsmDef.Psi.Caches
                 TimeSpan.FromMilliseconds(500));
         }
 
-        public override string Version => "5";
+        public override string Version => "6";
 
         public ISimpleSignal CacheUpdated => myCacheUpdatedGroupingEvent.Outgoing;
 
@@ -117,6 +117,17 @@ namespace JetBrains.ReSharper.Plugins.Unity.AsmDef.Psi.Caches
             return Map!.GetValueSafe(sourceFile)?.VersionDefines ?? EmptyList<AsmDefVersionDefine>.Enumerable;
         }
 
+        // The expressions which have to be met for the assembly to be compiled at all. An import from this assembly is
+        // therefore unavailable wherever they are not met.
+        public IReadOnlyList<string> GetDefineConstraints(string assemblyName)
+        {
+            var sourceFile = GetSourceFileForAssembly(assemblyName);
+            if (sourceFile == null)
+                return EmptyList<string>.Instance;
+
+            return Map!.GetValueSafe(sourceFile)?.DefineConstraints ?? EmptyList<string>.Instance;
+        }
+
         public override object? Build(IPsiSourceFile sourceFile, bool isStartup)
         {
             if (!IsApplicable(sourceFile))
@@ -135,6 +146,10 @@ namespace JetBrains.ReSharper.Plugins.Unity.AsmDef.Psi.Caches
             var referencesProperty = rootObject.GetFirstPropertyValue<IJsonNewArray>("references");
             foreach (var entry in referencesProperty.ValuesAsLiteral())
                 cacheBuilder.AddReference(entry.GetStringValue());
+
+            var defineConstraintsProperty = rootObject.GetFirstPropertyValue<IJsonNewArray>("defineConstraints");
+            foreach (var entry in defineConstraintsProperty.ValuesAsLiteral())
+                cacheBuilder.AddDefineConstraint(entry.GetStringValue());
 
             var versionDefinesProperty = rootObject.GetFirstPropertyValue<IJsonNewArray>("versionDefines");
             foreach (var versionDefine in versionDefinesProperty.ValuesAsObject())
