@@ -10,13 +10,16 @@ import com.jetbrains.rider.plugins.unity.model.frontendBackend.frontendBackendPr
 import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestEnvironment
+import com.jetbrains.rider.test.annotations.TestSettings
 import com.jetbrains.rider.test.annotations.UnityTestSettings
 import com.jetbrains.rider.test.annotations.report.ChecklistItems
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
+import com.jetbrains.rider.test.enums.BuildTool
 import com.jetbrains.rider.test.enums.PlatformType
 import com.jetbrains.rider.test.enums.UnityVersion
+import com.jetbrains.rider.test.enums.sdk.SdkVersion
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
 import com.jetbrains.rider.unity.test.framework.api.frontendBackendModel
@@ -284,3 +287,8 @@ class ProfilerIntegrationUnity63Test: UnityProfilerIntegrationTest()
 @TestEnvironment(platform = [PlatformType.WINDOWS_ALL, PlatformType.MAC_OS_ALL])
 @UnityTestSettings(unityVersion = UnityVersion.V6_5)
 class ProfilerIntegrationUnity65Test: UnityProfilerIntegrationTest()
+
+@TestEnvironment(platform = [PlatformType.WINDOWS_ALL, PlatformType.MAC_OS_ALL])
+@UnityTestSettings(unityVersion = UnityVersion.V7_0)
+@TestSettings(buildTool = BuildTool.AUTODETECT, sdkVersion = SdkVersion.AUTODETECT)
+class ProfilerIntegrationUnity70Test: UnityProfilerIntegrationTest()

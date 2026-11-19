@@ -23,7 +23,7 @@ import com.jetbrains.rider.test.scriptingApi.combine
 import com.jetbrains.rider.test.scriptingApi.copyRecursivelyTo
 import com.jetbrains.rider.test.scriptingApi.createLibraryFolderIfNotExist
 import com.jetbrains.rider.test.scriptingApi.getEngineExecutableInstallationPath
-import com.jetbrains.rider.test.scriptingApi.riderPackageVersion
+import com.jetbrains.rider.test.scriptingApi.getRiderPackageVersion
 import com.jetbrains.rider.test.scriptingApi.setExecutablePermissions
 import com.jetbrains.rider.test.scriptingApi.setRiderPackageVersion
 import com.jetbrains.rider.unity.test.framework.FirewallHelper.addAllowRuleToFirewall
@@ -163,7 +163,7 @@ abstract class UnityPlayerTestBase : BaseTestWithUnitySetup() {
     @BeforeEach
     override fun setUpTestCaseSolution() {
         unityProjectPath = putUnityProjectToTempTestDir(testMethod.solution!!.name)
-        setRiderPackageVersion(unityProjectPath, riderPackageVersion)
+        setRiderPackageVersion(unityProjectPath, getRiderPackageVersion(engineVersion))
         super.setUpTestCaseSolution()
         prepareAssemblies(project, activeSolutionDirectory)
         buildUnityPlayer(unityBackend)

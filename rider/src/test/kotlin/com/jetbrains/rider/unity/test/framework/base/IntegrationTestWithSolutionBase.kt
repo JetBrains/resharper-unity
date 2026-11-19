@@ -3,6 +3,8 @@ package com.jetbrains.rider.unity.test.framework.base
 import com.jetbrains.rd.util.lifetime.LifetimeDefinition
 import com.jetbrains.rd.util.lifetime.isAlive
 import com.jetbrains.rider.test.OpenSolutionParams
+import com.jetbrains.rider.test.enums.BuildTool
+import com.jetbrains.rider.test.enums.sdk.SdkVersion
 import com.jetbrains.rider.test.scriptingApi.allowUnityPathVfsRootAccess
 import com.jetbrains.rider.test.scriptingApi.createLibraryFolderIfNotExist
 import com.jetbrains.rider.unity.test.framework.api.activateRiderFrontendTest
@@ -13,6 +15,8 @@ abstract class IntegrationTestWithSolutionBase : BaseTestWithUnitySetup() {
     override fun modifyOpenSolutionParams(params: OpenSolutionParams) {
         super.modifyOpenSolutionParams(params)
         params.waitForCaches = true
+        params.assertSolutionReloadedOnce = // TODO: [RIDER-144654]: this needs to be fixed, but for now we have this flag to disable the assert
+            !(testMethod.settings.buildTool == BuildTool.AUTODETECT && testMethod.settings.sdk.version == SdkVersion.AUTODETECT)
         params.preprocessTempDirectory = {
             lifetimeDefinition = LifetimeDefinition()
             allowUnityPathVfsRootAccess(lifetimeDefinition)

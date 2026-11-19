@@ -4,6 +4,7 @@ import com.jetbrains.rd.platform.diagnostics.LogTraceScenario
 import com.jetbrains.rider.diagnostics.LogTraceScenarios
 import com.jetbrains.rider.test.enums.EngineVersion
 import com.jetbrains.rider.test.enums.TuanjieVersion
+import com.jetbrains.rider.test.enums.UnityBackend
 import com.jetbrains.rider.test.facades.solution.RiderExistingSolutionApiFacade
 import com.jetbrains.rider.test.facades.solution.SolutionApiFacade
 import com.jetbrains.rider.test.framework.frameworkLogger
@@ -12,7 +13,7 @@ import com.jetbrains.rider.test.framework.testData.TestDataStorage
 import com.jetbrains.rider.test.scriptingApi.absoluteCanonicalPath
 import com.jetbrains.rider.test.scriptingApi.getEngineExecutableInstallationPath
 import com.jetbrains.rider.test.scriptingApi.putUnityProjectToTempTestDir
-import com.jetbrains.rider.test.scriptingApi.riderPackageVersion
+import com.jetbrains.rider.test.scriptingApi.getRiderPackageVersion
 import com.jetbrains.rider.test.scriptingApi.setRiderPackageVersion
 import com.jetbrains.rider.test.scriptingApi.waitForSlnGeneratedByUnity
 import com.jetbrains.rider.test.scriptingApi.withPreparedUnityProjectCache
@@ -32,6 +33,9 @@ abstract class IntegrationTestWithUnityProjectBase : IntegrationTestWithGenerate
       val settings = getUnityTestSettingsAnnotation()
       return settings.tuanjieVersion.takeIf { it != TuanjieVersion.NONE } ?: settings.unityVersion
     }
+
+    protected val unityBackend: UnityBackend
+        get() = getUnityTestSettingsAnnotation().unityBackend
 
     override val traceScenarios: Set<LogTraceScenario>
         get() = super.traceScenarios + LogTraceScenarios.Debugger
@@ -57,7 +61,8 @@ abstract class IntegrationTestWithUnityProjectBase : IntegrationTestWithGenerate
     @BeforeEach
     override fun setUpTestCaseSolution() {
         unityProjectPath = putUnityProjectToTempTestDir(testMethod.solution!!.name, testWorkDirectory, solutionSourceRootDirectory, testDataDirectory)
-        withPreparedUnityProjectCache(unityProjectPath, unityExecutable) {
+        val riderPackageVersion = getRiderPackageVersion(engineVersion)
+        withPreparedUnityProjectCache(unityProjectPath, unityExecutable, riderPackageVersion) {
             setRiderPackageVersion(unityProjectPath, riderPackageVersion)
 
             val attemptsCount = 3

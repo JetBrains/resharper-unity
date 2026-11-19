@@ -17,14 +17,17 @@ import com.jetbrains.rider.test.annotations.RiderTestTimeout
 import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestEnvironment
+import com.jetbrains.rider.test.annotations.TestSettings
 import com.jetbrains.rider.test.annotations.UnityTestSettings
 import com.jetbrains.rider.test.annotations.report.ChecklistItems
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
+import com.jetbrains.rider.test.enums.BuildTool
 import com.jetbrains.rider.test.enums.PlatformType
 import com.jetbrains.rider.test.enums.UnityBackend
 import com.jetbrains.rider.test.enums.UnityVersion
+import com.jetbrains.rider.test.enums.sdk.SdkVersion
 import com.jetbrains.rider.test.framework.flushQueues
 import com.jetbrains.rider.test.framework.frameworkLogger
 import com.jetbrains.rider.test.reporting.SubsystemConstants
@@ -184,10 +187,19 @@ class UnityScriptingBackendDetectionTest {
     inner class TestIL2CPPUnityBuild6_5 : UnityScriptingBackendDetectionTestBase(UnityScriptingBackend.IL2CPP)
 
     @Nested
+    @UnityTestSettings(unityVersion = UnityVersion.V7_0, unityBackend = UnityBackend.Il2CPP)
+    inner class TestIL2CPPUnityBuild7_0 : UnityScriptingBackendDetectionTestBase(UnityScriptingBackend.IL2CPP)
+
+    @Nested
     @UnityTestSettings(unityVersion = UnityVersion.V6_3, unityBackend = UnityBackend.Mono)
     inner class TestMonoUnityBuild6_3 : UnityScriptingBackendDetectionTestBase(UnityScriptingBackend.Mono)
 
     @Nested
     @UnityTestSettings(unityVersion = UnityVersion.V6_5, unityBackend = UnityBackend.Mono)
     inner class TestMonoUnityBuild6_5 : UnityScriptingBackendDetectionTestBase(UnityScriptingBackend.Mono)
+
+    @Nested
+    @UnityTestSettings(unityVersion = UnityVersion.V7_0, unityBackend = UnityBackend.CoreCLR)
+    @TestSettings(buildTool = BuildTool.AUTODETECT, sdkVersion = SdkVersion.AUTODETECT)
+    inner class TestCoreCLRUnityBuild7_0 : UnityScriptingBackendDetectionTestBase(UnityScriptingBackend.CoreCLR)
 }

@@ -5,14 +5,17 @@ import com.jetbrains.rider.test.annotations.RiderTestTimeout
 import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestEnvironment
+import com.jetbrains.rider.test.annotations.TestSettings
 import com.jetbrains.rider.test.annotations.UnityTestSettings
 import com.jetbrains.rider.test.annotations.report.ChecklistItems
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
+import com.jetbrains.rider.test.enums.BuildTool
 import com.jetbrains.rider.test.enums.PlatformType
 import com.jetbrains.rider.test.enums.UnityBackend
 import com.jetbrains.rider.test.enums.UnityVersion
+import com.jetbrains.rider.test.enums.sdk.SdkVersion
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
 import com.jetbrains.rider.test.scriptingApi.dumpFullCurrentData
@@ -116,4 +119,13 @@ class UnityPlayerDebuggerTest {
     @Nested
     @UnityTestSettings(unityVersion = UnityVersion.V6_7, unityBackend = UnityBackend.Il2CPP)
     inner class TestIL2CPPUnityBuild6_7 : UnityPlayerDebuggerTestBase()
+
+    @Nested
+    @UnityTestSettings(unityVersion = UnityVersion.V7_0, unityBackend = UnityBackend.Il2CPP)
+    inner class TestIL2CPPUnityBuild7_0 : UnityPlayerDebuggerTestBase()
+
+    @Nested
+    @UnityTestSettings(unityVersion = UnityVersion.V7_0, unityBackend = UnityBackend.CoreCLR)
+    @TestSettings(buildTool = BuildTool.AUTODETECT, sdkVersion = SdkVersion.AUTODETECT)
+    inner class TestCoreCLRUnityBuild7_0 : UnityPlayerDebuggerTestBase()
 }

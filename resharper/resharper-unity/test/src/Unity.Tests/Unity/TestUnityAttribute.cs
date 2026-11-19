@@ -37,6 +37,7 @@ namespace JetBrains.ReSharper.Plugins.Tests.Unity
         Unity2020_1,
         Unity2022_3,
         Unity6000_6,
+        Unity7000_0,
 
         // General rule: Keep the default version at the latest LTS Unity version
         // If you need a newer/specific version for a specific test, use [TestUnity(UnityVersion.Unity2020_1)], etc.
@@ -158,6 +159,7 @@ namespace JetBrains.ReSharper.Plugins.Tests.Unity
                 UnityVersion.Unity2020_1 => new Version(2020, 1, 0),
                 UnityVersion.Unity2022_3 => new Version(2022, 3, 0),
                 UnityVersion.Unity6000_6 => new Version(6000, 6, 0),
+                UnityVersion.Unity7000_0 => new Version(7000, 0, 0),
                 _ => throw new ArgumentOutOfRangeException(nameof(version), version, null)
             };
         }

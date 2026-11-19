@@ -301,8 +301,9 @@ fun SolutionApiFacade.executeIntegrationTestMethod(methodName: String, assemblyN
 
 fun printEditorLogEntry(stream: PrintStream, logEvent: LogEvent) {
     if (logEvent.type == LogEventType.Message) {
+        // note the regex is for both Mono and CoreCLR formatters
         stream.println("${logEvent.type}, ${logEvent.mode}, ${logEvent.message}\n " +
-                       logEvent.stackTrace.replace(Regex(" \\(at .+\\)"), ""))
+                       logEvent.stackTrace.replace(Regex(" \\(at .+\\)| in .+:line \\d+"), ""))
     }
 }
 

@@ -1,0 +1,7 @@
+Message, Edit, #Test#
+ UnityEngine_CoreModule_ProxyFunctionPointers.UnityEngine_StackTraceUtility_ExtractStackTrace_UnmanagedCallers(ManagedSpanWrapper*, IntPtr)
+UnityEngine.Debug.Log(Object)
+<>c.<.cctor>b__1_0()
+UnityEditor.EditorApplication.Internal_CallUpdateFunctions()
+UnityEditor_CoreModule_ProxyFunctionPointers.UnityEditor_EditorApplication_Internal_CallUpdateFunctions_UnmanagedCallers(IntPtr)
+

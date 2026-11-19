@@ -17,6 +17,7 @@ namespace JetBrains.ReSharper.Plugins.Unity.Core.ProjectModel.Runtime
             {
                 var contentPath = UnityInstallationFinder.GetApplicationContentsPath(appPath);
                 if (UnityBundledSdkLocator.HasBundledSdkWithMsBuild(contentPath))
+                    // TODO [RIDER-144654]: this refresh cause projects to be loaded twice on start
                     solution.GetComponent<ISolutionToolset>().Refresh();
             });
         }

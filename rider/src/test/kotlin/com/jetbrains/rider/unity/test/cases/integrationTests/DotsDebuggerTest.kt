@@ -50,7 +50,7 @@ abstract class DotsDebuggerTest() : IntegrationTestWithUnityProjectBase() {
     private val systemBaseBreakpointLine: Int
         get() {
             val version = engineVersion.version.split('.').map { it.toInt() }
-            val hasEntitiesForEach = !engineVersion.isUnity() || version[0] < 6000 || version.getOrElse(1) { 0 } < 4
+            val hasEntitiesForEach = !engineVersion.isUnity() || version[0] < 6000 || (version[0] == 6000 && version.getOrElse(1) { 0 } < 4)
             return if (hasEntitiesForEach) 24 else 44
         }
     
