@@ -4,6 +4,7 @@ import com.jetbrains.rider.plugins.unity.UnityBundle
 import com.jetbrains.rider.plugins.unity.settings.agents.unityAgentsSetupDoneMessage
 import com.jetbrains.rider.plugins.unity.settings.agents.unityAgentsUpdateSuggestionMessage
 import com.jetbrains.rider.test.annotations.Subsystem
+import com.jetbrains.rider.test.annotations.report.ChecklistItems
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -27,6 +28,7 @@ import java.util.stream.Stream
 @Tag(TeamCityTags.Plugins.Unity.General)
 class UnityAgentsBalloonTextTest {
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `the update balloon of a project open names the version on offer`() {
         val message = unityAgentsUpdateSuggestionMessage(cliVersion = "1.0.0-beta.11", packageVersion = null)
 
@@ -34,6 +36,7 @@ class UnityAgentsBalloonTextTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `a version that carries markup is escaped`() {
         // Both versions are third-party: one is the output of the Unity CLI and one is the channel
         // manifest of the CDN. Both sentences reach a JEditorPane, which renders HTML.
@@ -46,6 +49,7 @@ class UnityAgentsBalloonTextTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `an ordinary version passes through untouched`() {
         val message = unityAgentsUpdateSuggestionMessage(cliVersion = "1.0.0-beta.11", packageVersion = null)
 
@@ -53,6 +57,7 @@ class UnityAgentsBalloonTextTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `the update suggestion escapes a version that carries markup in each variant`() {
         val hostileCli = "1.0.0<img src=x onerror=alert(1)>"
         val hostilePackage = "2.0.0<img src=y onerror=alert(2)>"
@@ -71,6 +76,7 @@ class UnityAgentsBalloonTextTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `the update balloon for a CLI Rider cannot update says where the command is`() {
         val byHand = unityAgentsUpdateSuggestionMessage(cliVersion = "1.0.0-beta.11", packageVersion = null, cliByHand = true)
         val byRider = unityAgentsUpdateSuggestionMessage(cliVersion = "1.0.0-beta.11", packageVersion = null, cliByHand = false)
@@ -81,6 +87,7 @@ class UnityAgentsBalloonTextTest {
 
     @ParameterizedTest
     @MethodSource("setupDoneCases")
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `setup done message rules`(
         installedCli: Boolean,
         installedPackage: Boolean,

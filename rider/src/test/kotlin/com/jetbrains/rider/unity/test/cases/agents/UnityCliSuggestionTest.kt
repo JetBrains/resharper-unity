@@ -27,6 +27,7 @@ import com.jetbrains.rider.plugins.unity.settings.agents.unityCliBalloonOffer
 import com.jetbrains.rider.plugins.unity.settings.agents.unityCliSuggestionActs
 import com.jetbrains.rider.plugins.unity.settings.agents.unityCliSuggestion
 import com.jetbrains.rider.test.annotations.Subsystem
+import com.jetbrains.rider.test.annotations.report.ChecklistItems
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -163,6 +164,7 @@ class UnityCliSuggestionTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Install and update suggestions"])
     fun eachStateProducesItsSuggestion() {
         for ((name, presentation, installDeclined, updateDeclined, expected) in cases) {
             val facts = UnityAgentsSweepFacts(
@@ -180,6 +182,7 @@ class UnityCliSuggestionTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Install and update suggestions"])
     fun `a missing package asks for the install even when the CLI is current`() {
         data class Case(
             val name: String,
@@ -253,6 +256,7 @@ class UnityCliSuggestionTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Install and update suggestions"])
     fun `a missing skill asks for the install when the CLI is current and the package is present`() {
         val current = UnityCliPresentation(
             detected = true,
@@ -275,6 +279,7 @@ class UnityCliSuggestionTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Install and update suggestions"])
     fun `an old Editor that blocks the setup silences the install and keeps the CLI update`() {
         data class Case(
             val name: String,
@@ -321,6 +326,7 @@ class UnityCliSuggestionTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Install and update suggestions"])
     fun `a package update asks for the update`() {
         data class Case(
             val name: String,
@@ -400,6 +406,7 @@ class UnityCliSuggestionTest {
 
     // The page still shows a copy with no update command. A balloon about it would lead nowhere.
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Install and update suggestions"])
     fun `the balloon offer reads a copy with no update command as current`() {
         data class Case(
             val name: String,
@@ -435,6 +442,7 @@ class UnityCliSuggestionTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Install and update suggestions"])
     fun `the sweep reads a copy with no update command as current`() {
         data class Case(
             val name: String,
@@ -479,6 +487,7 @@ class UnityCliSuggestionTest {
 
     /** Fails when [UnityCliSuggestion] gains a value that no case above reaches. */
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Install and update suggestions"])
     fun everySuggestionValueHasACase() {
         assertEquals(
             UnityCliSuggestion.entries.toSet(),
@@ -497,6 +506,7 @@ class UnityCliSuggestionTest {
      * that the display id keys the entry. A shared key would silence both balloons at once.
      */
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Install and update suggestions"])
     fun aDeclineIsWrittenForTheWholeApplication() {
         assertEquals(UnityCliDeclines.INSTALL_DISPLAY_ID, UnityCliDeclines.displayIdOf(UnityCliSuggestion.INSTALL))
         assertEquals(UnityCliDeclines.UPDATE_DISPLAY_ID, UnityCliDeclines.displayIdOf(UnityCliSuggestion.UPDATE))
@@ -529,6 +539,7 @@ class UnityCliSuggestionTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Install and update suggestions"])
     fun `the balloon installs by itself`() {
         assertTrue(
             unityCliSuggestionActs(UnityCliSuggestion.INSTALL, UnityCliPresentation(detected = true), packageUpgradable = false),
@@ -537,6 +548,7 @@ class UnityCliSuggestionTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Install and update suggestions"])
     fun `the balloon updates a copy Rider owns`() {
         for (method in listOf(UnityCliInstallMethod.CDN, UnityCliInstallMethod.HOMEBREW, UnityCliInstallMethod.WINGET)) {
             val presentation = UnityCliPresentation(
@@ -554,6 +566,7 @@ class UnityCliSuggestionTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Install and update suggestions"])
     fun `the balloon offers no update where Rider needs sudo`() {
         // `apt` and `dnf` reach the balloon as UPDATE, through SHOW_UPDATE_COMMAND. Rider does not
         // elevate, so an Update action there would call an update that refuses. The balloon points
@@ -574,6 +587,7 @@ class UnityCliSuggestionTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Install and update suggestions"])
     fun `the update balloon draws Update as its button`() {
         assertEquals(
             listOf(UnityAgentsUpdateAction.UPDATE, UnityAgentsUpdateAction.LEARN_MORE),
@@ -582,6 +596,7 @@ class UnityCliSuggestionTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Install and update suggestions"])
     fun `the update balloon keeps the command link next to Update`() {
         // Three actions fold behind "More" unless the balloon shows the extra one. The order is
         // the order on screen, so the link must come second.
@@ -592,6 +607,7 @@ class UnityCliSuggestionTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Install and update suggestions"])
     fun `a balloon that cannot update has no button`() {
         // The first action of a suggestion balloon is a button. A balloon that only navigates must
         // not draw a link as a button.
@@ -617,6 +633,7 @@ class UnityCliSuggestionTest {
 
     @Test
     @RegistryKey(key = UnityForAgentsFeature.ENABLED_KEY, value = "false")
+    @ChecklistItems(["Unity for Agents/Unity CLI/Install and update suggestions"])
     fun theKillSwitchStopsTheActivityBeforeItDetectsAnything(@TestDisposable disposable: Disposable) {
         val lookups = installRecordingEnvironment(disposable)
 
@@ -628,6 +645,7 @@ class UnityCliSuggestionTest {
     @Test
     @RegistryKey(key = UnityForAgentsFeature.ENABLED_KEY, value = "true")
     @RegistryKey(key = UnityForAgentsFeature.SUGGEST_CLI_INSTALL_KEY, value = "false")
+    @ChecklistItems(["Unity for Agents/Unity CLI/Install and update suggestions"])
     fun theBalloonKeyStopsTheActivityWhileTheFeatureIsOn(@TestDisposable disposable: Disposable) {
         assertTrue(UnityForAgentsFeature.isEnabled(), "the case needs the feature on")
         val lookups = installRecordingEnvironment(disposable)

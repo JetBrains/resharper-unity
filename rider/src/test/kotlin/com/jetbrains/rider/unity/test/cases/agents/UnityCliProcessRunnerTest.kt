@@ -7,6 +7,7 @@ import com.intellij.testFramework.common.timeoutRunBlocking
 import com.intellij.testFramework.junit5.TestApplication
 import com.jetbrains.rider.plugins.unity.settings.agents.UnityCliProcessRunner
 import com.jetbrains.rider.test.annotations.Subsystem
+import com.jetbrains.rider.test.annotations.report.ChecklistItems
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -37,6 +38,7 @@ import kotlin.time.Duration.Companion.seconds
 class UnityCliProcessRunnerTest {
     @Test
     @Timeout(15)
+    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
     fun `stdin is closed, so a candidate that waits on it sees end of file at once`() {
         // `cat` and `more` both read stdin until end of file. An open, silent pipe would leave either
         // one waiting, so the inner timeout below would fire instead of a fast, ordinary exit.
@@ -59,6 +61,7 @@ class UnityCliProcessRunnerTest {
 
     @Test
     @Timeout(25)
+    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
     fun `an untrusted candidate cannot flood Rider with output`() {
         // `yes` and the PowerShell loop below both write far more than the 64 KiB cap, as fast as the
         // machine allows. With no cap, either one would run for the whole inner timeout.

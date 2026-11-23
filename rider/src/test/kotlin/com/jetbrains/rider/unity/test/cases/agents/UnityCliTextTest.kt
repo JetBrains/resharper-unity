@@ -6,6 +6,7 @@ import com.jetbrains.rider.plugins.unity.settings.agents.unityCliNewVersionMessa
 import com.jetbrains.rider.plugins.unity.settings.agents.unityCliUpdateByHandMessage
 import com.jetbrains.rider.plugins.unity.settings.agents.unityCliVersionMessage
 import com.jetbrains.rider.test.annotations.Subsystem
+import com.jetbrains.rider.test.annotations.report.ChecklistItems
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -34,6 +35,7 @@ import java.nio.file.Path
 @Tag(TeamCityTags.Plugins.Unity.General)
 class UnityCliTextTest {
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `the installed version is escaped`() {
         val message = unityCliVersionMessage(HOSTILE_VERSION)
 
@@ -41,6 +43,7 @@ class UnityCliTextTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `an ordinary installed version passes through untouched`() {
         val message = unityCliVersionMessage("1.0.0-beta.11")
 
@@ -48,6 +51,7 @@ class UnityCliTextTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `no local copy reads as a whole phrase and leaks no null`() {
         val message = unityCliVersionMessage(null)
 
@@ -56,6 +60,7 @@ class UnityCliTextTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `the version on offer is escaped`() {
         // The channel manifest of the CDN reports this one, behind a blank check and nothing else.
         val message = unityCliNewVersionMessage(HOSTILE_VERSION)
@@ -64,6 +69,7 @@ class UnityCliTextTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `an ordinary version on offer passes through untouched`() {
         val message = unityCliNewVersionMessage("1.0.0-beta.11")
 
@@ -71,6 +77,7 @@ class UnityCliTextTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `an update with no version named leaks no null`() {
         val message = unityCliNewVersionMessage(null)
 
@@ -79,6 +86,7 @@ class UnityCliTextTest {
 
     @Test
     @DisabledOnOs(OS.WINDOWS, disabledReason = WINDOWS_PATH_HAS_NO_MARKUP)
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `the location of the local copy is escaped`() {
         val text = unityCliLocationText(Path.of("/home/t/<b>games</b>/unity"))
 
@@ -87,6 +95,7 @@ class UnityCliTextTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `the disclosure states what the install does`() {
         val message = unityCliInstallDisclosure(foreignBinaryOnPath = null)
 
@@ -99,6 +108,7 @@ class UnityCliTextTest {
 
     @Test
     @DisabledOnOs(OS.WINDOWS, disabledReason = WINDOWS_PATH_HAS_NO_MARKUP)
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `the binary ahead on the PATH is named and escaped`() {
         val message = unityCliInstallDisclosure(Path.of("/usr/<i>local</i>/bin/unity"))
 
@@ -107,6 +117,7 @@ class UnityCliTextTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `the command to run by hand is escaped`() {
         // The clipboard commands are fixed today, and this row must stay right if that changes.
         val message = unityCliUpdateByHandMessage("apt install <pkg>")
@@ -116,6 +127,7 @@ class UnityCliTextTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `no safe command still reads as a whole sentence`() {
         val message = unityCliUpdateByHandMessage(null)
 

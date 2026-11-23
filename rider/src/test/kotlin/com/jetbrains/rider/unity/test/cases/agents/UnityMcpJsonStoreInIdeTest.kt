@@ -15,6 +15,7 @@ import com.jetbrains.rider.plugins.unity.settings.agents.UnityMcpServerEntry
 import com.jetbrains.rider.plugins.unity.settings.agents.readMcpServersEntry
 import com.jetbrains.rider.plugins.unity.settings.agents.writeUnityMcpJsonStoreInIde
 import com.jetbrains.rider.test.annotations.Subsystem
+import com.jetbrains.rider.test.annotations.report.ChecklistItems
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -48,6 +49,7 @@ class UnityMcpJsonStoreInIdeTest {
     private val entry = UnityMcpServerEntry("/home/tester/.unity/bin/unity", listOf("mcp"), type = "stdio")
 
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
     fun `a configure keeps the unsaved edits of the user and the editor shows the result`() = timeoutRunBlocking {
         val file = solution.resolve(".mcp.json")
         file.writeText("""{"mcpServers": {}}""")
@@ -66,6 +68,7 @@ class UnityMcpJsonStoreInIdeTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
     fun `a removal keeps the unsaved edits of the user and the editor shows the result`() = timeoutRunBlocking {
         val file = solution.resolve(".mcp.json")
         file.writeText("""{"mcpServers": {}}""")
@@ -81,6 +84,7 @@ class UnityMcpJsonStoreInIdeTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
     fun `a save that does not land stops the write and keeps the edits of the user`() = timeoutRunBlocking {
         val file = solution.resolve(".mcp.json")
         val original = """{"mcpServers": {}}"""
@@ -99,6 +103,7 @@ class UnityMcpJsonStoreInIdeTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
     fun `a configure of a store that did not exist makes the file known to the IDE`() = timeoutRunBlocking {
         val file = solution.resolve(".junie").resolve("mcp").resolve("mcp.json")
 

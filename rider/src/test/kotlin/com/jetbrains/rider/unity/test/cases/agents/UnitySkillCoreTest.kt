@@ -9,6 +9,7 @@ import com.jetbrains.rider.plugins.unity.settings.agents.UnitySkillInstall
 import com.jetbrains.rider.plugins.unity.settings.agents.UnitySkillOffer
 import com.jetbrains.rider.plugins.unity.settings.agents.UnitySkillTarget
 import com.jetbrains.rider.test.annotations.Subsystem
+import com.jetbrains.rider.test.annotations.report.ChecklistItems
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -59,6 +60,7 @@ class UnitySkillCoreTest {
     )
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill is installed and refreshed"])
     fun `install ALL writes the skill for codex and claude-code and records SUCCESS once`() = runBlocking {
         val results = mutableListOf<UnityAgentsResult>()
         core.install(solution, UnitySkillTarget.ALL) { results.add(it) }
@@ -72,6 +74,7 @@ class UnitySkillCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill is installed and refreshed"])
     fun `an install replaces the old skill folder and leaves no copy beside it`() = runBlocking {
         val old = solution.resolve(".agents/skills/unity-cli/old.md")
         Files.createDirectories(old.parent)
@@ -85,6 +88,7 @@ class UnitySkillCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill is installed and refreshed"])
     fun `a failed download holds DOWNLOAD, writes nothing, and reports FAILED once`() = runBlocking {
         archive = null
         val results = mutableListOf<UnityAgentsResult>()
@@ -99,6 +103,7 @@ class UnitySkillCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill is installed and refreshed"])
     fun `a failed refresh holds no failure, keeps the installed skill, and reports FAILED once`() = runBlocking {
         core.install(solution, UnitySkillTarget.CODEX)
         archive = null
@@ -113,6 +118,7 @@ class UnitySkillCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill is installed and refreshed"])
     fun `an archive without the unity-cli skill holds NOT_CONFIRMED and writes nothing`() = runBlocking {
         archive = archiveOf("skills-main/" to "", "skills-main/skills/other/SKILL.md" to "other")
 
@@ -126,6 +132,7 @@ class UnitySkillCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill is installed and refreshed"])
     fun `bytes that are not a zip archive hold NOT_CONFIRMED`() = runBlocking {
         archive = "not a zip archive".toByteArray()
 
@@ -138,6 +145,7 @@ class UnitySkillCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill is installed and refreshed"])
     fun `install deletes the disabled copy of the installed skill`() = runBlocking {
         val disabled = solution.resolve(".agents/skills.disabled/unity-cli")
         val deleted = mutableListOf<Path>()
@@ -151,6 +159,7 @@ class UnitySkillCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill is installed and refreshed"])
     fun `a failed install keeps the disabled copy of the skill`() = runBlocking {
         archive = archiveOf("skills-main/" to "")
         val deleted = mutableListOf<Path>()
@@ -161,6 +170,7 @@ class UnitySkillCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill is installed and refreshed"])
     fun `a second install call while one runs reports nothing`() = runBlocking {
         val started = CompletableDeferred<Unit>()
         val release = CompletableDeferred<Unit>()
@@ -183,6 +193,7 @@ class UnitySkillCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill is installed and refreshed"])
     fun `read with gate READY lists the project skill after an install`() = runBlocking {
         core.install(solution, UnitySkillTarget.CODEX)
 
@@ -196,6 +207,7 @@ class UnitySkillCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill is installed and refreshed"])
     fun `read with gate NO_CLI gives null installs`() = runBlocking {
         core.install(solution, UnitySkillTarget.CODEX)
 
@@ -206,6 +218,7 @@ class UnitySkillCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill is installed and refreshed"])
     fun `clearFailure clears a held failure`() = runBlocking {
         archive = null
         core.install(solution, UnitySkillTarget.CODEX)
@@ -220,6 +233,7 @@ class UnitySkillCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill is installed and refreshed"])
     fun `a failed install for CLAUDE_CODE holds the target for Try Again`() = runBlocking {
         archive = null
 
@@ -231,6 +245,7 @@ class UnitySkillCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill is installed and refreshed"])
     fun `a failed install for ALL holds ALL as the target for Try Again`() = runBlocking {
         archive = null
 
@@ -241,6 +256,7 @@ class UnitySkillCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill is installed and refreshed"])
     fun `a failed refresh holds no failure and no failed target`() = runBlocking {
         core.install(solution, UnitySkillTarget.CODEX)
         archive = null
@@ -253,6 +269,7 @@ class UnitySkillCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill is installed and refreshed"])
     fun `clearFailure clears a held failure and its target`() = runBlocking {
         archive = null
         core.install(solution, UnitySkillTarget.CLAUDE_CODE)
@@ -267,6 +284,7 @@ class UnitySkillCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill is installed and refreshed"])
     fun `a later install that works clears the failure and its target`() = runBlocking {
         val good = archive
         archive = null
@@ -282,11 +300,13 @@ class UnitySkillCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill is installed and refreshed"])
     fun `installedClients is empty when no client has the skill`() = runBlocking {
         assertEquals(emptyList<UnitySkillClient>(), core.installedClients(solution))
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill is installed and refreshed"])
     fun `installedClients lists the client that has the skill`() = runBlocking {
         writeSkill(".claude/skills/unity-cli")
 
@@ -294,6 +314,7 @@ class UnitySkillCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill is installed and refreshed"])
     fun `installedClients lists both clients when both have the skill`() = runBlocking {
         writeSkill(".agents/skills/unity-cli")
         writeSkill(".claude/skills/unity-cli")
@@ -302,6 +323,7 @@ class UnitySkillCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill is installed and refreshed"])
     fun `installedClients ignores the skill in the VS Code folder`() = runBlocking {
         writeSkill(".github/skills/unity-cli")
 
@@ -309,6 +331,7 @@ class UnitySkillCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill is installed and refreshed"])
     fun `a refresh for the installed clients writes only the Claude Code folder and replaces its old content`() = runBlocking {
         writeSkill(".claude/skills/unity-cli")
         val old = solution.resolve(".claude/skills/unity-cli/old.md")

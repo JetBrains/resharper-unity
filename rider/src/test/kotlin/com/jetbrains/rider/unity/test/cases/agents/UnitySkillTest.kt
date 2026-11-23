@@ -19,6 +19,7 @@ import com.jetbrains.rider.plugins.unity.settings.agents.unitySkillInstalls
 import com.jetbrains.rider.plugins.unity.settings.agents.unitySkillOpenTargets
 import com.jetbrains.rider.plugins.unity.settings.agents.unitySkillPlacesMessage
 import com.jetbrains.rider.test.annotations.Subsystem
+import com.jetbrains.rider.test.annotations.report.ChecklistItems
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -40,6 +41,7 @@ class UnitySkillTest {
     private val userHome: Path = Path.of("/home/dev")
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `deleteUnitySkill deletes the disabled directory when it becomes empty`(@TempDir tempDir: Path) {
         val disabled = Files.createDirectories(tempDir.resolve(".agents/skills.disabled/unity-cli"))
         Files.writeString(disabled.resolve("SKILL.md"), "skill")
@@ -50,6 +52,7 @@ class UnitySkillTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `deleteUnitySkill keeps the disabled directory that holds other skills`(@TempDir tempDir: Path) {
         val disabled = Files.createDirectories(tempDir.resolve(".agents/skills.disabled/unity-cli"))
         Files.writeString(disabled.resolve("SKILL.md"), "skill")
@@ -62,6 +65,7 @@ class UnitySkillTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `unitySkillInstalls finds the six skill folders with their client and scope`() {
         val files = setOf(
             solution.resolve(".agents/skills/unity-cli/SKILL.md"),
@@ -86,6 +90,7 @@ class UnitySkillTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `unitySkillInstalls skips a folder without SKILL md and another skill name`() {
         val files = setOf(
             solution.resolve(".claude/skills/unity-cli/references/a.md"),
@@ -96,23 +101,27 @@ class UnitySkillTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `unitySkillInstalls gives an empty list for an empty tree`() {
         assertEquals(emptyList<UnitySkillInstall>(), unitySkillInstalls(solution, userHome, isFile = { false }))
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `unitySkillDirectory gives the unity-cli folder of each client in the solution`() {
         assertEquals(solution.resolve(".agents/skills/unity-cli"), unitySkillDirectory(UnitySkillClient.CODEX, solution))
         assertEquals(solution.resolve(".claude/skills/unity-cli"), unitySkillDirectory(UnitySkillClient.CLAUDE_CODE, solution))
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `offer rule 1 - installing produces BUSY`() {
         val presentation = UnitySkillPresentation(installing = true)
         assertEquals(UnitySkillOffer.BUSY, presentation.offer)
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `offer rule 2 - gate NO_PROJECT or NOT_TRUSTED produces GATED`() {
         val noProject = UnitySkillPresentation(gate = UnityMcpSectionState.NO_PROJECT)
         assertEquals(UnitySkillOffer.GATED, noProject.offer)
@@ -122,6 +131,7 @@ class UnitySkillTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `offer rule 3 - installs not null and not empty produces INSTALLED`() {
         val presentation = UnitySkillPresentation(
             gate = UnityMcpSectionState.READY,
@@ -131,6 +141,7 @@ class UnitySkillTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `failure with installs produces FAILED`() {
         val presentation = UnitySkillPresentation(
             gate = UnityMcpSectionState.READY,
@@ -141,6 +152,7 @@ class UnitySkillTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `offer rule 4 - gate NO_CLI produces GATED even with failure`() {
         val presentation = UnitySkillPresentation(gate = UnityMcpSectionState.NO_CLI, installs = emptyList())
         assertEquals(UnitySkillOffer.GATED, presentation.offer)
@@ -153,6 +165,7 @@ class UnitySkillTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `offer rule 5 - gate CHECKING produces FAILED if failure != null else CHECKING`() {
         val checking = UnitySkillPresentation(gate = UnityMcpSectionState.CHECKING, installs = emptyList())
         assertEquals(UnitySkillOffer.CHECKING, checking.offer)
@@ -166,6 +179,7 @@ class UnitySkillTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `offer rule 6 - gate READY evaluates failure, installs, and packageInstalled`() {
         val failed = UnitySkillPresentation(
             gate = UnityMcpSectionState.READY,
@@ -195,6 +209,7 @@ class UnitySkillTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `unitySkillPlacesMessage formats distinct locations and escapes markup`() {
         val path1 = Path.of("/projects/game/.agents/skills/unity-cli")
         val path2 = Path.of("/Users/dev/.agents/skills/unity-cli")
@@ -220,6 +235,7 @@ class UnitySkillTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `unitySkillPlacesMessage names every agent that reads the project skill folder`() {
         val agentsPath = Path.of("/projects/game/.agents/skills/unity-cli")
         val claudePath = Path.of("/projects/game/.claude/skills/unity-cli")
@@ -234,6 +250,7 @@ class UnitySkillTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `unitySkillPlacesMessage is null when every agent reads the project skill`() {
         val installs = listOf(
             UnitySkillInstall("codex", local = true, Path.of("/projects/game/.agents/skills/unity-cli")),
@@ -243,6 +260,7 @@ class UnitySkillTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `unityAgentsSetupPrompt names only the missing steps`() {
         assertEquals(
             UnityBundle.message("unity.agents.setup.suggest.title") to
@@ -282,6 +300,7 @@ class UnitySkillTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `unityAgentsMissingSteps lists the steps that the setup balloon offers`() {
         assertEquals(
             listOf(UnityAgentsSetupStep.CLI, UnityAgentsSetupStep.CLI_SKILL),
@@ -310,6 +329,7 @@ class UnitySkillTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `unitySkillGateMessage asks only for the steps that are missing`() {
         assertEquals(
             UnityBundle.message("unity.agents.skills.needs.setup"),
@@ -328,6 +348,7 @@ class UnitySkillTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `unitySkillGateMessage names the old Editor when it blocks the package`() {
         val oldEditor = UnityOldEditor("6000.0", "2022.3.62f1")
         val oldEditorText = UnityBundle.message("unity.agents.old.editor.gate", "6000.0", "2022.3.62f1")
@@ -347,6 +368,7 @@ class UnitySkillTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `unitySkillOpenTargets returns all targets when there are no installs`() {
         assertEquals(
             listOf(UnitySkillTarget.CODEX, UnitySkillTarget.CLAUDE_CODE, UnitySkillTarget.COPILOT, UnitySkillTarget.JUNIE),
@@ -355,6 +377,7 @@ class UnitySkillTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `unitySkillOpenTargets returns empty list when local codex and local claude-code are installed`() {
         val path = Path.of("/projects/game/.agents/skills/unity-cli")
         val installs = listOf(
@@ -365,6 +388,7 @@ class UnitySkillTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `unitySkillOpenTargets returns CODEX and JUNIE when local claude-code alone is installed`() {
         val path = Path.of("/projects/game/.agents/skills/unity-cli")
         val installs = listOf(
@@ -374,6 +398,7 @@ class UnitySkillTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `unitySkillOpenTargets returns all four when global codex alone is installed`() {
         val path = Path.of("/Users/dev/.agents/skills/unity-cli")
         val installs = listOf(
@@ -386,6 +411,7 @@ class UnitySkillTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `unitySkillOpenTargets returns CLAUDE_CODE when local codex alone is installed`() {
         val path = Path.of("/projects/game/.agents/skills/unity-cli")
         val installs = listOf(
@@ -395,6 +421,7 @@ class UnitySkillTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Installed skills are found and deleted"])
     fun `unitySkillOpenTargets returns CODEX CLAUDE_CODE and JUNIE when local vscode alone is installed`() {
         val path = Path.of("/projects/game/.github/skills/unity-cli")
         val installs = listOf(

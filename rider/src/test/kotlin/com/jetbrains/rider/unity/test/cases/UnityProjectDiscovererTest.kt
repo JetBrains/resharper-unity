@@ -77,7 +77,7 @@ class UnityProjectDiscovererTest : PerTestSettingsTestBase() {
     }
 
     @Test // changeView should not NPE when ProjectView setupImpl hasn't been called
-    @ChecklistItems(["Unity project detection / first open with missing tool window"])
+    @ChecklistItems(["Unity project detection/First open with missing tool window"])
     fun testChangeViewDoesNotNpeWhenToolWindowMissing() {
         withSolution(SOLUTION, facadeWithPaneButNoToolWindow(), OpenSolutionParams(),
             testWorkDirectory, solutionSourceRootDirectory) {
@@ -87,7 +87,7 @@ class UnityProjectDiscovererTest : PerTestSettingsTestBase() {
     }
 
     @Test // changeView switches to UnityExplorer on first open
-    @ChecklistItems(["Unity project detection / first open switches to UnityExplorer"])
+    @ChecklistItems(["Unity project detection/First open switches to UnityExplorer"])
     fun testChangeViewSwitchesToUnityExplorerOnFirstOpen() {
         withSolution(SOLUTION, facadeWithFullProjectView(), OpenSolutionParams(),
             testWorkDirectory, solutionSourceRootDirectory) {
@@ -98,7 +98,7 @@ class UnityProjectDiscovererTest : PerTestSettingsTestBase() {
     }
 
     @Test // deferred path adds UnityExplorer pane when no panes are loaded on startup
-    @ChecklistItems(["Unity project detection / deferred pane addition when ProjectView not initialized"])
+    @ChecklistItems(["Unity project detection/Deferred pane addition when ProjectView not initialized"])
     fun testDeferredPathAddsPaneWhenProjectViewNotInitialized() {
         UnityProjectDiscoverer.isSupportedInHeadlessEnv = true
         try {
@@ -128,7 +128,7 @@ class UnityProjectDiscovererTest : PerTestSettingsTestBase() {
     }
 
     @Test // deferred view switch resumes when tool window becomes available
-    @ChecklistItems(["Unity project detection / deferred view switch on toolWindowShown"])
+    @ChecklistItems(["Unity project detection/Deferred view switch on toolWindowShown"])
     fun testDeferredViewSwitchWaitsForToolWindow() {
         UnityProjectDiscoverer.isSupportedInHeadlessEnv = true
         try {

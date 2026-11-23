@@ -6,6 +6,7 @@ import com.jetbrains.rider.plugins.unity.settings.agents.UnityCliOffer
 import com.jetbrains.rider.plugins.unity.settings.agents.UnityCliOperation
 import com.jetbrains.rider.plugins.unity.settings.agents.UnityCliPresentation
 import com.jetbrains.rider.test.annotations.Subsystem
+import com.jetbrains.rider.test.annotations.report.ChecklistItems
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -200,6 +201,7 @@ class UnityCliPresentationTest {
     )
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Install and update suggestions"])
     fun eachStateProducesItsOffer() {
         for ((name, presentation, expected) in cases) {
             assertEquals(expected, presentation.offer, name)
@@ -213,11 +215,13 @@ class UnityCliPresentationTest {
      * this test is the only thing that reaches them.
      */
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Install and update suggestions"])
     fun everyOfferValueHasACase() {
         assertEquals(UnityCliOffer.entries.toSet(), cases.map { it.expected }.toSet(), "every offer needs one case")
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Install and update suggestions"])
     fun riderRunsTheUpdateOnlyForTheMethodsItOwns() {
         val expected = mapOf(
             UnityCliInstallMethod.CDN to true,

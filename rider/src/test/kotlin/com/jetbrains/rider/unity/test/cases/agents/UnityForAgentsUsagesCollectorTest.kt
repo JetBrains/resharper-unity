@@ -5,6 +5,7 @@ import com.intellij.internal.statistic.eventLog.events.scheme.GroupDescriptor
 import com.intellij.internal.statistic.eventLog.events.scheme.PluginSchemeDescriptor
 import com.jetbrains.rider.plugins.unity.settings.agents.UnityForAgentsUsagesCollector
 import com.jetbrains.rider.test.annotations.Subsystem
+import com.jetbrains.rider.test.annotations.report.ChecklistItems
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -26,6 +27,7 @@ import org.junit.jupiter.api.Test
 @Tag(TeamCityTags.Plugins.Unity.General)
 class UnityForAgentsUsagesCollectorTest {
     @Test
+    @ChecklistItems(["Unity for Agents/Usage statistics"])
     fun `the group keeps its id and its version`() {
         val group = buildScheme()
 
@@ -34,6 +36,7 @@ class UnityForAgentsUsagesCollectorTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Usage statistics"])
     fun `every event reports the fields and the values of the contract`() {
         val source = setOf("{enum:NOTIFICATION|SETTINGS|AGENT_WIDGET}")
         val result = setOf("{enum:SUCCESS|FAILED}")
@@ -64,6 +67,7 @@ class UnityForAgentsUsagesCollectorTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Usage statistics"])
     fun `every field carries a description for the scheme`() {
         val fieldsWithoutDescription = buildScheme().schema.flatMap { event ->
             event.fields.filter { it.description.isNullOrBlank() }.map { "${event.event}.${it.path}" }

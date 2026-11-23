@@ -14,6 +14,7 @@ import com.jetbrains.rider.plugins.unity.settings.agents.UnityPipelineRegistry
 import com.jetbrains.rider.plugins.unity.settings.agents.UnityPipelineRelease
 import com.jetbrains.rider.plugins.unity.settings.agents.unityManifestPath
 import com.jetbrains.rider.test.annotations.Subsystem
+import com.jetbrains.rider.test.annotations.report.ChecklistItems
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -78,6 +79,7 @@ class UnityPipelineCoreTest {
     )
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `the latest version is read once and served from the cache for the same registry`() = runBlocking {
         val presentation1 = core.read(UnityMcpSectionState.READY, solution)
         val presentation2 = core.read(UnityMcpSectionState.READY, solution)
@@ -87,12 +89,14 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `the first read asks the registry of Unity`() = runBlocking {
         core.read(UnityMcpSectionState.READY, solution)
         assertEquals(listOf("https://packages.unity.com/com.unity.pipeline"), fetchedUrls)
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `a manifest with another registry reads the latest version again`() = runBlocking {
         core.read(UnityMcpSectionState.READY, solution)
         assertEquals(1, fetchedUrls.size)
@@ -103,6 +107,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `the cache expires after six hours`() = runBlocking {
         core.read(UnityMcpSectionState.READY, solution)
         assertEquals(1, fetchedUrls.size)
@@ -115,6 +120,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `a failed registry read caches null for five minutes only`() = runBlocking {
         latestAnswer = null
         val presentation1 = core.read(UnityMcpSectionState.READY, solution)
@@ -131,6 +137,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `forgetting the latest version reads the registry on the next read`() = runBlocking {
         core.read(UnityMcpSectionState.READY, solution)
         assertEquals(1, fetchedUrls.size)
@@ -140,6 +147,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `a read with the gate NO_CLI fetches nothing and answers the manifest`() = runBlocking {
         manifest = UnityPipelineManifest(version = "0.8.0-exp.1")
         val presentation = core.read(UnityMcpSectionState.NO_CLI, solution)
@@ -151,6 +159,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `a second install call while one runs returns false`() = runBlocking {
         val gate = holdRegistryRead()
         val first = async { core.install(solution) }
@@ -164,6 +173,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `ensureInstalled waits for install and answers ready without running twice`() = runBlocking {
         val gate = holdRegistryRead()
         val installJob = async { core.install(solution) }
@@ -179,6 +189,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `ensureInstalled declines absent package without agreement and writes nothing`() = runBlocking {
         manifest = UnityPipelineManifest(version = null)
         val outcome1 = core.ensureInstalled(agreed = false, solution)
@@ -197,6 +208,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `a write that fails holds MANIFEST_WRITE`() = runBlocking {
         writeSucceeds = false
         val installed = core.install(solution)
@@ -208,6 +220,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `a write that the manifest does not show holds NOT_CONFIRMED`() = runBlocking {
         manifestFollowsWrite = false
         val installed = core.install(solution)
@@ -218,6 +231,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `a failed install is held until clearFailure is called`() = runBlocking {
         writeSucceeds = false
         val installed = core.install(solution)
@@ -234,6 +248,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `an install by Auto-Configure clears the failure of an earlier button install`() = runBlocking {
         writeSucceeds = false
         val installed = core.install(solution)
@@ -249,6 +264,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `an install reads the registry again after a cached failure`() = runBlocking {
         latestAnswer = null
         core.read(UnityMcpSectionState.READY, solution)
@@ -263,6 +279,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `upgrade of an absent package writes nothing and holds NOT_CONFIRMED`() = runBlocking {
         manifest = UnityPipelineManifest(version = null)
         val upgraded = core.upgrade(solution)
@@ -275,6 +292,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `upgrade without a known latest version writes nothing and holds REGISTRY_UNREACHABLE`() = runBlocking {
         manifest = UnityPipelineManifest(version = "0.7.0-exp.1")
         latestAnswer = null
@@ -289,6 +307,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `an upgrade without the network holds REGISTRY_UNREACHABLE until clearFailure is called`() = runBlocking {
         manifest = UnityPipelineManifest(version = "0.7.0-exp.1")
         latestAnswer = null
@@ -302,6 +321,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `an install that lands reports SUCCESS`() = runBlocking {
         val results = mutableListOf<UnityAgentsResult>()
         core.install(solution) { results.add(it) }
@@ -309,6 +329,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `an install whose write fails reports FAILED`() = runBlocking {
         writeSucceeds = false
         val results = mutableListOf<UnityAgentsResult>()
@@ -317,6 +338,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `an install of a present package writes nothing and reports nothing`() = runBlocking {
         manifest = UnityPipelineManifest(version = "0.8.0-exp.1")
         val results = mutableListOf<UnityAgentsResult>()
@@ -326,6 +348,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `a second install call while one runs reports nothing`() = runBlocking {
         val gate = holdRegistryRead()
         val firstResults = mutableListOf<UnityAgentsResult>()
@@ -340,6 +363,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `an upgrade installs the cached latest version and reports SUCCESS`() = runBlocking {
         manifest = UnityPipelineManifest(version = "0.7.0-exp.1")
         core.read(UnityMcpSectionState.READY, solution)
@@ -351,6 +375,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `an upgrade of an absent package reports FAILED`() = runBlocking {
         manifest = UnityPipelineManifest(version = null)
         val results = mutableListOf<UnityAgentsResult>()
@@ -359,6 +384,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `ensureInstalled reports the install it runs and nothing for a present package`() = runBlocking {
         val results = mutableListOf<UnityAgentsResult>()
         core.ensureInstalled(agreed = true, solution) { results.add(it) }
@@ -369,6 +395,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `ensureInstalled reports nothing when the user declines the package`() = runBlocking {
         val results = mutableListOf<UnityAgentsResult>()
         core.ensureInstalled(agreed = false, solution) { results.add(it) }
@@ -376,6 +403,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `ensureInstalled with a write that fails gives PACKAGE_INSTALL`() = runBlocking {
         writeSucceeds = false
         val results = mutableListOf<UnityAgentsResult>()
@@ -385,6 +413,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `an install for an Editor older than the package writes nothing and holds EDITOR_TOO_OLD`() = runBlocking {
         editorVersion = "2022.3.62f1"
         val installed = core.install(solution)
@@ -397,6 +426,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `an upgrade for an Editor older than the package writes nothing and holds EDITOR_TOO_OLD`() = runBlocking {
         manifest = UnityPipelineManifest(version = "0.7.0-exp.1")
         editorVersion = "2022.3.62f1"
@@ -411,6 +441,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `ensureInstalled for an Editor older than the package writes nothing and gives PACKAGE_INSTALL`() = runBlocking {
         editorVersion = "2022.3.62f1"
         val outcome = core.ensureInstalled(agreed = true, solution)
@@ -419,6 +450,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `a release without a minimum Editor installs for an Editor of any version`() = runBlocking {
         editorVersion = "2022.3.62f1"
         minimumAnswer = null
@@ -429,6 +461,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `a read with the gate NO_CLI fetches nothing and gives the fallback minimum and the Editor version`() = runBlocking {
         val presentation = core.read(UnityMcpSectionState.NO_CLI, solution)
         assertEquals(0, fetchedUrls.size)
@@ -437,6 +470,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `a read with the gate READY gives the minimum of the release`() = runBlocking {
         minimumAnswer = "2023.2"
         val presentation = core.read(UnityMcpSectionState.READY, solution)
@@ -445,6 +479,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `an Editor that supports only the older release installs that release`() = runBlocking {
         registryAnswer = twoVersionRegistry
         editorVersion = "6000.0.40f1"
@@ -456,6 +491,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `an upgrade offers the older release that the Editor supports, and installs it`() = runBlocking {
         registryAnswer = twoVersionRegistry
         editorVersion = "6000.0.40f1"
@@ -468,6 +504,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `an Editor that no release supports blocks the package, and the install holds EDITOR_TOO_OLD`() = runBlocking {
         registryAnswer = twoVersionRegistry
         editorVersion = "2022.3.62f1"
@@ -480,6 +517,7 @@ class UnityPipelineCoreTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Unity package version is read from the registry"])
     fun `an Editor that supports the newest release installs the newest release`() = runBlocking {
         registryAnswer = twoVersionRegistry
         editorVersion = "6000.2.1f1"

@@ -14,6 +14,7 @@ import com.jetbrains.rider.plugins.unity.settings.agents.unityMcpPackageStep
 import com.jetbrains.rider.plugins.unity.settings.agents.unityPipelineRegistryUrl
 import com.jetbrains.rider.plugins.unity.settings.agents.unityProjectVersionPath
 import com.jetbrains.rider.test.annotations.Subsystem
+import com.jetbrains.rider.test.annotations.report.ChecklistItems
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -262,6 +263,7 @@ class UnityMcpPipelineTest {
     )
 
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/Unity MCP package is added before configuring"])
     fun `a configure installs the package first, and only where the manifest lacks it`() {
         for (case in stepCases) {
             assertEquals(
@@ -273,6 +275,7 @@ class UnityMcpPipelineTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/Unity MCP package is added before configuring"])
     fun `every combination of the package rule has a case`() {
         val all = UnityMcpOperation.entries.flatMap { op ->
             // The manifest is a tri-state. `null` is "it did not answer", and it is not "absent".
@@ -285,11 +288,13 @@ class UnityMcpPipelineTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/Unity MCP package is added before configuring"])
     fun `every step of the package rule has a case`() {
         assertEquals(UnityMcpPackageStep.entries.toSet(), stepCases.map { it.expected }.toSet())
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/Unity MCP package is added before configuring"])
     fun `the manifest of the solution names the package and its version`() {
         val manifest = """
         {
@@ -304,6 +309,7 @@ class UnityMcpPipelineTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/Unity MCP package is added before configuring"])
     fun `the manifest names its registry at the top level`() {
         val manifest = """{"registry": "https://mirror.example/npm/", "dependencies": {}}"""
         assertEquals("https://mirror.example/npm/", readUnityPipelineManifest(manifest, fileExists = true)?.registry)
@@ -314,6 +320,7 @@ class UnityMcpPipelineTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/Unity MCP package is added before configuring"])
     fun `a manifest without the package is an answer`() {
         val manifest = """{"dependencies": {"com.unity.ide.rider": "3.0.40"}}"""
         val read = readUnityPipelineManifest(manifest, fileExists = true)
@@ -323,6 +330,7 @@ class UnityMcpPipelineTest {
 
     /** A missing manifest is an answer, and an unreadable one is not. This is the rule of the stores. */
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/Unity MCP package is added before configuring"])
     fun `a missing manifest answers absent and an unreadable one answers nothing`() {
         assertFalse(readUnityPipelineManifest(null, fileExists = false)?.present == true, "no manifest, no package")
         assertNull(readUnityPipelineManifest(null, fileExists = true), "Rider could not read it, so it says nothing")
@@ -330,11 +338,13 @@ class UnityMcpPipelineTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/Unity MCP package is added before configuring"])
     fun `the manifest sits under Packages in the solution`() {
         assertEquals(Path.of("/Users/dev/projects/game/Packages/manifest.json"), unityManifestPath(solution))
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/Unity MCP package is added before configuring"])
     fun `the registry document answers the published versions up to the latest, or nothing`() {
         assertEquals(
             UnityPipelineRegistry("0.9.1-exp.1", listOf(UnityPipelineRelease("0.9.1-exp.1", "6000.0"))),
@@ -349,6 +359,7 @@ class UnityMcpPipelineTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/Unity MCP package is added before configuring"])
     fun `every published version up to the latest keeps its minimum Editor`() {
         val json = """
         {
@@ -372,6 +383,7 @@ class UnityMcpPipelineTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/Unity MCP package is added before configuring"])
     fun `a version newer than the latest is left out`() {
         val json = """
         {
@@ -389,6 +401,7 @@ class UnityMcpPipelineTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/Unity MCP package is added before configuring"])
     fun `a version key that is no version is left out`() {
         val json = """
         {
@@ -406,6 +419,7 @@ class UnityMcpPipelineTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/Unity MCP package is added before configuring"])
     fun `a latest version without an entry in the versions gives that version a null minimum`() {
         assertEquals(
             UnityPipelineRegistry("0.9.1-exp.1", listOf(UnityPipelineRelease("0.9.1-exp.1", null))),
@@ -433,6 +447,7 @@ class UnityMcpPipelineTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/Unity MCP package is added before configuring"])
     fun `a latest that is not a version gives no registry`() {
         assertNull(
             parseUnityRegistry("""{"dist-tags":{"latest":"https://evil.example/pkg.git"}}"""),
@@ -444,6 +459,7 @@ class UnityMcpPipelineTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/Unity MCP package is added before configuring"])
     fun `the Unity Editor version is the m_EditorVersion of the project version file`() {
         val content = "m_EditorVersion: 2022.3.62f1\nm_EditorVersionWithRevision: 2022.3.62f1 (4af31df58517)\n"
         assertEquals("2022.3.62f1", parseUnityEditorVersion(content))
@@ -453,11 +469,13 @@ class UnityMcpPipelineTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/Unity MCP package is added before configuring"])
     fun `the project version file sits under ProjectSettings in the solution`() {
         assertEquals(Path.of("/Users/dev/projects/game/ProjectSettings/ProjectVersion.txt"), unityProjectVersionPath(solution))
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/Unity MCP package is added before configuring"])
     fun `the registry of the package is the one of the manifest, or else the registry of Unity`() {
         assertEquals("https://packages.unity.com/com.unity.pipeline", unityPipelineRegistryUrl(null))
         assertEquals("https://mirror.example/npm/com.unity.pipeline", unityPipelineRegistryUrl("https://mirror.example/npm/"))
@@ -469,6 +487,7 @@ class UnityMcpPipelineTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/Unity MCP package is added before configuring"])
     fun `the dependency is written into the manifest text, and text that is no object is refused`() {
         for ((name, content, expected) in manifestCases) {
             assertEquals(
@@ -480,6 +499,7 @@ class UnityMcpPipelineTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/MCP configuration/Unity MCP package is added before configuring"])
     fun `the package id is the one the manifest holds`() {
         assertEquals("com.unity.pipeline", UNITY_PIPELINE_PACKAGE_ID)
     }

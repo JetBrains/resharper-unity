@@ -129,6 +129,7 @@ class UnityExplorerTest : PerTestSettingsTestBase() {
 
     @Test // Start/Stop Index actions are hidden in the Unity Explorer but stay available in the Solution Explorer
     @Issue("RIDER-75848")
+    @ChecklistItems(["Unity explorer/Start and Stop Index actions are hidden"])
     fun testStartStopIndexHiddenInUnityExplorer() {
         // AssetDatabasePathCompletionProject has a real Packages/ root, so we exercise the reported scenario
         // (right-click on Packages or its content) alongside the Assets tree.

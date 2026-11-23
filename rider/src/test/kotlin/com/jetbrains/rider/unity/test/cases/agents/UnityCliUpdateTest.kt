@@ -10,6 +10,7 @@ import com.jetbrains.rider.plugins.unity.settings.agents.unityCliUpdateCommandFo
 import com.jetbrains.rider.plugins.unity.settings.agents.unityCliUpdateCommandLine
 import com.jetbrains.rider.plugins.unity.settings.agents.unityCliUpdateOutcome
 import com.jetbrains.rider.test.annotations.Subsystem
+import com.jetbrains.rider.test.annotations.report.ChecklistItems
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -41,6 +42,7 @@ import java.nio.file.Path
 @Tag(TeamCityTags.Plugins.Unity.General)
 class UnityCliUpdateTest {
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Update through a package manager"])
     fun `Homebrew runs a fixed argv`() {
         val commandLine = unityCliUpdateCommandLine(UnityCliInstallMethod.HOMEBREW)
 
@@ -49,6 +51,7 @@ class UnityCliUpdateTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Update through a package manager"])
     fun `winget runs a fixed argv`() {
         val commandLine = unityCliUpdateCommandLine(UnityCliInstallMethod.WINGET)
 
@@ -57,6 +60,7 @@ class UnityCliUpdateTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Update through a package manager"])
     fun `CDN, apt, dnf and unknown copies build no package manager command`() {
         // The CDN copy updates through the chain, and apt and dnf need sudo, so Rider runs nothing here.
         assertNull(unityCliUpdateCommandLine(UnityCliInstallMethod.CDN), "Rider built a package manager command for CDN")
@@ -66,6 +70,7 @@ class UnityCliUpdateTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Update through a package manager"])
     fun `no command line elevates, on any method Rider owns`() {
         val chain = runChain(versions = listOf(OLD_VERSION, LATEST_VERSION))
         val commandLines: List<GeneralCommandLine> = listOfNotNull(
@@ -84,17 +89,20 @@ class UnityCliUpdateTest {
     // --- unityCliUpdateOutcome: the result of one update command ---
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Update through a package manager"])
     fun `a stopped update carries its exit code out`() {
         assertEquals(UnityCliFailure.UPDATE_EXIT_CODE, unityCliUpdateOutcome(1))
         assertEquals(UnityCliFailure.UPDATE_EXIT_CODE, unityCliUpdateOutcome(127))
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Update through a package manager"])
     fun `an update that never started names no exit code`() {
         assertEquals(UnityCliFailure.LAUNCH_FAILED, unityCliUpdateOutcome(null))
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Update through a package manager"])
     fun `an update that exits 0 is no failure`() {
         assertNull(unityCliUpdateOutcome(0), "a working update reported a failure")
     }
@@ -102,16 +110,19 @@ class UnityCliUpdateTest {
     // --- unityCliUpdateCommandForClipboard: the fixed command for the methods that need sudo ---
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Update through a package manager"])
     fun `apt shows the fixed clipboard command`() {
         assertEquals("sudo apt-get install --only-upgrade unity-cli", unityCliUpdateCommandForClipboard(UnityCliInstallMethod.APT))
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Update through a package manager"])
     fun `dnf shows the fixed clipboard command`() {
         assertEquals("sudo dnf upgrade unity-cli", unityCliUpdateCommandForClipboard(UnityCliInstallMethod.DNF))
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Update through a package manager"])
     fun `a method without a clipboard command shows nothing on the clipboard`() {
         assertNull(unityCliUpdateCommandForClipboard(UnityCliInstallMethod.CDN))
         assertNull(unityCliUpdateCommandForClipboard(UnityCliInstallMethod.HOMEBREW))
@@ -122,6 +133,7 @@ class UnityCliUpdateTest {
     // --- runUnityCliUpdateChain: the CDN update, step by step ---
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Update through a package manager"])
     fun `a self-update that makes the copy current ends the chain`() {
         val run = runChain(versions = listOf(LATEST_VERSION))
 
@@ -136,6 +148,7 @@ class UnityCliUpdateTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Update through a package manager"])
     fun `a self-update that leaves an old copy is followed by upgrade, which makes the copy current`() {
         val run = runChain(
             versions = listOf(OLD_VERSION, LATEST_VERSION),
@@ -149,6 +162,7 @@ class UnityCliUpdateTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Update through a package manager"])
     fun `a self-update that did not start is followed by upgrade, which makes the copy current`() {
         val run = runChain(
             versions = listOf(OLD_VERSION, LATEST_VERSION),
@@ -161,6 +175,7 @@ class UnityCliUpdateTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Update through a package manager"])
     fun `an upgrade that leaves an old copy fails, and names its exit code`() {
         val run = runChain(
             versions = listOf(OLD_VERSION, OLD_VERSION),
@@ -174,6 +189,7 @@ class UnityCliUpdateTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Unity CLI/Update through a package manager"])
     fun `no latest version stops the chain before anything runs`() {
         val run = runChain(versions = emptyList(), latest = null)
 

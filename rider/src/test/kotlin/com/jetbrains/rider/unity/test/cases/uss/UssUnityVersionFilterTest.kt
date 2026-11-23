@@ -2,6 +2,9 @@ package com.jetbrains.rider.unity.test.cases.uss
 
 import com.intellij.openapi.util.Version
 import com.jetbrains.rider.plugins.unity.css.uss.codeInsight.css.filterByUnityVersion
+import com.jetbrains.rider.test.annotations.Subsystem
+import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -11,6 +14,7 @@ import java.util.Properties
 import javax.xml.stream.XMLInputFactory
 import javax.xml.stream.XMLStreamConstants
 
+@Subsystem(SubsystemConstants.UNITY_PLUGIN)
 @Tag(TeamCityTags.Plugins.Unity.General)
 class UssUnityVersionFilterTest {
     private val unitySince = mapOf(
@@ -24,32 +28,38 @@ class UssUnityVersionFilterTest {
     private fun filter(unityVersion: String?) = filterByUnityVersion(properties, unitySince, unityVersion?.let { Version.parseVersion(it)!! }) { it }
 
     @Test
+    @ChecklistItems(["USS and UXML/USS properties match the Unity version of the project"])
     fun hidesPropertiesThatAreNewerThanTheUnityVersion() {
         assertEquals(listOf("width", "transition", "background-size"), filter("2022.3"))
     }
 
     @Test
+    @ChecklistItems(["USS and UXML/USS properties match the Unity version of the project"])
     fun keepsAllPropertiesForTheNewestUnityVersion() {
         assertEquals(properties, filter("7000.0"))
     }
 
     @Test
+    @ChecklistItems(["USS and UXML/USS properties match the Unity version of the project"])
     fun keepsAllPropertiesWhenTheUnityVersionIsUnknown() {
         assertEquals(properties, filter(null))
     }
 
     @Test
+    @ChecklistItems(["USS and UXML/USS properties match the Unity version of the project"])
     fun keepsOnlyOldPropertiesForAnOldUnityVersion() {
         assertEquals(listOf("width"), filter("2019.4"))
     }
 
     @Test
+    @ChecklistItems(["USS and UXML/USS properties match the Unity version of the project"])
     fun ignoresTheBugfixAndSuffixOfTheUnityVersion() {
         assertEquals(listOf("width", "transition", "background-size", "filter"), filter("6000.3.1f1"))
         assertEquals(listOf("width", "transition", "background-size"), filter("6000.2.9a1"))
     }
 
     @Test
+    @ChecklistItems(["USS and UXML/USS Unity version data matches the USS schema"])
     fun unitySinceVersionsReferToSchemaProperties() {
         val versions = Properties()
         javaClass.getResourceAsStream("/uss/unity-since.properties")!!.use { versions.load(it) }

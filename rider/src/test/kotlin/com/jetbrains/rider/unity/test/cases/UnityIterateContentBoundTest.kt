@@ -60,7 +60,7 @@ class UnityIterateContentBoundTest : PerTestSolutionTestBase() {
     private val index get() = ProjectFileIndex.getInstance(project)
 
     @Test
-    @ChecklistItems(["Unity project file index / iterateContent yields assets but not generated directories"])
+    @ChecklistItems(["Unity project file index/iterateContent yields assets but not generated directories"])
     fun iterateContentYieldsTheProjectsOwnFilesAndNothingGenerated() {
         awaitTheSolutionFolderBlanket()
 
@@ -101,7 +101,7 @@ class UnityIterateContentBoundTest : PerTestSolutionTestBase() {
      * finishes opening and the shape cannot be provoked from outside.
      */
     @Test
-    @ChecklistItems(["Unity project file index / a content root is recognised whatever VirtualFile shape it arrives in"])
+    @ChecklistItems(["Unity project file index/A content root is recognised whatever VirtualFile shape it arrives in"])
     fun theBoundRecognisesAssetsWhenItArrivesAsACacheAvoidingTransient() {
         awaitTheSolutionFolderBlanket()
 
@@ -123,7 +123,7 @@ class UnityIterateContentBoundTest : PerTestSolutionTestBase() {
     }
 
     @Test
-    @ChecklistItems(["Unity project file index / the bound survives a caller-supplied file filter"])
+    @ChecklistItems(["Unity project file index/The bound survives a caller-supplied file filter"])
     fun theBoundHoldsWhenTheCallersFilterRejectsTheDirectory() {
         awaitTheSolutionFolderBlanket()
 
@@ -145,7 +145,7 @@ class UnityIterateContentBoundTest : PerTestSolutionTestBase() {
      * the ones that end up emitted.
      */
     @Test
-    @ChecklistItems(["Unity project file index / the caller's filter is asked about a node the augmentor is about to prune"])
+    @ChecklistItems(["Unity project file index/The caller's filter is asked about a node the augmentor is about to prune"])
     fun theCallersFilterIsAskedAboutLibraryEvenThoughTheAugmentorPrunesIt() {
         awaitTheSolutionFolderBlanket()
 

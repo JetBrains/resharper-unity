@@ -11,6 +11,7 @@ import com.jetbrains.rider.plugins.unity.settings.agents.unityPipelineNewVersion
 import com.jetbrains.rider.plugins.unity.settings.agents.unityPipelineOldEditorMessage
 import com.jetbrains.rider.plugins.unity.settings.agents.unityPipelineVersionMessage
 import com.jetbrains.rider.test.annotations.Subsystem
+import com.jetbrains.rider.test.annotations.report.ChecklistItems
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -29,6 +30,7 @@ import org.junit.jupiter.api.Test
 @Tag(TeamCityTags.Plugins.Unity.General)
 class UnityPipelineTextTest {
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `the install hint escapes a hostile version and passes an ordinary version through untouched`() {
         val hostileMessage = unityPipelineInstallHint(HOSTILE_VERSION)
         assertEscaped(hostileMessage, "the install hint reached the markup unescaped")
@@ -39,6 +41,7 @@ class UnityPipelineTextTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `the install hint with no version contains no null and no placeholder`() {
         val message = unityPipelineInstallHint(null)
         assertFalse(message.contains("null"), "the install hint leaked a null: '$message'")
@@ -46,6 +49,7 @@ class UnityPipelineTextTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `the version message and the new-version message escape a hostile version`() {
         val versionMessage = unityPipelineVersionMessage(HOSTILE_VERSION)
         assertEscaped(versionMessage, "the version message reached the markup unescaped")
@@ -55,6 +59,7 @@ class UnityPipelineTextTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `the gate message is not null for closed states and is null for checking and ready`() {
         assertNotNull(unityPipelineGateMessage(UnityMcpSectionState.NO_PROJECT))
         assertNotNull(unityPipelineGateMessage(UnityMcpSectionState.NOT_TRUSTED))
@@ -64,6 +69,7 @@ class UnityPipelineTextTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `every failure value has a non-blank message without placeholders`() {
         for (failure in UnityPipelineFailure.entries) {
             val message = unityPipelineFailureMessage(failure)
@@ -73,6 +79,7 @@ class UnityPipelineTextTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `every failure value has a sentence that ends with a full stop`() {
         for (failure in UnityPipelineFailure.entries) {
             val message = unityPipelineFailureMessage(failure)
@@ -81,6 +88,7 @@ class UnityPipelineTextTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `every unity pipeline operation value has a non-blank busy message`() {
         for (operation in UnityPipelineOperation.entries) {
             val message = unityPipelineBusyMessage(operation)
@@ -89,12 +97,14 @@ class UnityPipelineTextTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `the old Editor failure is a sentence that ends with a full stop`() {
         val message = unityPipelineFailureMessage(UnityPipelineFailure.EDITOR_TOO_OLD)
         assertTrue(message.isNotBlank() && message.endsWith("."), "the old Editor failure is no sentence: '$message'")
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `the old Editor message names both versions`() {
         val message = unityPipelineOldEditorMessage("6000.0", "2022.3.62f1")
         assertTrue(message.contains("6000.0"), "the old Editor message lacks the minimum version: '$message'")
@@ -102,6 +112,7 @@ class UnityPipelineTextTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Versions in messages and notifications are escaped"])
     fun `the old Editor message escapes a hostile version`() {
         assertEscaped(unityPipelineOldEditorMessage(HOSTILE_VERSION, "2022.3.62f1"), "the minimum version reached the markup unescaped")
         assertEscaped(unityPipelineOldEditorMessage("6000.0", HOSTILE_VERSION), "the project version reached the markup unescaped")

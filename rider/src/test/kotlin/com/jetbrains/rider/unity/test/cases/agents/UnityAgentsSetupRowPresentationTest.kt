@@ -6,6 +6,7 @@ import com.jetbrains.rider.plugins.unity.settings.agents.UnityAgentsSetupStep
 import com.jetbrains.rider.plugins.unity.settings.agents.UnityOldEditor
 import com.jetbrains.rider.plugins.unity.settings.agents.unityAgentsSetupRowPresentation
 import com.jetbrains.rider.test.annotations.Subsystem
+import com.jetbrains.rider.test.annotations.report.ChecklistItems
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -20,6 +21,7 @@ import org.junit.jupiter.api.Test
 @Tag(TeamCityTags.Plugins.Unity.General)
 class UnityAgentsSetupRowPresentationTest {
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Setup row offers Install or Install All"])
     fun `one missing step offers Install`() {
         val presentation = presentation(missing = listOf(UnityAgentsSetupStep.CLI_SKILL))
 
@@ -30,6 +32,7 @@ class UnityAgentsSetupRowPresentationTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Setup row offers Install or Install All"])
     fun `two or more missing steps offer Install All`() {
         val presentation = presentation(missing = UnityAgentsSetupStep.entries)
 
@@ -39,6 +42,7 @@ class UnityAgentsSetupRowPresentationTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Setup row offers Install or Install All"])
     fun `a dismissed row keeps the missing text and drops the links`() {
         val presentation = presentation(missing = listOf(UnityAgentsSetupStep.PIPELINE_PACKAGE), dismissed = true)
 
@@ -48,6 +52,7 @@ class UnityAgentsSetupRowPresentationTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Setup row offers Install or Install All"])
     fun `a running setup replaces the links with the progress text`() {
         val presentation = presentation(missing = UnityAgentsSetupStep.entries, installing = true)
 
@@ -56,6 +61,7 @@ class UnityAgentsSetupRowPresentationTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Setup row offers Install or Install All"])
     fun `a running setup shows the progress text on a dismissed row`() {
         val presentation = presentation(missing = UnityAgentsSetupStep.entries, dismissed = true, installing = true)
 
@@ -64,6 +70,7 @@ class UnityAgentsSetupRowPresentationTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Setup row offers Install or Install All"])
     fun `a running setup with nothing missing shows the complete setup`() {
         val presentation = presentation(installing = true)
 
@@ -72,6 +79,7 @@ class UnityAgentsSetupRowPresentationTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Setup row offers Install or Install All"])
     fun `a complete setup counts the Unity skills`() {
         assertEquals("Enabled", presentation(enabledSkillCount = 0).summary)
         assertEquals("Enabled, 1 skill enabled", presentation(enabledSkillCount = 1).summary)
@@ -80,6 +88,7 @@ class UnityAgentsSetupRowPresentationTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Setup row offers Install or Install All"])
     fun `a complete setup that an old Editor stops names the minimum Editor version and offers no links`() {
         val presentation = presentation(enabledSkillCount = 0, blockingEditor = UnityOldEditor("6000.0", "2022.3.62f1"))
 
@@ -89,6 +98,7 @@ class UnityAgentsSetupRowPresentationTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Setup/Setup row offers Install or Install All"])
     fun `a complete setup without an old Editor still shows Enabled`() {
         assertEquals("Enabled", presentation(enabledSkillCount = 0, blockingEditor = null).summary)
     }

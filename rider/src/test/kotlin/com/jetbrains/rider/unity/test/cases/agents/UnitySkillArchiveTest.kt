@@ -3,6 +3,7 @@ package com.jetbrains.rider.unity.test.cases.agents
 import com.jetbrains.rider.plugins.unity.settings.agents.extractUnitySkill
 import com.jetbrains.rider.plugins.unity.settings.agents.replaceUnitySkillFolder
 import com.jetbrains.rider.test.annotations.Subsystem
+import com.jetbrains.rider.test.annotations.report.ChecklistItems
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -26,6 +27,7 @@ import java.util.zip.ZipOutputStream
 @Tag(TeamCityTags.Plugins.Unity.General)
 class UnitySkillArchiveTest {
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill archive is extracted safely"])
     fun `extraction keeps only the unity-cli skill folder`(@TempDir tempDir: Path) {
         val staging = Files.createDirectories(tempDir.resolve("staging"))
         val archive = archiveOf(
@@ -42,6 +44,7 @@ class UnitySkillArchiveTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill archive is extracted safely"])
     fun `extraction gives false when the archive has no unity-cli SKILL md`(@TempDir tempDir: Path) {
         val staging = Files.createDirectories(tempDir.resolve("staging"))
         val archive = archiveOf(
@@ -53,6 +56,7 @@ class UnitySkillArchiveTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill archive is extracted safely"])
     fun `an entry that leaves the skill folder writes no file outside staging`(@TempDir tempDir: Path) {
         val staging = Files.createDirectories(tempDir.resolve("staging"))
         val archive = archiveOf(
@@ -68,6 +72,7 @@ class UnitySkillArchiveTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill archive is extracted safely"])
     fun `an entry whose name is not a valid path is skipped, and the other entries land`(@TempDir tempDir: Path) {
         val staging = Files.createDirectories(tempDir.resolve("staging"))
         val archive = archiveOf(
@@ -80,6 +85,7 @@ class UnitySkillArchiveTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill archive is extracted safely"])
     fun `the archive root name does not matter`(@TempDir tempDir: Path) {
         val staging = Files.createDirectories(tempDir.resolve("staging"))
         val archive = archiveOf("skills-abc123/skills/unity-cli/SKILL.md" to "skill")
@@ -89,6 +95,7 @@ class UnitySkillArchiveTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill archive is extracted safely"])
     fun `replaceUnitySkillFolder creates parents, replaces the old content, and leaves no copy`(@TempDir tempDir: Path) {
         val target = tempDir.resolve("project/.agents/skills/unity-cli")
         val first = Files.createDirectories(tempDir.resolve("first"))
@@ -111,6 +118,7 @@ class UnitySkillArchiveTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill archive is extracted safely"])
     fun `a working replace leaves no backup folder beside the skills folder`(@TempDir tempDir: Path) {
         val target = tempDir.resolve("project/.claude/skills/unity-cli")
         Files.createDirectories(target)
@@ -126,6 +134,7 @@ class UnitySkillArchiveTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill archive is extracted safely"])
     fun `a failed move of the new folder restores the old folder and leaves no copy`(@TempDir tempDir: Path) {
         val target = Files.createDirectories(tempDir.resolve("project/unity-cli"))
         Files.writeString(target.resolve("SKILL.md"), "old")
@@ -145,6 +154,7 @@ class UnitySkillArchiveTest {
     }
 
     @Test
+    @ChecklistItems(["Unity for Agents/Skills/Skill archive is extracted safely"])
     fun `a failed restore keeps the old folder beside the target`(@TempDir tempDir: Path) {
         val target = Files.createDirectories(tempDir.resolve("project/unity-cli"))
         Files.writeString(target.resolve("SKILL.md"), "old")
