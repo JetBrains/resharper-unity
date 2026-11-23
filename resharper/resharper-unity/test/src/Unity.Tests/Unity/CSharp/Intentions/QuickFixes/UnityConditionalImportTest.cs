@@ -1,6 +1,13 @@
+using JetBrains.Lifetimes;
+using JetBrains.ProjectModel;
+using JetBrains.ProjectModel.Properties;
+using JetBrains.ProjectModel.Properties.Managed;
 using JetBrains.ReSharper.FeaturesTestFramework.Intentions;
 using JetBrains.ReSharper.Intentions.QuickFixes;
+using JetBrains.ReSharper.Psi;
 using JetBrains.ReSharper.Psi.CSharp.CodeStyle;
+using JetBrains.ReSharper.Psi.Modules;
+using JetBrains.ReSharper.Resources.Shell;
 using JetBrains.ReSharper.TestFramework;
 using NUnit.Framework;
 
@@ -71,6 +78,9 @@ namespace JetBrains.ReSharper.Plugins.Tests.Unity.CSharp.Intentions.QuickFixes
         // the region looks fine and fails only where FOO is not defined
         [Test, TestSetting(typeof(CSharpUsingSettings), nameof(CSharpUsingSettings.AddImportsUnderUsageConditionalCompilation), true)]
         public void TestGenericConditionalImport() { DoNamedTest2(); }
+
+        // a generic BCL type exists in the player too, so its import is not guarded
+        [Test] public void TestBclGenericTypeUnderEditorCondition() { DoNamedTest2(); }
     }
 
     /// <summary>
@@ -118,5 +128,75 @@ namespace JetBrains.ReSharper.Plugins.Tests.Unity.CSharp.Intentions.QuickFixes
         // added through its relative path on purpose, the 'Editor' project folder is what is under test
         [Test, TestSetting(typeof(CSharpUsingSettings), nameof(CSharpUsingSettings.AddImportsUnderUsageConditionalCompilation), true)]
         public void TestEditorTypeInEditorFolderFile() { DoTestSolution(@"Editor\EditorTypeInEditorFolderFile.cs"); }
+    }
+
+    /// <summary>
+    /// Rider can keep a copy of a project file in Miscellaneous Files. That module has no references and no defines, so
+    /// it is not a build configuration of the file, and the Unity evidence decides the import.
+    /// </summary>
+    [TestUnity]
+    public class UnityConditionalImportMiscFilesCopyTest : CSharpQuickFixTestBase<ImportTypeFix>
+    {
+        private const string EditorOnlyDefine = "EDITOR_ONLY";
+
+        protected override string RelativeTestDataPath => @"CSharp\Intentions\QuickFixes\ConditionalImport";
+
+        protected override bool ExpandScopedActions => false;
+
+        // the project defines the symbol and Miscellaneous Files does not
+        protected override IProjectProperties FixProjectProperties(IProjectProperties projectProperties, string outputAssemblyName)
+        {
+            var properties = base.FixProjectProperties(projectProperties, outputAssemblyName);
+            if (outputAssemblyName != ProjectName)
+                return properties;
+
+            foreach (var configuration in properties.GetActiveConfigurations<IManagedProjectConfiguration>())
+            {
+                configuration.DefineConstants = string.IsNullOrEmpty(configuration.DefineConstants)
+                    ? EditorOnlyDefine
+                    : configuration.DefineConstants + ";" + EditorOnlyDefine;
+            }
+
+            return properties;
+        }
+
+        protected override void BeforeTestStarted(Lifetime lifetime, IProjectFile? projectFile)
+        {
+            base.BeforeTestStarted(lifetime, projectFile);
+            Assert.IsNotNull(projectFile);
+
+            var solution = projectFile.GetSolution();
+            var miscFilesProject = (ProjectFolderImpl)solution.MiscFilesProject;
+            var properties = solution.GetComponent<ProjectFilePropertiesFactory>()
+                .CreateProjectFileProperties(solution.MiscFilesProject.ProjectProperties);
+
+            IProjectFile miscFile;
+            using (WriteLockCookie.Create())
+                miscFile = miscFilesProject.DoCreateFile(projectFile.Location.Name, projectFile.Location, properties);
+
+            lifetime.OnTermination(() =>
+            {
+                if (!miscFile.IsValid())
+                    return;
+
+                using (WriteLockCookie.Create())
+                    ((ProjectItemBase)miscFile).DoRemove();
+            });
+
+            // without the copy this test passes whether or not the copy is skipped
+            var hasMiscFilesCopy = false;
+            foreach (var sharedProjectFile in projectFile.GetSharedProjectFiles())
+            {
+                foreach (var sourceFile in sharedProjectFile.ToSourceFiles())
+                {
+                    hasMiscFilesCopy |= sourceFile.PsiModule.IsMiscFilesProjectModule();
+                }
+            }
+
+            Assert.IsTrue(hasMiscFilesCopy, "The test file has no copy in Miscellaneous Files");
+        }
+
+        // the copy resolves no type, so as a configuration it would guard every import under a project define
+        [Test] public void TestRuntimeTypeInFileWithMiscFilesCopy() { DoNamedTest2(); }
     }
 }
