@@ -20,6 +20,7 @@ namespace JetBrains.ReSharper.Plugins.Unity.Rider.Tests.UnityRider.Shaders.HlslS
 public class WatcherDeltaHandlingTest : PackageShaderTestBase
 {
     [Test]
+    [UnityPluginBackendChecklist("HLSL support", "Package shaders outside generated projects", "Shaders in hidden asset folders are not adopted")]
     public void AddedShaderUnderHiddenAssetFolderIsNotAdopted()
     {
         DoTestSolution(GetTestDataFilePath2(@"PackageShadersGenerated\PackageShadersGenerated.sln"), (_, solution) =>
@@ -43,6 +44,7 @@ public class WatcherDeltaHandlingTest : PackageShaderTestBase
     }
 
     [Test]
+    [UnityPluginBackendChecklist("HLSL support", "Package shaders outside generated projects", "Shaders in hidden asset folders are not adopted")]
     public void RenamedShaderIntoHiddenAssetFolderIsNotAdopted()
     {
         DoTestSolution(GetTestDataFilePath2(@"PackageShadersGenerated\PackageShadersGenerated.sln"), (_, solution) =>
@@ -62,6 +64,7 @@ public class WatcherDeltaHandlingTest : PackageShaderTestBase
 
     // Items are created directly, because waiting for the package walk is flaky here.
     [Test]
+    [UnityPluginBackendChecklist("HLSL support", "Package shaders outside generated projects", "File system changes update shader project items")]
     public void DeletedAndRenamedShaderDropTheirProjectItemsAndForgetTheirPaths()
     {
         DoTestSolution(GetTestDataFilePath2(@"PackageShadersGenerated\PackageShadersGenerated.sln"), (_, solution) =>
@@ -118,6 +121,7 @@ public class WatcherDeltaHandlingTest : PackageShaderTestBase
     }
 
     [Test]
+    [UnityPluginBackendChecklist("HLSL support", "Package shaders outside generated projects", "File system changes update shader project items")]
     public void CaseOnlyRenameRemovesTheOldItemAndRecreatesItAtTheNewCasing()
     {
         DoTestSolution(GetTestDataFilePath2(@"PackageShadersGenerated\PackageShadersGenerated.sln"), (_, solution) =>
@@ -154,6 +158,7 @@ public class WatcherDeltaHandlingTest : PackageShaderTestBase
 
     // Fog.hlsl is listed in the Runtime .csproj, so its item is not ours to remove.
     [Test]
+    [UnityPluginBackendChecklist("HLSL support", "Package shaders outside generated projects", "File system changes update shader project items")]
     public void CaseOnlyRenameOfARememberedPathDoesNotDeleteAGenuineProjectItem()
     {
         DoTestSolution(GetTestDataFilePath2(@"PackageShadersGenerated\PackageShadersGenerated.sln"), (_, solution) =>
@@ -200,6 +205,7 @@ public class WatcherDeltaHandlingTest : PackageShaderTestBase
 
     // Needs a resolvable owner, or the path is rejected even without the guard.
     [Test]
+    [UnityPluginBackendChecklist("HLSL support", "Package shaders outside generated projects", "File system changes update shader project items")]
     public void CreateProjectFilesSkipsAPathDeletedBeforeTheQueuedCallbackRuns()
     {
         DoTestSolution(GetTestDataFilePath2(@"PackageShadersGenerated\PackageShadersGenerated.sln"), (_, solution) =>

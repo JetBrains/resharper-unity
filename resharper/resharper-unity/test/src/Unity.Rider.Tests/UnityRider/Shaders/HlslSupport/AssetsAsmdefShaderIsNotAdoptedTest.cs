@@ -14,6 +14,7 @@ namespace JetBrains.ReSharper.Plugins.Unity.Rider.Tests.UnityRider.Shaders.HlslS
 public class AssetsAsmdefShaderIsNotAdoptedTest : PackageShaderTestBase
 {
     [Test]
+    [UnityPluginBackendChecklist("HLSL support", "Package shaders outside generated projects", "Shaders under an Assets asmdef are not adopted")]
     public void ShaderUnderAnAssetsAsmdefIsNotAdopted()
     {
         DoTestSolution(GetTestDataFilePath2(@"PackageShadersGenerated\PackageShadersGenerated.sln"), (_, solution) =>

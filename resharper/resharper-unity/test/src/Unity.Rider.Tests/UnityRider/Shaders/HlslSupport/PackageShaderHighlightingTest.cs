@@ -43,6 +43,7 @@ public class PackageShaderHighlightingTest : PackageShaderTestBase
         { "Fog.urtshader", "FogHelpers.cginc", "Standalone.shader", "Extra.urtshader", "Guarded.urtshader" };
 
     [Test]
+    [UnityPluginBackendChecklist("HLSL support", "Package shaders outside generated projects", "Semantic highlighting in package shaders the Unity generator missed")]
     public void ShaderFilesTheUnityGeneratorMissedAreSemanticallyHighlighted() =>
         DoHighlightingTestSolution(
             @"PackageShadersGenerated\PackageShadersGenerated.sln",

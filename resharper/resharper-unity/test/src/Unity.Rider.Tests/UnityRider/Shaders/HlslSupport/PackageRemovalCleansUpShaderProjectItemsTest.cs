@@ -17,6 +17,7 @@ namespace JetBrains.ReSharper.Plugins.Unity.Rider.Tests.UnityRider.Shaders.HlslS
 public class PackageRemovalCleansUpShaderProjectItemsTest : PackageShaderTestBase
 {
     [Test]
+    [UnityPluginBackendChecklist("HLSL support", "Package shaders outside generated projects", "Package removal cleans up shader project items")]
     public void RemovingAPackageDropsItsShaderProjectItemsTheRememberedPathsAndTheWatchedRoot()
     {
         DoTestSolution(GetTestDataFilePath2(@"PackageShadersGenerated\PackageShadersGenerated.sln"), (_, solution) =>

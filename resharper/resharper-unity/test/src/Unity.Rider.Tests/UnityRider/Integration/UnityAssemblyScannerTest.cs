@@ -1,3 +1,4 @@
+using JetBrains.ReSharper.Plugins.Tests.Unity;
 using System;
 using System.IO;
 using JetBrains.HabitatDetector;
@@ -27,6 +28,7 @@ namespace JetBrains.ReSharper.Plugins.Unity.Rider.Tests.UnityRider.Integration
         private const string UnityExecutablePath = "/Applications/Unity/Hub/Editor/6000.7.0b2/Unity.app/Contents/MacOS/Unity";
 
         [Test]
+        [UnityPluginBackendChecklist("Unity editor integration", "Scripting backend detection from Unity player builds")]
         public void Scan_ReadsMonoBackend_FromUnityExecutablePath()
         {
             var result = UnityAssemblyScanner.TryScan(UnityExecutablePath).Result;
@@ -34,48 +36,56 @@ namespace JetBrains.ReSharper.Plugins.Unity.Rider.Tests.UnityRider.Integration
         }
 
         [Test]
+        [UnityPluginBackendChecklist("Unity editor integration", "Scripting backend detection from Unity player builds")]
         public void Scan_ReadsMonoBackend_FromLocalBuild()
         {
             Assert.AreEqual(UnityScriptingBackend.Mono, Scan(MonoAppPath));
         }
 
         [Test]
+        [UnityPluginBackendChecklist("Unity editor integration", "Scripting backend detection from Unity player builds")]
         public void Scan_ReadsIl2CppBackend_FromLocalBuild()
         {
             Assert.AreEqual(UnityScriptingBackend.IL2CPP, Scan(Il2CppAppPath));
         }
 
         [Test]
+        [UnityPluginBackendChecklist("Unity editor integration", "Scripting backend detection from Unity player builds")]
         public void Scan_ReadsCoreClrBackend_FromLocalBuild()
         {
             Assert.AreEqual(UnityScriptingBackend.CoreCLR, Scan(CoreClrAppPath));
         }
 
         [Test]
+        [UnityPluginBackendChecklist("Unity editor integration", "Scripting backend detection from Unity player builds")]
         public void Scan_ReadsMonoBackend_FromLinuxBuild()
         {
             Assert.AreEqual(UnityScriptingBackend.Mono, ScanLinux(LinuxMonoPlayerPath));
         }
 
         [Test]
+        [UnityPluginBackendChecklist("Unity editor integration", "Scripting backend detection from Unity player builds")]
         public void Scan_ReadsIl2CppBackend_FromLinuxBuild()
         {
             Assert.AreEqual(UnityScriptingBackend.IL2CPP, ScanLinux(LinuxIl2CppPlayerPath));
         }
 
         [Test]
+        [UnityPluginBackendChecklist("Unity editor integration", "Scripting backend detection from Unity player builds")]
         public void Scan_ReadsCoreClrBackend_FromLinuxBuild()
         {
             Assert.AreEqual(UnityScriptingBackend.CoreCLR, ScanLinux(LinuxCoreClrPlayerPath));
         }
 
         [Test]
+        [UnityPluginBackendChecklist("Unity editor integration", "Scripting backend detection from Unity player builds")]
         public void Scan_ReadsMonoBackend_FromWindowsBuild()
         {
             Assert.AreEqual(UnityScriptingBackend.Mono, UnityAssemblyScanner.TryScan(WindowsMonoLibPath).Result);
         }
 
         [Test]
+        [UnityPluginBackendChecklist("Unity editor integration", "Scripting backend detection from Unity player builds")]
         public void Scan_ReadsCoreClrBackend_FromWindowsBuild()
         {
             Assert.AreEqual(UnityScriptingBackend.CoreCLR, UnityAssemblyScanner.TryScan(WindowsCoreClrLibPath).Result);

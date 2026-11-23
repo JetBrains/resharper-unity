@@ -29,6 +29,7 @@ public class PackageShaderProjectSyncTest : PackageShaderTestBase
     };
 
     [Test]
+    [UnityPluginBackendChecklist("HLSL support", "Package shaders outside generated projects", "Shader project items come back after a project sync")]
     public void ShaderProjectItemsAreRecreatedAfterAProjectModelSyncDropsThem()
     {
         DoTestSolution(GetTestDataFilePath2(@"PackageShadersGenerated\PackageShadersGenerated.sln"), (_, solution) =>

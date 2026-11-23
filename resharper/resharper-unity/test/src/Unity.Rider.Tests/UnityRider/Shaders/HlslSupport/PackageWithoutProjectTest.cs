@@ -14,6 +14,7 @@ namespace JetBrains.ReSharper.Plugins.Unity.Rider.Tests.UnityRider.Shaders.HlslS
 public class PackageWithoutProjectTest : PackageShaderTestBase
 {
     [Test]
+    [UnityPluginBackendChecklist("HLSL support", "Package shaders outside generated projects", "Package without a generated project is left alone")]
     public void PackageWithNoProjectOfItsOwnIsLeftAlone()
     {
         DoTestSolution(GetTestDataFilePath2(@"PackageShaders\PackageShaders.sln"), (_, solution) =>
