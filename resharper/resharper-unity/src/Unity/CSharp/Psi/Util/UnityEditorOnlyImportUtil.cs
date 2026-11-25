@@ -13,6 +13,7 @@ using JetBrains.ReSharper.Psi.CSharp.Parsing;
 using JetBrains.ReSharper.Psi.CSharp.Tree;
 using JetBrains.ReSharper.Psi.Tree;
 using JetBrains.Util;
+using JetBrains.Util.DataStructures;
 
 namespace JetBrains.ReSharper.Plugins.Unity.CSharp.Psi.Util;
 
@@ -28,6 +29,11 @@ public static class UnityEditorOnlyImportUtil
 {
     public const string UnityEditorDefine = "UNITY_EDITOR";
     private const string UnityEditorNamespace = "UnityEditor";
+
+    /// <summary>
+    /// How many declarations we check for '#if's before we give up. Each check walks the file from the top, so a file
+    /// with many of them gets slow fast. Past the limit, we fall back to the naming conventions.
+    /// </summary>
     private const int MaxDeclarationsToInspect = 32;
 
     /// <summary>
@@ -115,13 +121,15 @@ public static class UnityEditorOnlyImportUtil
     {
         var sourceFile = context.GetSourceFile();
 
+        var declaringFiles = GetDeclaringFiles(importedQualifiedName, context);
+
         // the .asmdef of the declaring assembly states its own requirements, no convention needed
-        var requiredByAsmDef = GetSymbolsRequiredByAsmDef(importedQualifiedName, context);
+        var requiredByAsmDef = GetSymbolsRequiredByAsmDef(declaringFiles, context);
         if (requiredByAsmDef.Count > 0)
             return ExceptGuaranteedByFile(requiredByAsmDef, sourceFile);
 
         // failing that, the declarations themselves may all sit under the same '#if'
-        var requiredByDeclarations = GetSymbolsRequiredByDeclarations(importedQualifiedName, context);
+        var requiredByDeclarations = GetSymbolsRequiredByDeclarations(declaringFiles);
         if (requiredByDeclarations.Count > 0)
             return ExceptGuaranteedByFile(requiredByDeclarations, sourceFile);
 
@@ -129,7 +137,7 @@ public static class UnityEditorOnlyImportUtil
         if (IsEditorOnlyFile(sourceFile))
             return EmptyList<string>.Instance;
 
-        return IsEditorOnlyImportTarget(importedQualifiedName, context)
+        return IsEditorOnlyImportTarget(importedQualifiedName, declaringFiles)
             ? new[] { UnityEditorDefine }
             : EmptyList<string>.Instance;
     }
@@ -184,40 +192,47 @@ public static class UnityEditorOnlyImportUtil
     /// symbol we could guard with. Where the name is declared in several assemblies, only symbols required by all of
     /// them are returned, since the import stays valid as long as one of the assemblies is compiled.
     /// </summary>
-    private static IReadOnlyCollection<string> GetSymbolsRequiredByAsmDef(string importedQualifiedName, ITreeNode context)
+    private static IReadOnlyCollection<string> GetSymbolsRequiredByAsmDef(
+        IReadOnlyList<(IClrDeclaredElement Element, HybridCollection<IPsiSourceFile> Files)> declaringFiles,
+        ITreeNode context)
     {
-        var declarations = GetDeclarations(importedQualifiedName, context);
-        if (declarations.Count == 0 || declarations.Count > MaxDeclarationsToInspect)
-            return EmptyList<string>.Instance;
-
         var asmDefCache = context.GetSolution().GetComponent<AsmDefCache>();
         var contextProject = context.GetSourceFile().ToProjectFile()?.GetProject();
+        var inspectedProjects = new HashSet<IProject>();
         HashSet<string>? requiredByAll = null;
 
-        foreach (var declaration in declarations)
+        // a project is all this step needs of a declaration, and the symbol cache knows the file of each one
+        foreach (var (_, files) in declaringFiles)
         {
-            var project = declaration.GetSourceFile().ToProjectFile()?.GetProject();
-            if (project == null)
-                return EmptyList<string>.Instance;
+            foreach (var declaringFile in files)
+            {
+                var project = declaringFile.ToProjectFile()?.GetProject();
+                if (project == null)
+                    return EmptyList<string>.Instance;
 
-            // our own assembly's constraints are met wherever this file compiles at all, otherwise every import inside
-            // a constrained assembly would be reported and given an always-true guard
-            if (Equals(project, contextProject))
-                return EmptyList<string>.Instance;
+                // the files of one project share its constraints, so each project is read once
+                if (!inspectedProjects.Add(project))
+                    continue;
 
-            var required = GetSymbolsRequiredByProject(asmDefCache, project);
+                // our own assembly's constraints are met wherever this file compiles at all, otherwise every import
+                // inside a constrained assembly would be reported and given an always-true guard
+                if (Equals(project, contextProject))
+                    return EmptyList<string>.Instance;
 
-            // an assembly with no constraints is compiled everywhere, so the import is available everywhere
-            if (required.Count == 0)
-                return EmptyList<string>.Instance;
+                var required = GetSymbolsRequiredByProject(asmDefCache, project);
 
-            if (requiredByAll == null)
-                requiredByAll = required;
-            else
-                requiredByAll.IntersectWith(required);
+                // an assembly with no constraints is compiled everywhere, so the import is available everywhere
+                if (required.Count == 0)
+                    return EmptyList<string>.Instance;
 
-            if (requiredByAll.Count == 0)
-                return EmptyList<string>.Instance;
+                if (requiredByAll == null)
+                    requiredByAll = required;
+                else
+                    requiredByAll.IntersectWith(required);
+
+                if (requiredByAll.Count == 0)
+                    return EmptyList<string>.Instance;
+            }
         }
 
         return (IReadOnlyCollection<string>?)requiredByAll ?? EmptyList<string>.Instance;
@@ -253,18 +268,21 @@ public static class UnityEditorOnlyImportUtil
         return symbols;
     }
 
-    private static List<IDeclaration> GetDeclarations(string importedQualifiedName, ITreeNode context)
+    private static List<(IClrDeclaredElement Element, HybridCollection<IPsiSourceFile> Files)> GetDeclaringFiles(
+        string importedQualifiedName, ITreeNode context)
     {
         var psiModule = context.GetPsiModule();
         var symbolScope = psiModule.GetPsiServices().Symbols
             .GetSymbolScope(psiModule, withReferences: true, caseSensitive: true);
 
         return symbolScope.GetElementsByQualifiedName(importedQualifiedName)
-            .SelectMany(element => element.GetDeclarations())
+            .Select(element => (Element: element, Files: element.GetSourceFiles()))
             .ToList();
     }
 
-    private static bool IsEditorOnlyImportTarget(string importedQualifiedName, ITreeNode context)
+    private static bool IsEditorOnlyImportTarget(
+        string importedQualifiedName,
+        IReadOnlyList<(IClrDeclaredElement Element, HybridCollection<IPsiSourceFile> Files)> declaringFiles)
     {
         if (importedQualifiedName.Equals(UnityEditorNamespace, StringComparison.Ordinal)
             || importedQualifiedName.StartsWith(UnityEditorNamespace + ".", StringComparison.Ordinal))
@@ -274,9 +292,19 @@ public static class UnityEditorOnlyImportUtil
 
         // compiled elements have no declarations, so a library type is never editor-only by this rule - the only
         // libraries we can classify are the 'UnityEditor*' ones handled above
-        var declarations = GetDeclarations(importedQualifiedName, context);
+        var hasDeclaringFiles = false;
+        foreach (var (_, files) in declaringFiles)
+        {
+            foreach (var declaringFile in files)
+            {
+                if (!IsEditorOnlyFile(declaringFile))
+                    return false;
 
-        return declarations.Count > 0 && declarations.All(declaration => IsEditorOnlyFile(declaration.GetSourceFile()));
+                hasDeclaringFiles = true;
+            }
+        }
+
+        return hasDeclaringFiles;
     }
 
     /// <summary>
@@ -344,42 +372,62 @@ public static class UnityEditorOnlyImportUtil
     /// A single declaration outside any branch, or a single element with no declarations at all, means the name comes
     /// from somewhere unconditional and nothing is required.
     /// </summary>
-    private static IReadOnlyCollection<string> GetSymbolsRequiredByDeclarations(string importedQualifiedName, ITreeNode context)
+    private static IReadOnlyCollection<string> GetSymbolsRequiredByDeclarations(
+        IReadOnlyList<(IClrDeclaredElement Element, HybridCollection<IPsiSourceFile> Files)> declaringFiles)
     {
-        var psiModule = context.GetPsiModule();
-        var symbolScope = psiModule.GetPsiServices().Symbols
-            .GetSymbolScope(psiModule, withReferences: true, caseSensitive: true);
-
-        HashSet<string>? requiredByAll = null;
-        var inspected = 0;
-
-        foreach (var element in symbolScope.GetElementsByQualifiedName(importedQualifiedName))
+        var declaringFileCount = 0;
+        foreach (var (_, files) in declaringFiles)
         {
-            var declarations = element.GetDeclarations();
-
-            // a compiled element has no declarations, so the name is in a binary and is there unconditionally
-            if (declarations.Count == 0)
+            // a compiled element has no source files, so the name is in a binary and is there unconditionally
+            if (files.Count == 0)
                 return EmptyList<string>.Instance;
 
-            foreach (var declaration in declarations)
+            declaringFileCount += files.Count;
+
+            // assume that a declaring file holds at least one declaration
+            if (declaringFileCount > MaxDeclarationsToInspect)
+                return EmptyList<string>.Instance;
+        }
+
+        HashSet<string>? requiredByAll = null;
+        var totalDeclarations = 0;
+
+        foreach (var (element, files) in declaringFiles)
+        {
+            var hasDeclarations = false;
+
+            // one file at a time, so that the first unconditional declaration stops the scan before the syntax trees
+            // of the remaining files are built
+            foreach (var declaringFile in files)
             {
-                // this walks each declaring file's directives and the inspection asks per 'using', so give up rather
-                // than scan a name declared in a great many places
-                if (++inspected > MaxDeclarationsToInspect)
+                var declarationsInFile = element.GetDeclarationsIn(declaringFile);
+                totalDeclarations += declarationsInFile.Count;
+
+                if (totalDeclarations > MaxDeclarationsToInspect)
                     return EmptyList<string>.Instance;
 
-                var required = GetSymbolsRequiredAt(declaration);
-                if (required.Count == 0)
-                    return EmptyList<string>.Instance;
+                foreach (var declaration in declarationsInFile)
+                {
+                    hasDeclarations = true;
 
-                if (requiredByAll == null)
-                    requiredByAll = required;
-                else
-                    requiredByAll.IntersectWith(required);
+                    var required = GetSymbolsRequiredAt(declaration);
+                    if (required.Count == 0)
+                        return EmptyList<string>.Instance;
 
-                if (requiredByAll.Count == 0)
-                    return EmptyList<string>.Instance;
+                    if (requiredByAll == null)
+                        requiredByAll = required;
+                    else
+                        requiredByAll.IntersectWith(required);
+
+                    if (requiredByAll.Count == 0)
+                        return EmptyList<string>.Instance;
+                }
             }
+
+            // the files can give no declaration, for example while one of them is reparsed. As with a compiled
+            // element, that is no evidence of a guard
+            if (!hasDeclarations)
+                return EmptyList<string>.Instance;
         }
 
         return (IReadOnlyCollection<string>?)requiredByAll ?? EmptyList<string>.Instance;
