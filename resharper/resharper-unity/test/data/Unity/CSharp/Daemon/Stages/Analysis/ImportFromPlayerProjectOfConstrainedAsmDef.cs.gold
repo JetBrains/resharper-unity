@@ -1,0 +1,9 @@
+﻿|using FeatureLib;|(0)
+using UnityEngine;
+
+public class TestClass : MonoBehaviour
+{
+}
+
+---------------------------------------------------------
+(0): ReSharper Suggestion: Namespace 'FeatureLib' is imported without an '#if FEATURE_X' guard

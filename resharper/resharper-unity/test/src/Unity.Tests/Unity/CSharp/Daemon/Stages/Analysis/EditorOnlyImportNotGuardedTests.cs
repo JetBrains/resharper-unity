@@ -87,5 +87,48 @@ namespace JetBrains.ReSharper.Plugins.Tests.Unity.CSharp.Daemon.Stages.Analysis
         // a recorded answer is free text: a condition which does not parse proves nothing, so it fails closed
         [Test, TestIndexedSetting(typeof(CSharpUsingSettings), nameof(CSharpUsingSettings.ConditionalCompilationImports), "UnityEditor", "(((", null)]
         public void TestEditorOnlyImportWithMalformedAnswer() { DoNamedTest2(); }
+
+        // the namespace is declared only in an 'Editor' folder
+        [Test] public void TestImportFromEditorFolder() { DoNamedTest2(@"editor\EditorTools.cs"); }
+
+        // ... and here also outside it, so the player has it too
+        [Test] public void TestImportFromEditorFolderAlsoDeclaredOutside() { DoNamedTest2(@"editor\EditorTools.cs"); }
+
+        // both files declare the namespace under '#if FOO'
+        [Test] public void TestImportDeclaredUnderConditionInTwoFiles() { DoNamedTest2("FooLibUnderCondition.cs"); }
+
+        // ... and here one of them declares it without a condition
+        [Test] public void TestImportDeclaredUnconditionallyInOneOfTwoFiles() { DoNamedTest2("FooLibUnderCondition.cs"); }
+
+        [Test] public void TestImportFromConstrainedAsmDef() { DoAsmDefTest("FeatureLib", "FeatureLib.asmdef"); }
+
+        [Test] public void TestImportFromConstrainedAsmDefGuarded() { DoAsmDefTest("FeatureLib", "FeatureLib.asmdef"); }
+
+        // the constraints of the file's own assembly hold wherever the file compiles
+        [Test, TestProjectName("FeatureLib")]
+        public void TestImportFromOwnConstrainedAsmDef() { DoNamedTest2("FeatureLib.asmdef", "FeatureLib.cs"); }
+
+        // '!FEATURE_X' and 'FEATURE_A || FEATURE_B' name no symbol a guard could use
+        [Test]
+        public void TestImportFromAsmDefWithoutPositiveSymbol() { DoAsmDefTest("FeatureLib", "FeatureLibWithoutPositiveSymbol.asmdef"); }
+
+        // a '.Player' project takes the constraints of the .asmdef without the suffix
+        [Test] public void TestImportFromPlayerProjectOfConstrainedAsmDef() { DoAsmDefTest("FeatureLib.Player", "FeatureLib.asmdef"); }
+
+        // the test file is in the first project, which references the second project with the .asmdef. The cache
+        // finds the .asmdef by project name, so the second project gets the name the test gives
+        private void DoAsmDefTest(string libraryProjectName, string asmDefFile)
+        {
+            var oldName = SecondProjectName;
+            SecondProjectName = libraryProjectName;
+            try
+            {
+                DoTestSolution([TestName2, SecondProjectGuid.ToString()], [asmDefFile, "FeatureLib.cs"]);
+            }
+            finally
+            {
+                SecondProjectName = oldName;
+            }
+        }
     }
 }

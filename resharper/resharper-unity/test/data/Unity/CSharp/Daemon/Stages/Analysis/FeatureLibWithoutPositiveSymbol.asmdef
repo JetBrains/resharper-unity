@@ -1,0 +1,7 @@
+{
+  "name": "FeatureLib",
+  "defineConstraints": [
+    "!FEATURE_X",
+    "FEATURE_A || FEATURE_B"
+  ]
+}

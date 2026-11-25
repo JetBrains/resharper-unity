@@ -1,0 +1,6 @@
+{
+  "name": "FeatureLib",
+  "defineConstraints": [
+    "FEATURE_X"
+  ]
+}
