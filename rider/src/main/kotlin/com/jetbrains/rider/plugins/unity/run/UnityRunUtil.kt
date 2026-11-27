@@ -45,12 +45,24 @@ object UnityRunUtil {
     private val logger = Logger.getInstance(UnityRunUtil::class.java)
     private val engineNames = arrayOf(EngineConstants.UnityEngineName, EngineConstants.TuanjieEngineName)
 
+    private const val UNITY_CLI_NAME = "unity"
+    private val UNITY_CLI_ARGS = setOf("serve", "mcp")
+
+    private enum class UnityEditorArgs(val value: String) {
+        PROJECT_PATH("-projectPath"),
+        CREATE_PROJECT("-createProject"),
+        NAME("-name"),
+        UMP_PROCESS_ROLE("-ump-process-role"),
+        UMP_WINDOW_TITLE("-ump-window-title"),
+        VPID("-vpId")
+    }
+
     fun isUnityEditorProcess(processInfo: ProcessInfo): Boolean {
         val name = processInfo.executableDisplayName
 
         // For symlinks
         val canonicalName = if (processInfo.executableCannonicalPath.isPresent) {
-            Paths.get(processInfo.executableCannonicalPath.get()).fileName.toString()
+            StringUtil.trimEnd(Paths.get(processInfo.executableCannonicalPath.get()).fileName.toString(), ".exe", true)
         }
         else name
 
@@ -69,12 +81,27 @@ object UnityRunUtil {
                     || canonicalName.equals("${engineName}_s.debug", true)
                    )
             {
+                if (isUnityCliProcess(processInfo, canonicalName)) {
+                    logger.debug("isUnityEditorProcess? FALSE, the Unity CLI: '", name, "', '", canonicalName, "'")
+                    return false
+                }
                 logger.debug("isUnityEditorProcess? TRUE!: '", name, "', '", canonicalName, "'")
                 return true
             }
         }
         logger.debug("isUnityEditorProcess? FALSE!: '", name, "', '", canonicalName, "'")
         return false
+    }
+
+    private fun isUnityCliProcess(processInfo: ProcessInfo, canonicalName: String): Boolean {
+        // Try to guess if it's the Unity CLI.
+        // Unity CLI usually runs with the `serve` or `mcp` argument, e.g.,
+        //      unity mcp
+        // Additionally, check that there are no Unity Editor specific arguments.
+        if (canonicalName != UNITY_CLI_NAME) return false
+        val args = processInfo.args.trim()
+        if (args.substringBefore(' ') !in UNITY_CLI_ARGS) return false
+        return UnityEditorArgs.entries.none { args.contains(it.value, ignoreCase = true) }
     }
 
     fun getUnityProcessInfo(processInfo: ProcessInfo, project: Project): UnityLocalProcessExtraDetails? {
@@ -144,7 +171,9 @@ object UnityRunUtil {
         while (i < tokens.size) {
             val token = tokens[i++]
             if (i < tokens.size - 1) {
-                if (projectPath == null && (token.equals("-projectPath", true) || token.equals("-createProject", true))) {
+                if (projectPath == null &&
+                    (token.equals(UnityEditorArgs.PROJECT_PATH.value, true) || token.equals(UnityEditorArgs.CREATE_PROJECT.value, true))
+                ) {
                     // For an unquoted command line, the next token isn't guaranteed to be the whole path. If the path
                     // contains a space-hyphen-char (e.g. `-projectPath /Users/matt/Projects/space game -is great -yeah`)
                     // they will be split as multiple tokens. Concatenate subsequent tokens until we have the longest valid
@@ -163,13 +192,13 @@ object UnityRunUtil {
 
                     projectPath = lastValid
                 }
-                else if (token.equals("-name", true) && i < tokens.size - 1) {
+                else if (token.equals(UnityEditorArgs.NAME.value, true) && i < tokens.size - 1) {
                     name = StringUtil.unquoteString(tokens[i++])
                 }
-                else if (token.equals("-ump-process-role", true) && i < tokens.size - 1) {
+                else if (token.equals(UnityEditorArgs.UMP_PROCESS_ROLE.value, true) && i < tokens.size - 1) {
                     umpProcessRole = StringUtil.unquoteString(tokens[i++])
                 }
-                else if (token.equals("-ump-window-title", true) && i < tokens.size - 1) {
+                else if (token.equals(UnityEditorArgs.UMP_WINDOW_TITLE.value, true) && i < tokens.size - 1) {
                     umpWindowTitle = StringUtil.unquoteString(tokens[i++])
                 }
             }
@@ -177,7 +206,7 @@ object UnityRunUtil {
                 // For virtual players, we could also look at `-editor-mode`, `--virtual-project-clone`, `-mainProcessId` and possibly
                 // `-library-redirect` and `-readonly`, but we don't need the information, they would just be indicators that this is a
                 // virtual player
-                if (token.startsWith("-vpId=", true)) {
+                if (token.startsWith("${UnityEditorArgs.VPID.value}=", true)) {
                     vpId = token.substringAfter("=")
                 }
             }
