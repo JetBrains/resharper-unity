@@ -7,8 +7,8 @@
         <PackageLock Include="JetBrains.Build.Platform.DistributedCache" Version="1.2.20261111.271" />
         <PackageLock Include="JetBrains.FormatRipper" Version="3.0.0" IsDevelopmentDependency="True" />
         <PackageLock Include="JetBrains.HabitatDetector" Version="1.5.1" IsDevelopmentDependency="True" />
-        <PackageLock Include="JetBrains.Lifetimes" Version="2026.3.2" />
-        <PackageLock Include="JetBrains.RdFramework" Version="2026.3.2" />
+        <PackageLock Include="JetBrains.Lifetimes" Version="2027.1.0" />
+        <PackageLock Include="JetBrains.RdFramework" Version="2027.1.0" />
         <PackageLock Include="JetBrains.ReSharper.TestRunner.Abstractions" Version="2.16.1" />
         <PackageLock Include="JetBrains.Vestris.ResourceLib" Version="1.4.20210120.2" />
         <PackageLock Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3"  IsDevelopmentDependency="True" />
