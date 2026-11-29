@@ -1,22 +1,6 @@
 load("@community//build:jps_module.bzl", "jps_module")
-load("@community//platform/build-scripts/bazel-rules:dist_plugin.bzl", "dist_plugin")
 load("@community//platform/build-scripts/bazel-rules:ij_plugin.bzl", "ij_plugin")
 load("@rules_jvm//:jvm.bzl", "jvm_library")
-
-### auto-generated section `dev intellij.rider.plugins.unity.debugger.textureVisualizer` start
-dist_plugin(
-    content_modules = {
-        "intellij.rider.plugins.unity.debugger.textureVisualizer.common": "//dotnet/Plugins/ReSharperUnity/rider/src/textureVisualizer/common",
-        "intellij.rider.plugins.unity.debugger.textureVisualizer.frontend": "//dotnet/Plugins/ReSharperUnity/rider/src/textureVisualizer/frontend",
-        "intellij.rider.plugins.unity.debugger.textureVisualizer.backend": "//dotnet/Plugins/ReSharperUnity/rider/src/textureVisualizer/backend",
-    },
-    descriptor = "resources/META-INF/plugin.xml",
-    jars = {"lib/rider-plugins-unity-debugger-textureVisualizer.jar": ["intellij.rider.plugins.unity.debugger.textureVisualizer"]},
-    main_module = "intellij.rider.plugins.unity.debugger.textureVisualizer",
-    mode_refused_content_modules = {"frontend": ["intellij.rider.plugins.unity.debugger.textureVisualizer.backend"]},
-    module_labels = {"intellij.rider.plugins.unity.debugger.textureVisualizer": "//dotnet/Plugins/ReSharperUnity/rider/src/textureVisualizer"},
-)
-### auto-generated section `dev intellij.rider.plugins.unity.debugger.textureVisualizer` end
 
 ### auto-generated section `build intellij.rider.plugins.unity.debugger.textureVisualizer` start
 jvm_library(
