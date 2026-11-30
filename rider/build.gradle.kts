@@ -170,6 +170,7 @@ dependencies {
         bundledModule("intellij.rider.cpp.core.languages")
         bundledModule("intellij.rider.hlsl")
         bundledModule("intellij.css.actions")
+        bundledModule("intellij.xml.psi.impl")
         bundledPlugin("rider.intellij.plugin.appender")
         bundledPlugin("com.intellij.css")
         bundledPlugin("org.jetbrains.plugins.yaml")
