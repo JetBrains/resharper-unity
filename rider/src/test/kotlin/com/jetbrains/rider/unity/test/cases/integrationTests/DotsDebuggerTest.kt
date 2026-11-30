@@ -138,8 +138,6 @@ abstract class DotsDebuggerTest() : IntegrationTestWithUnityProjectBase() {
 class DotsDebuggerTestUnity2022 : DotsDebuggerTest() {
     init {
         addMute(Mute("RIDER-133998"), ::checkUnityPausePoint)
-        addMute(Mute("RIDER-141685"), ::checkBreakpointInDOTSCode)
-        addMute(Mute("RIDER-141685"), ::checkRefPresentationInDOTSCode)
     }
 }
 
@@ -149,8 +147,6 @@ class DotsDebuggerTestUnity2022 : DotsDebuggerTest() {
 class DotsDebuggerTestUnity6_3 : DotsDebuggerTest() {
     init {
         addMute(Mute("RIDER-125876"), ::checkUnityPausePoint)
-        addMute(Mute("RIDER-141685"), ::checkBreakpointInDOTSCode)
-        addMute(Mute("RIDER-141685"), ::checkRefPresentationInDOTSCode)
     }
 }
 
