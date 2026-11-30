@@ -92,7 +92,6 @@ file class ShaderKeywordsHighlightProcess(
     public void Execute(Action<DaemonStageResult> committer)
     {
         using var activityCookie = Interruption.Current.Add(new PollingInterruptionSource(() => DaemonProcess.InterruptFlag));
-        using var checkCookie = new CppEnsureCheckForInterruptCookie();
         using var prioritisedCookie = new CppResolveMutexInterruptCookie(file);
 
         using var compilationContextCookie = CompilationContextCookie.OverrideOrCreate(file.ResolveContext);
