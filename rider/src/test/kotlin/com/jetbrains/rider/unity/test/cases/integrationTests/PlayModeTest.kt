@@ -105,7 +105,7 @@ class PlayModeTestUnity6_5 : PlayModeTest(){}
 
 @TestEnvironment(platform = [PlatformType.WINDOWS_ALL, PlatformType.MAC_OS_ALL])
 @UnityTestSettings(unityVersion = UnityVersion.V7_0)
-@TestSettings(buildTool = BuildTool.AUTODETECT, sdkVersion = SdkVersion.AUTODETECT)
+@TestSettings(buildTool = BuildTool.SDK, sdkVersion = SdkVersion.DOT_NET_10)
 class PlayModeTestUnity7_0 : PlayModeTest(){}
 
 @TestEnvironment(platform = [PlatformType.WINDOWS_ALL, PlatformType.MAC_OS_ALL])

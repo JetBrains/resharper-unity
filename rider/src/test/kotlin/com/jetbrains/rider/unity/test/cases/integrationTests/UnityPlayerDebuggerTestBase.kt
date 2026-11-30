@@ -126,6 +126,6 @@ class UnityPlayerDebuggerTest {
 
     @Nested
     @UnityTestSettings(unityVersion = UnityVersion.V7_0, unityBackend = UnityBackend.CoreCLR)
-    @TestSettings(buildTool = BuildTool.AUTODETECT, sdkVersion = SdkVersion.AUTODETECT)
+    @TestSettings(buildTool = BuildTool.SDK, sdkVersion = SdkVersion.DOT_NET_10)
     inner class TestCoreCLRUnityBuild7_0 : UnityPlayerDebuggerTestBase()
 }
