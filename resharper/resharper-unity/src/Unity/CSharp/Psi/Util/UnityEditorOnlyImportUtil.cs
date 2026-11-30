@@ -240,14 +240,10 @@ public static class UnityEditorOnlyImportUtil
 
     private static HashSet<string> GetSymbolsRequiredByProject(AsmDefCache asmDefCache, IProject project)
     {
-        var constraints = asmDefCache.GetDefineConstraints(project.Name);
-        if (constraints.Count == 0)
-        {
-            // a '.Player' project is generated from the same .asmdef as the editor one
-            var strippedName = Core.ProjectModel.ProjectExtensions.StripPlayerSuffix(project.Name);
-            if (!strippedName.Equals(project.Name, StringComparison.Ordinal))
-                constraints = asmDefCache.GetDefineConstraints(strippedName);
-        }
+        var (assemblyName, location) = asmDefCache.TryGetAsmDefLocationForProject(project.Name);
+        var constraints = location.IsEmpty
+            ? EmptyList<string>.Instance
+            : asmDefCache.GetDefineConstraints(assemblyName);
 
         var symbols = new HashSet<string>(StringComparer.Ordinal);
         foreach (var constraint in constraints)
