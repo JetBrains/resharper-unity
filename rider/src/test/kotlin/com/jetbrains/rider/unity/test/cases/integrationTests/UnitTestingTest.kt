@@ -50,7 +50,6 @@ abstract class UnitTestingTest() : IntegrationTestWithUnityProjectBase() {
         }
     }
 
-    //@Mute("RIDER-95762")
     @Test // RIDER-54359. Check refresh assets before Test
     @ChecklistItems(["Refresh assets before test"])
     fun checkRefreshBeforeTest() {
