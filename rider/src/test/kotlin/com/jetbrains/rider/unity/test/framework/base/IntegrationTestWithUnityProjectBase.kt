@@ -20,7 +20,9 @@ import com.jetbrains.rider.test.scriptingApi.withPreparedUnityProjectCache
 import com.jetbrains.rider.unity.test.framework.api.getUnityDependentGoldFile
 import com.jetbrains.rider.unity.test.framework.api.startUnity
 import org.junit.jupiter.api.BeforeEach
+import java.nio.file.Files
 import java.nio.file.Path
+import java.nio.file.StandardCopyOption
 import java.time.Duration
 import kotlin.io.path.exists
 import kotlin.io.path.pathString
@@ -63,6 +65,7 @@ abstract class IntegrationTestWithUnityProjectBase : IntegrationTestWithGenerate
         unityProjectPath = putUnityProjectToTempTestDir(testMethod.solution!!.name, testWorkDirectory, solutionSourceRootDirectory, testDataDirectory)
         val riderPackageVersion = getRiderPackageVersion(engineVersion)
         withPreparedUnityProjectCache(unityProjectPath, unityExecutable, riderPackageVersion) {
+            useManifestForEngineVersion(unityProjectPath)
             setRiderPackageVersion(unityProjectPath, riderPackageVersion)
 
             val attemptsCount = 3
@@ -91,5 +94,11 @@ abstract class IntegrationTestWithUnityProjectBase : IntegrationTestWithGenerate
             false
         }
         super.setUpTestCaseSolution()
+    }
+
+    private fun useManifestForEngineVersion(projectPath: Path) {
+        val versionManifest = projectPath.resolve("manifest.${engineVersion.version}.json")
+        if (!versionManifest.exists()) return
+        Files.move(versionManifest, projectPath.resolve("Packages/manifest.json"), StandardCopyOption.REPLACE_EXISTING)
     }
 }
