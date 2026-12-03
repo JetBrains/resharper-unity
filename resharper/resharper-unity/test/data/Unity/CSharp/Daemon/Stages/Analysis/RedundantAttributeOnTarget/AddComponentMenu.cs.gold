@@ -1,62 +1,62 @@
 ﻿using System;
 using UnityEngine;
-|using UnityEditor;|(0)
+using UnityEditor;
 
-[assembly: |AddComponentMenu|(1)]
+[assembly: |AddComponentMenu|(0)]
 
 [AddComponentMenu]
 public class Foo
 {
-    [|AddComponentMenu|(2)]
+    [|AddComponentMenu|(1)]
     public Foo()
     {
     }
 
-    [|AddComponentMenu|(3)]
+    [|AddComponentMenu|(2)]
     public string Field;
 
-    [|AddComponentMenu|(4)]
+    [|AddComponentMenu|(3)]
     public const string ConstField = "Hello world";
 
-    [|AddComponentMenu|(5)]
+    [|AddComponentMenu|(4)]
     public string Property { get; set; }
 
-    [|AddComponentMenu|(6)]
-    [return: |AddComponentMenu|(7)]
-    public string Method<[|AddComponentMenu|(8)] T>([|AddComponentMenu|(9)] int param1)
+    [|AddComponentMenu|(5)]
+    [return: |AddComponentMenu|(6)]
+    public string Method<[|AddComponentMenu|(7)] T>([|AddComponentMenu|(8)] int param1)
     {
         return null;
     }
 
-    [|AddComponentMenu|(10)]
+    [|AddComponentMenu|(9)]
     public event EventHandler MyEvent;
 
-    [field: |AddComponentMenu|(11)]
+    [field: |AddComponentMenu|(10)]
     public event EventHandler MyEvent2;
 }
 
-[|AddComponentMenu|(12)]
+[|AddComponentMenu|(11)]
 public delegate void MyEventHandler(object sender, EventArgs e);
 
-[|AddComponentMenu|(13)]
+[|AddComponentMenu|(12)]
 public struct Bar
 {
 }
 
-[|AddComponentMenu|(14)]
+[|AddComponentMenu|(13)]
 public enum Baz
 {
     One,
     Two
 }
 
-[|AddComponentMenu|(15)]
+[|AddComponentMenu|(14)]
 public interface Quux
 {
 }
 
 ---------------------------------------------------------
-(0): ReSharper Suggestion: Namespace 'UnityEditor' is imported without an '#if UNITY_EDITOR' guard
+(0): ReSharper Dead Code: Attribute 'UnityEngine.AddComponentMenu' is redundant on this declaration type. It is only used when applied to 'Class' declarations.
 (1): ReSharper Dead Code: Attribute 'UnityEngine.AddComponentMenu' is redundant on this declaration type. It is only used when applied to 'Class' declarations.
 (2): ReSharper Dead Code: Attribute 'UnityEngine.AddComponentMenu' is redundant on this declaration type. It is only used when applied to 'Class' declarations.
 (3): ReSharper Dead Code: Attribute 'UnityEngine.AddComponentMenu' is redundant on this declaration type. It is only used when applied to 'Class' declarations.
@@ -71,4 +71,3 @@ public interface Quux
 (12): ReSharper Dead Code: Attribute 'UnityEngine.AddComponentMenu' is redundant on this declaration type. It is only used when applied to 'Class' declarations.
 (13): ReSharper Dead Code: Attribute 'UnityEngine.AddComponentMenu' is redundant on this declaration type. It is only used when applied to 'Class' declarations.
 (14): ReSharper Dead Code: Attribute 'UnityEngine.AddComponentMenu' is redundant on this declaration type. It is only used when applied to 'Class' declarations.
-(15): ReSharper Dead Code: Attribute 'UnityEngine.AddComponentMenu' is redundant on this declaration type. It is only used when applied to 'Class' declarations.

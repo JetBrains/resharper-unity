@@ -1,62 +1,62 @@
 ﻿using System;
 using UnityEngine;
-|using UnityEditor;|(0)
+using UnityEditor;
 
-[assembly: |ExecuteInEditMode|(1)]
+[assembly: |ExecuteInEditMode|(0)]
 
 [ExecuteInEditMode]
 public class Foo
 {
-    [|ExecuteInEditMode|(2)]
+    [|ExecuteInEditMode|(1)]
     public Foo()
     {
     }
 
-    [|ExecuteInEditMode|(3)]
+    [|ExecuteInEditMode|(2)]
     public string Field;
 
-    [|ExecuteInEditMode|(4)]
+    [|ExecuteInEditMode|(3)]
     public const string ConstField = "Hello world";
 
-    [|ExecuteInEditMode|(5)]
+    [|ExecuteInEditMode|(4)]
     public string Property { get; set; }
 
-    [|ExecuteInEditMode|(6)]
-    [return: |ExecuteInEditMode|(7)]
-    public string Method<[|ExecuteInEditMode|(8)] T>([|ExecuteInEditMode|(9)] int param1)
+    [|ExecuteInEditMode|(5)]
+    [return: |ExecuteInEditMode|(6)]
+    public string Method<[|ExecuteInEditMode|(7)] T>([|ExecuteInEditMode|(8)] int param1)
     {
         return null;
     }
 
-    [|ExecuteInEditMode|(10)]
+    [|ExecuteInEditMode|(9)]
     public event EventHandler MyEvent;
 
-    [field: |ExecuteInEditMode|(11)]
+    [field: |ExecuteInEditMode|(10)]
     public event EventHandler MyEvent2;
 }
 
-[|ExecuteInEditMode|(12)]
+[|ExecuteInEditMode|(11)]
 public delegate void MyEventHandler(object sender, EventArgs e);
 
-[|ExecuteInEditMode|(13)]
+[|ExecuteInEditMode|(12)]
 public struct Bar
 {
 }
 
-[|ExecuteInEditMode|(14)]
+[|ExecuteInEditMode|(13)]
 public enum Baz
 {
     One,
     Two
 }
 
-[|ExecuteInEditMode|(15)]
+[|ExecuteInEditMode|(14)]
 public interface Quux
 {
 }
 
 ---------------------------------------------------------
-(0): ReSharper Suggestion: Namespace 'UnityEditor' is imported without an '#if UNITY_EDITOR' guard
+(0): ReSharper Dead Code: Attribute 'UnityEngine.ExecuteInEditMode' is redundant on this declaration type. It is only used when applied to 'Class' declarations.
 (1): ReSharper Dead Code: Attribute 'UnityEngine.ExecuteInEditMode' is redundant on this declaration type. It is only used when applied to 'Class' declarations.
 (2): ReSharper Dead Code: Attribute 'UnityEngine.ExecuteInEditMode' is redundant on this declaration type. It is only used when applied to 'Class' declarations.
 (3): ReSharper Dead Code: Attribute 'UnityEngine.ExecuteInEditMode' is redundant on this declaration type. It is only used when applied to 'Class' declarations.
@@ -71,4 +71,3 @@ public interface Quux
 (12): ReSharper Dead Code: Attribute 'UnityEngine.ExecuteInEditMode' is redundant on this declaration type. It is only used when applied to 'Class' declarations.
 (13): ReSharper Dead Code: Attribute 'UnityEngine.ExecuteInEditMode' is redundant on this declaration type. It is only used when applied to 'Class' declarations.
 (14): ReSharper Dead Code: Attribute 'UnityEngine.ExecuteInEditMode' is redundant on this declaration type. It is only used when applied to 'Class' declarations.
-(15): ReSharper Dead Code: Attribute 'UnityEngine.ExecuteInEditMode' is redundant on this declaration type. It is only used when applied to 'Class' declarations.

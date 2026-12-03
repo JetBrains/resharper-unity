@@ -11,8 +11,7 @@ namespace JetBrains.ReSharper.Plugins.Unity.CSharp.Psi.Util;
 /// <summary>
 /// Tells whether a type imported from inside '#if UNITY_EDITOR' is editor-only, so that its 'using' directive has to be
 /// guarded by the very same condition. It decides nothing itself: the evidence is
-/// <see cref="UnityEditorOnlyImportUtil.GetSymbolsRequiredByImport" />, the very same call the inspection which reports
-/// imports already in the file makes, so the two cannot drift apart and have the IDE contradict itself.
+/// <see cref="UnityEditorOnlyImportUtil.GetSymbolsRequiredByImport" />.
 ///
 /// The rules are deliberately biased towards saying "available": a target we fail to recognise as editor-only keeps
 /// today's behaviour, while a wrongly guarded import would silently break a later unconditional usage.

@@ -187,16 +187,9 @@ namespace JetBrains.ReSharper.Plugins.Unity.Resources
     public static string ExpensiveMethodInvocation => ResourceManager.GetString("ExpensiveMethodInvocation");
     public static string ExpensiveMethodInvocation_RiderPresentableName => ResourceManager.GetString("ExpensiveMethodInvocation_RiderPresentableName");
     public static string ExpensiveMethodInvocationMessage => ResourceManager.GetString("ExpensiveMethodInvocationMessage");
-    public static string EditorOnlyImportIsNotGuarded => ResourceManager.GetString("EditorOnlyImportIsNotGuarded");
-    public static string EditorOnlyImportIsNotGuardedDescription => ResourceManager.GetString("EditorOnlyImportIsNotGuardedDescription");
-    public static string EditorOnlyImportIsNotGuardedMessage => ResourceManager.GetString("EditorOnlyImportIsNotGuardedMessage");
-    public static string GuardEditorOnlyImport => ResourceManager.GetString("GuardEditorOnlyImport");
-    public static string AlwaysGuardImport => ResourceManager.GetString("AlwaysGuardImport");
-    public static string NeverGuardImport => ResourceManager.GetString("NeverGuardImport");
     public static string ConditionalCompilation_Header_Text => ResourceManager.GetString("ConditionalCompilation_Header_Text");
     public static string ConditionalImportsOptionPageTitle => ResourceManager.GetString("ConditionalImportsOptionPageTitle");
     public static string ScopeANewImportToTheConditionOfItsUsage_BoolOption_Text => ResourceManager.GetString("ScopeANewImportToTheConditionOfItsUsage_BoolOption_Text");
-    public static string AskWhichSymbolANewImportNeeds_BoolOption_Text => ResourceManager.GetString("AskWhichSymbolANewImportNeeds_BoolOption_Text");
     public static string GuardTheFollowingImportsWith_Text => ResourceManager.GetString("GuardTheFollowingImportsWith_Text");
     public static string ImportedNamespaceOrType_ColumnHeader_Text => ResourceManager.GetString("ImportedNamespaceOrType_ColumnHeader_Text");
     public static string RequiredSymbol_ColumnHeader_Text => ResourceManager.GetString("RequiredSymbol_ColumnHeader_Text");

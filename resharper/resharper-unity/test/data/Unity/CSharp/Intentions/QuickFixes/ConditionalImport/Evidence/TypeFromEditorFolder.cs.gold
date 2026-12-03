@@ -1,0 +1,15 @@
+﻿#define UNITY_EDITOR
+#if UNITY_EDITOR
+using EditorTools;
+#endif
+using UnityEngine;
+
+public class TestClass : MonoBehaviour
+{
+#if UNITY_EDITOR
+    public void Probe()
+    {
+        var type = typeof(Editor{caret}Gadget);
+    }
+#endif
+}

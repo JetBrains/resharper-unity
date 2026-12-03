@@ -1,26 +1,18 @@
-﻿||using UnityEditor;|(0)|(1)
+﻿|using UnityEditor;|(0)
 
 public class Foo : UnityEditor.AssetModificationProcessor
 {
-    public void |OnStatusUpdated|(2)()
+    public void |OnStatusUpdated|(1)()
     {
     }
 }
 
 ------------------------------------------------
-0: Namespace 'UnityEditor' is imported without an '#if UNITY_EDITOR' guard
-QUICKFIXES:
-Guard with '#if UNITY_EDITOR'
---Guard with '#if UNITY_EDITOR' in file
---Guard with '#if UNITY_EDITOR' in project
---Guard with '#if UNITY_EDITOR' in solution
-Guard with '#if UNITY_EDITOR' and remember it for 'UnityEditor'
-Never guard 'UnityEditor'
-1: Using directive is not required by the code and can be safely removed
+0: Using directive is not required by the code and can be safely removed
 QUICKFIXES:
 Remove unused directives in file
 --Remove unused directives in project
 --Remove unused directives in solution
-2: Missing static modifier
+1: Missing static modifier
 QUICKFIXES:
 Make 'OnStatusUpdated' static

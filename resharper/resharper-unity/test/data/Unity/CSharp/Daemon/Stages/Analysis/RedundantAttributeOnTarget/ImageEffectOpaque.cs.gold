@@ -1,62 +1,62 @@
 ﻿using System;
 using UnityEngine;
-|using UnityEditor;|(0)
+using UnityEditor;
 
-[assembly: |ImageEffectOpaque|(1)]
+[assembly: |ImageEffectOpaque|(0)]
 
-[|ImageEffectOpaque|(2)]
+[|ImageEffectOpaque|(1)]
 public class Foo
 {
-    [|ImageEffectOpaque|(3)]
+    [|ImageEffectOpaque|(2)]
     public Foo()
     {
     }
 
-    [|ImageEffectOpaque|(4)]
+    [|ImageEffectOpaque|(3)]
     public string Field;
 
-    [|ImageEffectOpaque|(5)]
+    [|ImageEffectOpaque|(4)]
     public const string ConstField = "Hello world";
 
-    [|ImageEffectOpaque|(6)]
+    [|ImageEffectOpaque|(5)]
     public string Property { get; set; }
 
     [ImageEffectOpaque]
-    [return: |ImageEffectOpaque|(7)]
-    public string Method<[|ImageEffectOpaque|(8)] T>([|ImageEffectOpaque|(9)] int param1)
+    [return: |ImageEffectOpaque|(6)]
+    public string Method<[|ImageEffectOpaque|(7)] T>([|ImageEffectOpaque|(8)] int param1)
     {
         return null;
     }
 
-    [|ImageEffectOpaque|(10)]
+    [|ImageEffectOpaque|(9)]
     public event EventHandler MyEvent;
 
-    [field: |ImageEffectOpaque|(11)]
+    [field: |ImageEffectOpaque|(10)]
     public event EventHandler MyEvent2;
 }
 
-[|ImageEffectOpaque|(12)]
+[|ImageEffectOpaque|(11)]
 public delegate void MyEventHandler(object sender, EventArgs e);
 
-[|ImageEffectOpaque|(13)]
+[|ImageEffectOpaque|(12)]
 public struct Bar
 {
 }
 
-[|ImageEffectOpaque|(14)]
+[|ImageEffectOpaque|(13)]
 public enum Baz
 {
     One,
     Two
 }
 
-[|ImageEffectOpaque|(15)]
+[|ImageEffectOpaque|(14)]
 public interface Quux
 {
 }
 
 ---------------------------------------------------------
-(0): ReSharper Suggestion: Namespace 'UnityEditor' is imported without an '#if UNITY_EDITOR' guard
+(0): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectOpaque' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
 (1): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectOpaque' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
 (2): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectOpaque' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
 (3): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectOpaque' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
@@ -71,4 +71,3 @@ public interface Quux
 (12): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectOpaque' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
 (13): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectOpaque' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
 (14): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectOpaque' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
-(15): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectOpaque' is redundant on this declaration type. It is only used when applied to 'Method' declarations.

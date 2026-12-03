@@ -1,9 +1,0 @@
-﻿|using EditorTools;|(0)
-using UnityEngine;
-
-public class TestClass : MonoBehaviour
-{
-}
-
----------------------------------------------------------
-(0): ReSharper Suggestion: Namespace 'EditorTools' is imported without an '#if UNITY_EDITOR' guard

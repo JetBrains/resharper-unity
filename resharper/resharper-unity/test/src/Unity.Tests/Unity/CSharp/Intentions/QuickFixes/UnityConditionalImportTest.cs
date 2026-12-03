@@ -42,14 +42,12 @@ namespace JetBrains.ReSharper.Plugins.Tests.Unity.CSharp.Intentions.QuickFixes
 
         // '#if UNITY_ANDROID' says nothing about whether the type exists, and guarding an editor-only import with it
         // would not help anyway, the import would still be compiled into the Android player. The import is left alone
-        // and EditorOnlyImportNotGuardedAnalyzer is what reports it.
         [Test, TestSetting(typeof(CSharpUsingSettings), nameof(CSharpUsingSettings.AddImportsUnderUsageConditionalCompilation), true)]
         public void TestEditorTypeUnderUnrelatedCondition() { DoNamedTest2(); }
 
         // '#if A || B' guarantees neither symbol, so the usage context requires nothing and '#if UNITY_EDITOR || FOO'
-        // is no guard at all - the same verdict EditorOnlyImportNotGuardedTests reaches for the same shape on the
-        // reporting half, which is the point: the two halves have to agree. This is the only test whose usage context
-        // is a disjunction, so it is the only one which reaches PreprocessorCondition.GetRequiredSymbols' empty exit
+        // is no guard at all. This is the only test whose usage context is a disjunction, so it is the only one which
+        // reaches PreprocessorCondition.GetRequiredSymbols' empty exit
         [Test, TestSetting(typeof(CSharpUsingSettings), nameof(CSharpUsingSettings.AddImportsUnderUsageConditionalCompilation), true)]
         public void TestEditorTypeUnderOrCondition() { DoNamedTest2(); }
 
@@ -108,8 +106,7 @@ namespace JetBrains.ReSharper.Plugins.Tests.Unity.CSharp.Intentions.QuickFixes
         // KNOWN GAP, and this gold records it rather than the intent: two distinct missing imports in one file, and
         // neither comes out guarded. The scoped fix refuses region analysis for any file with more than one import
         // coming, because the veto runs after the directive is inserted while positioning happens before it, so the
-        // two cannot share a predicate. EditorOnlyImportNotGuardedAnalyzer still reports the unguarded import, so the
-        // user is told even though the fix does not act. This test goes red the day a pre-insertion predicate lands
+        // two cannot share a predicate. This test goes red the day a pre-insertion predicate lands
         [Test, TestSetting(typeof(CSharpUsingSettings), nameof(CSharpUsingSettings.AddImportsUnderUsageConditionalCompilation), true)]
         public void TestTwoMissingImportsAreNotGuarded() { DoNamedTest2(); }
     }
@@ -128,6 +125,96 @@ namespace JetBrains.ReSharper.Plugins.Tests.Unity.CSharp.Intentions.QuickFixes
         // added through its relative path on purpose, the 'Editor' project folder is what is under test
         [Test, TestSetting(typeof(CSharpUsingSettings), nameof(CSharpUsingSettings.AddImportsUnderUsageConditionalCompilation), true)]
         public void TestEditorTypeInEditorFolderFile() { DoTestSolution(@"Editor\EditorTypeInEditorFolderFile.cs"); }
+    }
+
+    /// <summary>
+    /// The evidence steps of <c>UnityEditorOnlyImportUtil.GetSymbolsRequiredByImport</c>, seen through the insertion
+    /// path: the .asmdef of the declaring assembly, the declarations' own '#if's, the 'Editor' folders, and the
+    /// recorded answers.
+    /// </summary>
+    [TestUnity]
+    public class UnityConditionalImportEvidenceTest : CSharpQuickFixTestBase<ImportTypeFix>
+    {
+        protected override string RelativeTestDataPath => @"CSharp\Intentions\QuickFixes\ConditionalImport\Evidence";
+
+        protected override bool ExpandScopedActions => false;
+
+        // the .asmdef of the declaring assembly has 'defineConstraints: FEATURE_X'
+        [Test, TestSetting(typeof(CSharpUsingSettings), nameof(CSharpUsingSettings.AddImportsUnderUsageConditionalCompilation), true)]
+        public void TestTypeFromConstrainedAsmDef() { DoAsmDefTest("FeatureLib", "FeatureLib.asmdef"); }
+
+        // a '.Player' project takes the constraints of the .asmdef without the suffix
+        [Test, TestSetting(typeof(CSharpUsingSettings), nameof(CSharpUsingSettings.AddImportsUnderUsageConditionalCompilation), true)]
+        public void TestTypeFromPlayerProjectOfConstrainedAsmDef() { DoAsmDefTest("FeatureLib.Player", "FeatureLib.asmdef"); }
+
+        // the constraints of the file's own assembly hold wherever the file compiles
+        [Test, TestProjectName("FeatureLib"),
+         TestSetting(typeof(CSharpUsingSettings), nameof(CSharpUsingSettings.AddImportsUnderUsageConditionalCompilation), true)]
+        public void TestTypeFromOwnConstrainedAsmDef() { DoNamedTest2("FeatureLib.asmdef", "FeatureLib.cs"); }
+
+        // '!FEATURE_X' and 'FEATURE_A || FEATURE_B' name no symbol a guard could use
+        [Test, TestSetting(typeof(CSharpUsingSettings), nameof(CSharpUsingSettings.AddImportsUnderUsageConditionalCompilation), true)]
+        public void TestTypeFromAsmDefWithoutPositiveSymbol() { DoAsmDefTest("FeatureLib", "FeatureLibWithoutPositiveSymbol.asmdef"); }
+
+        // the namespace is declared only in an 'editor' folder
+        [Test, TestSetting(typeof(CSharpUsingSettings), nameof(CSharpUsingSettings.AddImportsUnderUsageConditionalCompilation), true)]
+        public void TestTypeFromEditorFolder() { DoNamedTest2(@"editor\EditorTools.cs"); }
+
+        // ... and here also outside it, so the player has it too
+        [Test, TestSetting(typeof(CSharpUsingSettings), nameof(CSharpUsingSettings.AddImportsUnderUsageConditionalCompilation), true)]
+        public void TestTypeFromEditorFolderAlsoDeclaredOutside() { DoNamedTest2(@"editor\EditorTools.cs"); }
+
+        // both files declare the namespace under '#if FOO'
+        [Test, TestSetting(typeof(CSharpUsingSettings), nameof(CSharpUsingSettings.AddImportsUnderUsageConditionalCompilation), true)]
+        public void TestTypeDeclaredUnderConditionInTwoFiles() { DoNamedTest2("FooLibUnderCondition.cs"); }
+
+        // ... and here one of them declares it without a condition
+        [Test, TestSetting(typeof(CSharpUsingSettings), nameof(CSharpUsingSettings.AddImportsUnderUsageConditionalCompilation), true)]
+        public void TestTypeDeclaredUnconditionallyInOneOfTwoFiles() { DoNamedTest2("FooLibUnderCondition.cs"); }
+
+        // the namespace sits under two nested '#if's, so the import needs both symbols
+        [Test, TestSetting(typeof(CSharpUsingSettings), nameof(CSharpUsingSettings.AddImportsUnderUsageConditionalCompilation), true)]
+        public void TestTypeNeedsTwoSymbols() { DoNamedTest2(); }
+
+        // the namespace is in the '#else' branch of '#if FEATURE_X' in another file. A '#define' holds only in its
+        // own file, so the usage under '#if FEATURE_X' compiles too. The '#else' branch needs no symbol, so the
+        // import gets no guard
+        [Test, TestSetting(typeof(CSharpUsingSettings), nameof(CSharpUsingSettings.AddImportsUnderUsageConditionalCompilation), true)]
+        public void TestTypeDeclaredInElseBranch() { DoNamedTest2("ElseBranchLib.cs"); }
+
+        // the namespace is in the '#elif FEATURE_Y' branch of '#if FEATURE_X', so the import needs FEATURE_Y only
+        [Test, TestSetting(typeof(CSharpUsingSettings), nameof(CSharpUsingSettings.AddImportsUnderUsageConditionalCompilation), true)]
+        public void TestTypeDeclaredInElifBranch() { DoNamedTest2(); }
+
+        // a recorded answer with two symbols: the conjunction has to survive the round trip through the list
+        [Test,
+         TestSetting(typeof(CSharpUsingSettings), nameof(CSharpUsingSettings.AddImportsUnderUsageConditionalCompilation), true),
+         TestIndexedSetting(typeof(CSharpUsingSettings), nameof(CSharpUsingSettings.ConditionalCompilationImports), "PlainLib", "FEATURE_A && FEATURE_B", null)]
+        public void TestListEntryWithTwoSymbols() { DoNamedTest2(); }
+
+        // 'UNITY_EDITOR_' is not a reserved prefix, so a user define which starts with it is no editor guard
+        [Test, TestSetting(typeof(CSharpUsingSettings), nameof(CSharpUsingSettings.AddImportsUnderUsageConditionalCompilation), true)]
+        public void TestEditorTypeUnderUserDefineWithEditorPrefix() { DoNamedTest2(); }
+
+        // Unity lower-cases the script path, so 'editor' is an editor folder too. Added by relative path for that
+        [Test, TestSetting(typeof(CSharpUsingSettings), nameof(CSharpUsingSettings.AddImportsUnderUsageConditionalCompilation), true)]
+        public void TestEditorTypeInLowerCaseEditorFolderFile() { DoTestSolution(@"editor\EditorTypeInLowerCaseEditorFolderFile.cs"); }
+
+        // the test file is in the first project, which references the second project with the .asmdef. The cache
+        // finds the .asmdef by project name, so the second project gets the name the test gives
+        private void DoAsmDefTest(string libraryProjectName, string asmDefFile)
+        {
+            var oldName = SecondProjectName;
+            SecondProjectName = libraryProjectName;
+            try
+            {
+                DoTestSolution([TestName2, SecondProjectGuid.ToString()], [asmDefFile, "FeatureLib.cs"]);
+            }
+            finally
+            {
+                SecondProjectName = oldName;
+            }
+        }
     }
 
     /// <summary>

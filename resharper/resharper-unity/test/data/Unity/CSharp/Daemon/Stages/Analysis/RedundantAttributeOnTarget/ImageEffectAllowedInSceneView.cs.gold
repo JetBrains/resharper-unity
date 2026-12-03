@@ -1,62 +1,62 @@
 ﻿using System;
 using UnityEngine;
-|using UnityEditor;|(0)
+using UnityEditor;
 
-[assembly: |ImageEffectAllowedInSceneView|(1)]
+[assembly: |ImageEffectAllowedInSceneView|(0)]
 
 [ImageEffectAllowedInSceneView]
 public class Foo
 {
-    [|ImageEffectAllowedInSceneView|(2)]
+    [|ImageEffectAllowedInSceneView|(1)]
     public Foo()
     {
     }
 
-    [|ImageEffectAllowedInSceneView|(3)]
+    [|ImageEffectAllowedInSceneView|(2)]
     public string Field;
 
-    [|ImageEffectAllowedInSceneView|(4)]
+    [|ImageEffectAllowedInSceneView|(3)]
     public const string ConstField = "Hello world";
 
-    [|ImageEffectAllowedInSceneView|(5)]
+    [|ImageEffectAllowedInSceneView|(4)]
     public string Property { get; set; }
 
-    [|ImageEffectAllowedInSceneView|(6)]
-    [return: |ImageEffectAllowedInSceneView|(7)]
-    public string Method<[|ImageEffectAllowedInSceneView|(8)] T>([|ImageEffectAllowedInSceneView|(9)] int param1)
+    [|ImageEffectAllowedInSceneView|(5)]
+    [return: |ImageEffectAllowedInSceneView|(6)]
+    public string Method<[|ImageEffectAllowedInSceneView|(7)] T>([|ImageEffectAllowedInSceneView|(8)] int param1)
     {
         return null;
     }
 
-    [|ImageEffectAllowedInSceneView|(10)]
+    [|ImageEffectAllowedInSceneView|(9)]
     public event EventHandler MyEvent;
 
-    [field: |ImageEffectAllowedInSceneView|(11)]
+    [field: |ImageEffectAllowedInSceneView|(10)]
     public event EventHandler MyEvent2;
 }
 
-[|ImageEffectAllowedInSceneView|(12)]
+[|ImageEffectAllowedInSceneView|(11)]
 public delegate void MyEventHandler(object sender, EventArgs e);
 
-[|ImageEffectAllowedInSceneView|(13)]
+[|ImageEffectAllowedInSceneView|(12)]
 public struct Bar
 {
 }
 
-[|ImageEffectAllowedInSceneView|(14)]
+[|ImageEffectAllowedInSceneView|(13)]
 public enum Baz
 {
     One,
     Two
 }
 
-[|ImageEffectAllowedInSceneView|(15)]
+[|ImageEffectAllowedInSceneView|(14)]
 public interface Quux
 {
 }
 
 ---------------------------------------------------------
-(0): ReSharper Suggestion: Namespace 'UnityEditor' is imported without an '#if UNITY_EDITOR' guard
+(0): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectAllowedInSceneView' is redundant on this declaration type. It is only used when applied to 'Class' declarations.
 (1): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectAllowedInSceneView' is redundant on this declaration type. It is only used when applied to 'Class' declarations.
 (2): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectAllowedInSceneView' is redundant on this declaration type. It is only used when applied to 'Class' declarations.
 (3): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectAllowedInSceneView' is redundant on this declaration type. It is only used when applied to 'Class' declarations.
@@ -71,4 +71,3 @@ public interface Quux
 (12): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectAllowedInSceneView' is redundant on this declaration type. It is only used when applied to 'Class' declarations.
 (13): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectAllowedInSceneView' is redundant on this declaration type. It is only used when applied to 'Class' declarations.
 (14): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectAllowedInSceneView' is redundant on this declaration type. It is only used when applied to 'Class' declarations.
-(15): ReSharper Dead Code: Attribute 'UnityEngine.ImageEffectAllowedInSceneView' is redundant on this declaration type. It is only used when applied to 'Class' declarations.

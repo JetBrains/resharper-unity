@@ -1,25 +1,25 @@
 ﻿using System;
 using UnityEngine;
-|using UnityEditor;|(0)
+using UnityEditor;
 using UnityEditor.Callbacks;
 
-[assembly: |PostProcessScene|(1)]
+[assembly: |PostProcessScene|(0)]
 
-[|PostProcessScene|(2)]
+[|PostProcessScene|(1)]
 public class Foo
 {
-    [|PostProcessScene|(3)]
+    [|PostProcessScene|(2)]
     public Foo()
     {
     }
 
-    [|PostProcessScene|(4)]
+    [|PostProcessScene|(3)]
     public string Field;
 
-    [|PostProcessScene|(5)]
+    [|PostProcessScene|(4)]
     public const string ConstField = "Hello world";
 
-    [|PostProcessScene|(6)]
+    [|PostProcessScene|(5)]
     public string Property { get; set; }
 
     [PostProcessScene]
@@ -27,41 +27,41 @@ public class Foo
     {
     }
 
-    [return: |PostProcessScene|(7)]
-    public string Method<[|PostProcessScene|(8)] T>([|PostProcessScene|(9)] int param1)
+    [return: |PostProcessScene|(6)]
+    public string Method<[|PostProcessScene|(7)] T>([|PostProcessScene|(8)] int param1)
     {
         return null;
     }
 
-    [|PostProcessScene|(10)]
+    [|PostProcessScene|(9)]
     public event EventHandler MyEvent;
 
-    [field: |PostProcessScene|(11)]
+    [field: |PostProcessScene|(10)]
     public event EventHandler MyEvent2;
 }
 
-[|PostProcessScene|(12)]
+[|PostProcessScene|(11)]
 public delegate void MyEventHandler(object sender, EventArgs e);
 
-[|PostProcessScene|(13)]
+[|PostProcessScene|(12)]
 public struct Bar
 {
 }
 
-[|PostProcessScene|(14)]
+[|PostProcessScene|(13)]
 public enum Baz
 {
     One,
     Two
 }
 
-[|PostProcessScene|(15)]
+[|PostProcessScene|(14)]
 public interface Quux
 {
 }
 
 ---------------------------------------------------------
-(0): ReSharper Suggestion: Namespace 'UnityEditor' is imported without an '#if UNITY_EDITOR' guard
+(0): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.PostProcessSceneAttribute' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
 (1): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.PostProcessSceneAttribute' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
 (2): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.PostProcessSceneAttribute' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
 (3): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.PostProcessSceneAttribute' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
@@ -76,4 +76,3 @@ public interface Quux
 (12): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.PostProcessSceneAttribute' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
 (13): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.PostProcessSceneAttribute' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
 (14): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.PostProcessSceneAttribute' is redundant on this declaration type. It is only used when applied to 'Method' declarations.
-(15): ReSharper Dead Code: Attribute 'UnityEditor.Callbacks.PostProcessSceneAttribute' is redundant on this declaration type. It is only used when applied to 'Method' declarations.

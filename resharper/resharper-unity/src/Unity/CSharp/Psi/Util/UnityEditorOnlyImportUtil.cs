@@ -2,14 +2,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using JetBrains.ProjectModel;
 using JetBrains.ReSharper.Plugins.Unity.AsmDef.Feature.Services.Daemon;
 using JetBrains.ReSharper.Plugins.Unity.AsmDef.Psi.Caches;
 using JetBrains.ReSharper.Plugins.Unity.Core.ProjectModel;
 using JetBrains.ReSharper.Plugins.Unity.UnityEditorIntegration;
 using JetBrains.ReSharper.Psi;
-using JetBrains.ReSharper.Psi.CSharp.Parsing;
 using JetBrains.ReSharper.Psi.CSharp.Tree;
 using JetBrains.ReSharper.Psi.Tree;
 using JetBrains.Util;
@@ -18,12 +16,12 @@ using JetBrains.Util.DataStructures;
 namespace JetBrains.ReSharper.Plugins.Unity.CSharp.Psi.Util;
 
 /// <summary>
-/// Decides whether a 'using' directive imports something that only exists in the editor, and whether it is already
-/// guarded by a conditional compilation directive that keeps it out of the player.
+/// Decides which conditional compilation symbols an import needs, so that a new 'using' directive can be guarded by
+/// them and stay out of the player.
 ///
 /// Where there is no '.Player' project to resolve the target against, availability falls to Unity's own conventions:
 /// editor assemblies are named 'UnityEditor*' and editor-only source lives in 'Editor' folders. Both rules are biased
-/// towards saying "available anywhere", so a target we fail to recognise is simply not reported.
+/// towards saying "available anywhere", so a target we fail to recognise is simply not guarded.
 /// </summary>
 public static class UnityEditorOnlyImportUtil
 {
@@ -41,7 +39,7 @@ public static class UnityEditorOnlyImportUtil
     /// undocumented, but Unity writes them into every generated editor .csproj and into no '.Player' one.
     ///
     /// Closed on purpose: the 'UNITY_EDITOR_' prefix is not reserved, so matching it would read a user define such as
-    /// UNITY_EDITOR_TOOLS as an editor guard and leave the import unreported while the player build fails on it.
+    /// UNITY_EDITOR_TOOLS as an editor guard. An import guarded by it then fails in a player build which defines it.
     /// </summary>
     private static readonly HashSet<string> ourEditorImplyingDefines = new(StringComparer.Ordinal)
     {
@@ -110,12 +108,11 @@ public static class UnityEditorOnlyImportUtil
     /// both, Unity's naming conventions. Empty when nothing says it needs any, which is the answer to act on: guessing
     /// is worse than doing nothing here.
     ///
-    /// The one chain, asked by both the inspection and
-    /// <see cref="UnityConditionalImportAvailabilityProvider" />. The steps are private so they cannot be consumed one
-    /// at a time and drift apart, which shows up as the daemon reporting an import the quick fix declines to guard.
+    /// <see cref="UnityConditionalImportAvailabilityProvider" /> asks this chain. The steps are private, so a caller
+    /// cannot use one of them alone and get a different answer.
     ///
-    /// The user's recorded answers are not part of this: they outrank all of it, and the two callers read them as
-    /// different questions - see <c>UsingUtil.ResolveNewImportRegionCondition</c>.
+    /// The user's recorded answers are not part of this: they outrank all of it, see
+    /// <c>UsingUtil.ResolveNewImportRegionCondition</c>.
     /// </summary>
     public static IReadOnlyCollection<string> GetSymbolsRequiredByImport(string importedQualifiedName, ITreeNode context)
     {
@@ -146,10 +143,8 @@ public static class UnityEditorOnlyImportUtil
     /// The required symbols less the ones the file is compiled with whatever happens: an 'Editor' folder file has
     /// UNITY_EDITOR defined throughout, so guarding for it would write an always-true region. Only UNITY_EDITOR is
     /// dropped - an editor folder says nothing about *which* editor, so UNITY_EDITOR_OSX and its siblings still stand.
-    ///
-    /// Public because a recorded answer is subject to the same fact, having already outranked this chain.
     /// </summary>
-    public static IReadOnlyCollection<string> ExceptGuaranteedByFile(
+    private static IReadOnlyCollection<string> ExceptGuaranteedByFile(
         IReadOnlyCollection<string> requiredSymbols, IPsiSourceFile? sourceFile)
     {
         if (requiredSymbols.Count == 0 || !IsEditorOnlyFile(sourceFile))
@@ -215,7 +210,7 @@ public static class UnityEditorOnlyImportUtil
                     continue;
 
                 // our own assembly's constraints are met wherever this file compiles at all, otherwise every import
-                // inside a constrained assembly would be reported and given an always-true guard
+                // inside a constrained assembly would get an always-true guard
                 if (Equals(project, contextProject))
                     return EmptyList<string>.Instance;
 
@@ -301,19 +296,6 @@ public static class UnityEditorOnlyImportUtil
         }
 
         return hasDeclaringFiles;
-    }
-
-    /// <summary>
-    /// Whether the directive sits inside a preprocessor branch which can only be compiled with the given symbol defined.
-    /// </summary>
-    public static bool IsGuardedBy(IUsingDirective usingDirective, string requiredSymbol)
-    {
-        var containingFile = usingDirective.GetContainingFile();
-        if (containingFile == null)
-            return false;
-
-        return GetEnclosingBranchConditions(usingDirective)
-            .Any(condition => RequiresDefine(condition, requiredSymbol));
     }
 
     /// <summary>
@@ -439,8 +421,8 @@ public static class UnityEditorOnlyImportUtil
     }
 
     /// <summary>
-    /// The symbols without which the expression cannot hold. This is the dual of <see cref="RequiresDefine"/>: 'A &amp;&amp; B'
-    /// needs everything either side needs, 'A || B' only what both sides need, and a negation needs nothing.
+    /// The symbols without which the expression cannot hold: 'A &amp;&amp; B' needs everything either side needs,
+    /// 'A || B' only what both sides need, and a negation needs nothing.
     /// </summary>
     private static void CollectRequiredSymbols(IPreprocessorExpression? expression, HashSet<string> required)
     {
@@ -469,67 +451,6 @@ public static class UnityEditorOnlyImportUtil
             case IPreprocessorConditionalSymbol conditionalSymbol:
                 required.Add(conditionalSymbol.Name);
                 break;
-        }
-    }
-
-    private static bool RequiresDefine(IPreprocessorExpression? expression, string requiredSymbol)
-    {
-        switch (expression)
-        {
-            // 'A && B' holds the symbol when either side does
-            case IPreprocessorAndExpression andExpression:
-                return RequiresDefine(andExpression.LeftOperand, requiredSymbol)
-                       || RequiresDefine(andExpression.RightOperand, requiredSymbol);
-
-            // ... whereas 'A || B' only guarantees it when both sides do
-            case IPreprocessorOrExpression orExpression:
-                return RequiresDefine(orExpression.LeftOperand, requiredSymbol)
-                       && RequiresDefine(orExpression.RightOperand, requiredSymbol);
-
-            case IPreprocessorParenthesizedExpression parenthesizedExpression:
-                return RequiresDefine(parenthesizedExpression.Operand, requiredSymbol);
-
-            case IPreprocessorConditionalSymbol conditionalSymbol:
-                return Implies(conditionalSymbol.Name, requiredSymbol);
-
-            // a negated condition guarantees nothing, and neither does anything we cannot read
-            default:
-                return false;
-        }
-    }
-
-    /// <summary>
-    /// The qualified name of the namespace or type a directive imports, as the symbol cache knows it, i.e. without the
-    /// extern alias qualifier and without type arguments.
-    /// </summary>
-    public static string? GetImportedSymbolQualifiedName(IUsingDirective directive)
-    {
-        var referenceName = directive switch
-        {
-            IUsingSymbolDirective usingSymbolDirective                             => usingSymbolDirective.ImportedSymbolName,
-            IUsingAliasDirective { NamespaceOrType: IUserTypeUsage userTypeUsage } => userTypeUsage.ScalarTypeName,
-            _                                                                      => null
-        };
-
-        if (referenceName == null)
-            return null;
-
-        var builder = new StringBuilder();
-        Append(referenceName, builder);
-        return builder.ToString();
-
-        static void Append(IReferenceName referenceName, StringBuilder builder)
-        {
-            var qualifier = referenceName.Qualifier;
-
-            // an extern alias qualifier is not a part of the name the symbol cache knows
-            if (qualifier != null && referenceName.Delimiter?.GetTokenType() != CSharpTokenType.DOUBLE_COLON)
-            {
-                Append(qualifier, builder);
-                builder.Append('.');
-            }
-
-            builder.Append(referenceName.ShortName);
         }
     }
 }

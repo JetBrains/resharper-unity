@@ -18,8 +18,8 @@ namespace JetBrains.ReSharper.Plugins.Unity.Core.Application.UI.Options
 {
   /// <summary>
   /// The list of imports which need a conditional compilation symbol, mapping the imported name to the symbol.
-  /// Entries are written from the Alt+Enter menu as people answer for their own defines, so without a page like this
-  /// they accumulate answers with no way to review them, and a "never guard this" entry is silent by definition.
+  /// This page is the only place where entries are added, changed or removed. An entry with an empty symbol means
+  /// "never guard this import".
   /// </summary>
   public class ConditionalImportsModel : BeTreeGridExtensions.DictionaryModel<string, string>.FromIndexed
   {
@@ -57,16 +57,11 @@ namespace JetBrains.ReSharper.Plugins.Unity.Core.Application.UI.Options
       OptionsSettingsSmartContext optionsSettingsSmartContext)
       : base(lifetime, optionsPageContext, optionsSettingsSmartContext)
     {
-      // this page is the only place either setting is edited. They were briefly repeated on the C# code style page,
-      // where they are stored, and that read as two settings rather than one shown twice - so the rows came out and
-      // the storage stayed. Neither is gated on the other: asking governs the remember/ignore actions on the
-      // analyzer's Alt+Enter menu, which report an import already in the file and so run whether or not new imports
-      // are being scoped
+      // this page is the only place where the setting is edited. It was briefly repeated on the C# code style page,
+      // where it is stored, and that read as two settings rather than one shown twice, so the row came out and the
+      // storage stayed
       AddBoolOption(CSharpUsingSettingsAccessor.AddImportsUnderUsageConditionalCompilation,
         Strings.ScopeANewImportToTheConditionOfItsUsage_BoolOption_Text);
-
-      AddBoolOption(CSharpUsingSettingsAccessor.AskAboutConditionalCompilationImports,
-        Strings.AskWhichSymbolANewImportNeeds_BoolOption_Text);
 
       AddHeader(Strings.ConditionalCompilation_Header_Text);
 
