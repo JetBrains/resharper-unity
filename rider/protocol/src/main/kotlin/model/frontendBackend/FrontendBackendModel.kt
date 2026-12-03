@@ -209,6 +209,7 @@ object FrontendBackendModel : Ext(SolutionModel.Solution) {
 
         // Actions called from the backend to the frontend
         sink("activateRider", void).documentation = "Tell Rider to bring itself to the foreground. Called when opening a file from Unity"
+        sink("requestPromptOverlay", void).documentation = "Tell Rider to show the Air prompt overlay over Unity. Called when the user presses Ctrl twice in Unity"
         sink("activateUnityLogView", void).documentation = "Show the Unity log tool window. E.g. in response to compilation failure"
         sink("startUnity", void)
         sink("notifyAssetModeForceText", void)

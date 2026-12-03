@@ -192,6 +192,7 @@ namespace JetBrains.ReSharper.Plugins.Unity.Rider.Integration.Protocol
             AdviseProjectSettings(lifetime, backendUnityModel, frontendBackendModel);
             AdvisePlayControls(lifetime, backendUnityModel, frontendBackendModel);
             AdviseConsoleEvents(lifetime, backendUnityModel, frontendBackendModel);
+            AdvisePromptOverlayRequests(lifetime, backendUnityModel, frontendBackendModel);
             AdviseOpenFile(backendUnityModel, frontendBackendModel);
         }
 
@@ -237,6 +238,12 @@ namespace JetBrains.ReSharper.Plugins.Unity.Rider.Integration.Protocol
 
             backendUnityModel.ConsoleLogging.LastInitTime.FlowIntoRdSafe(lifetime, frontendBackendModel.ConsoleLogging.LastInitTime);
             backendUnityModel.ConsoleLogging.LastPlayTime.FlowIntoRdSafe(lifetime, frontendBackendModel.ConsoleLogging.LastPlayTime);
+        }
+
+        private static void AdvisePromptOverlayRequests(in Lifetime lifetime, BackendUnityModel backendUnityModel,
+                                                        FrontendBackendModel frontendBackendModel)
+        {
+            backendUnityModel.RequestPromptOverlay.Advise(lifetime, _ => frontendBackendModel.RequestPromptOverlay());
         }
 
         private void AdviseOpenFile(BackendUnityModel backendUnityModel, FrontendBackendModel frontendBackendModel)

@@ -1,0 +1,47 @@
+load("@community//build:jps_module.bzl", "jps_module")
+load("@community//platform/build-scripts/bazel-rules:content_module_jar.bzl", "content_module_jar")
+load("@rules_jvm//:jvm.bzl", "jvm_library")
+
+### auto-generated section `dev intellij.rider.plugins.unity.air.integration` start
+content_module_jar(module = ":rider-plugins-unity-air-integration")
+### auto-generated section `dev intellij.rider.plugins.unity.air.integration` end
+
+### auto-generated section `build intellij.rider.plugins.unity.air.integration` start
+jvm_library(
+    name = "rider-plugins-unity-air-integration",
+    srcs = glob(
+        [
+            "src/**/*.kt",
+            "src/**/*.java",
+            "src/**/*.form",
+        ],
+        allow_empty = True,
+    ),
+    module_name = "intellij.rider.plugins.unity.air.integration",
+    resource_strip_prefix = "resources",
+    resources = glob(
+        ["resources/**/*"],
+    ),
+    visibility = ["//visibility:public"],
+    runtime_deps = ["//dotnet/Plugins:rider-plugins-unity"],
+    deps = [
+        # do not sort,
+        "@lib//:kotlin-stdlib",
+        "//plugins/air/frontend/prompt/api",
+        "@community//libraries/rd/core",
+        "@community//libraries/rd/framework",
+        "@community//platform/core-api:core",
+        "@community//platform/platform-api:ide",
+        "//remote-dev/rd-platform",
+        "//dotnet/Plugins:rider-plugins-unity-model",
+    ],
+)
+### auto-generated section `build intellij.rider.plugins.unity.air.integration` end
+
+### auto-generated section `iml intellij.rider.plugins.unity.air.integration` start
+jps_module(
+    name = "intellij.rider.plugins.unity.air.integration",
+    descriptors = ["resources/intellij.rider.plugins.unity.air.integration.xml"],
+    target = "rider-plugins-unity-air-integration",
+)
+### auto-generated section `iml intellij.rider.plugins.unity.air.integration` end

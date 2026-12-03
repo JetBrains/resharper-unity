@@ -9,6 +9,7 @@ using JetBrains.Rider.Model.Unity.BackendUnity;
 using JetBrains.Diagnostics;
 using JetBrains.Lifetimes;
 using JetBrains.Rd.Tasks;
+using JetBrains.Rider.Unity.Editor.AgentPrompt;
 using JetBrains.Rider.Unity.Editor.FindUsages.Window;
 using JetBrains.Rider.Unity.Editor.Profiler;
 using JetBrains.Rider.Unity.Editor.Utils;
@@ -89,6 +90,7 @@ namespace JetBrains.Rider.Unity.Editor
       OpenAssetHandler = new OnOpenAssetHandler(AppDomainLifetime, ourRiderPathProvider, SlnFile);
 
       ProfilerWindowEventsHandler.Initialize(AppDomainLifetime);
+      PromptGestureHandler.Initialize(AppDomainLifetime);
       ReportInitialisationDone();
 
       // Window OnEnable/OnDisable are unreliable for this plugin, so handle domain-reload save/restore here.

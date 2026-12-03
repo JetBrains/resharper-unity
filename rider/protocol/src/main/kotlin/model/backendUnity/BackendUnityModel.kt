@@ -170,6 +170,7 @@ object BackendUnityModel: Root() {
 
         // Actions called from Unity to the backend
         callback("openFileLineCol", RdOpenFileArgs, bool).documentation = "Called from Unity to quickly open a file in an existing Rider instance"
+        sink("requestPromptOverlay", void).documentation = "Fired from Unity when the user presses Ctrl twice. Rider shows the Air prompt overlay over Unity"
 
         // Unit testing
         property("unitTestLaunch", UnitTestLaunch).documentation = "Set the details of the current unit test session"
