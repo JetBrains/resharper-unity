@@ -44,3 +44,7 @@ public class CustomEvent : UnityEvent<int, float> {
 [Serializable]
 public class IndirectCustomEvent : CustomEvent {
 }
+
+public class UnusedClass
+{
+}

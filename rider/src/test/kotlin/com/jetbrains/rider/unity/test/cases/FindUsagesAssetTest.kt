@@ -6,6 +6,7 @@ import com.jetbrains.rider.test.annotations.TestEnvironment
 import com.jetbrains.rider.test.annotations.TestSettings
 import com.jetbrains.rider.test.annotations.report.ChecklistItems
 import com.jetbrains.rider.test.annotations.report.Feature
+import com.jetbrains.rider.test.annotations.report.Issue
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
 import com.jetbrains.rider.test.enums.BuildTool
@@ -218,6 +219,15 @@ open class FindUsagesAssetTest : FindUsagesAssetTestBase() {
     @ChecklistItems(["Find usages for Assets/Unity2018/PropertyHandler usages"])
     fun findPropertyHandler2(@Suppress("unused") caseName: String, groups: List<String>?) {
         doTest(33, 16, groups)
+    }
+
+    @ParameterizedTest(name = "{0}") // Find usages of an unused class shows that nothing is found
+    @MethodSource("findUsagesGrouping")
+    @Solution("FindUsages_event_handlers_2018")
+    @Issue("RIDER-90491")
+    @ChecklistItems(["Find usages for Assets/Unity2018/Unused class"])
+    fun findUnusedClass(@Suppress("unused") caseName: String, groups: List<String>?) {
+        doTest(48, 17, groups)
     }
 
 //    TODO: uncomment when local tests would fine
