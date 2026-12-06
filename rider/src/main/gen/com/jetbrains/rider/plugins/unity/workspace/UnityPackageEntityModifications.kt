@@ -12,7 +12,6 @@ import com.jetbrains.rider.plugins.unity.workspace.impl.UnityPackageEntityImpl
 
 @GeneratedCodeApiVersion(3)
 interface UnityPackageEntityBuilder : WorkspaceEntityBuilder<UnityPackageEntity> {
-    override var entitySource: EntitySource
     var descriptor: UnityPackage
 }
 
