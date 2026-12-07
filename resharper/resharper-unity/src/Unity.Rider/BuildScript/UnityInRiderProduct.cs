@@ -1,6 +1,4 @@
-using System;
 using JetBrains.Application.BuildScript.Compile;
-using JetBrains.Application.BuildScript.PackageSpecification;
 using JetBrains.Application.BuildScript.Solution;
 using JetBrains.Build;
 using JetBrains.Rider.Backend.BuildScript;
@@ -15,31 +13,15 @@ namespace JetBrains.ReSharper.Plugins.Unity.Rider.BuildScript
   {
     public static readonly SubplatformName ThisSubplatformName = new((RelativePath)"Plugins" / "ReSharperUnity" / "resharper" / "resharper-unity" / "src" / "Unity.Rider");
 
-    public static readonly RelativePath DotFilesFolder = @"plugins\rider-unity\dotnet";
+    public static readonly RelativePath PluginFolder = RiderLocations.PluginsFolder / "rider-unity";
 
     public const string ProductTechnicalName = "Unity";
 
-    [BuildStep]
-    public static SubplatformComponentForPackagingFast[] ProductMetaDependency(AllAssembliesOnSources allassSrc)
-    {
-      if (!allassSrc.Has(ThisSubplatformName))
-        return Array.Empty<SubplatformComponentForPackagingFast>();
+    public const string PluginId = "com.intellij.resharper.unity";
 
-      return new[]
-      {
-        new SubplatformComponentForPackagingFast
-        (
-          ThisSubplatformName,
-          new JetPackageMetadata
-          {
-            Spec = new JetSubplatformSpec
-            {
-              ComplementedProductName = RiderConstants.ProductTechnicalName
-            }
-          }
-        )
-      };
-    }
+    [BuildStep]
+    public static SubplatformComponentForPackagingFast[] ProductMetaDependency(AllAssembliesOnSources allassSrc) =>
+      RiderProductComponents.CreateIfOnSources(allassSrc, ThisSubplatformName);
   }
     
   // Do not move to debugger worker due to dependencies
@@ -47,30 +29,12 @@ namespace JetBrains.ReSharper.Plugins.Unity.Rider.BuildScript
   {
       public static readonly SubplatformName SubplatformName = new((RelativePath)"Plugins" / "ReSharperUnity" / "debugger" / "debugger-worker");
 
-      public static readonly RelativePath PluginFolder = @"plugins\rider-unity\dotnetDebuggerWorker";
+      public static readonly RelativePath DebuggerFolder = UnityInRiderProduct.PluginFolder / "dotnetDebuggerWorker";
 
       public const string ProductTechnicalName = "Unity.Debugger";
 
       [BuildStep]
-      public static SubplatformComponentForPackagingFast[] ProductMetaDependency(AllAssembliesOnSources allassSrc)
-      {
-          if (!allassSrc.Has(SubplatformName))
-              return Array.Empty<SubplatformComponentForPackagingFast>();
-
-          return new[]
-          {
-              new SubplatformComponentForPackagingFast
-              (
-                  SubplatformName,
-                  new JetPackageMetadata
-                  {
-                      Spec = new JetSubplatformSpec
-                      {
-                          ComplementedProductName = RiderConstants.ProductTechnicalName
-                      }
-                  }
-              )
-          };
-      }
+      public static SubplatformComponentForPackagingFast[] ProductMetaDependency(AllAssembliesOnSources allassSrc) =>
+        RiderProductComponents.CreateIfOnSources(allassSrc, SubplatformName);
   }
 }

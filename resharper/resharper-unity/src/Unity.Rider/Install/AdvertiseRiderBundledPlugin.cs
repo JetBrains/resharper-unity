@@ -1,5 +1,6 @@
 using JetBrains.Build;
 using JetBrains.ReSharper.Plugins.Unity.Rider.BuildScript;
+using JetBrains.Rider.Backend.BuildScript;
 using JetBrains.Rider.Backend.Install;
 
 namespace JetBrains.ReSharper.Plugins.Unity.Rider.Install
@@ -14,12 +15,12 @@ namespace JetBrains.ReSharper.Plugins.Unity.Rider.Install
         new RiderBundledProductArtifact(
           UnityInRiderProduct.ProductTechnicalName,
           UnityInRiderProduct.ThisSubplatformName,
-          UnityInRiderProduct.DotFilesFolder,
+          RiderLocations.DotFilesFolder,
           allowCommonPluginFiles: false),
         new RiderBundledProductArtifact(
             UnityDebuggerProduct.ProductTechnicalName,
             UnityDebuggerProduct.SubplatformName,
-            UnityDebuggerProduct.PluginFolder,
+            UnityDebuggerProduct.DebuggerFolder,
             allowCommonPluginFiles: false)
       };
     }

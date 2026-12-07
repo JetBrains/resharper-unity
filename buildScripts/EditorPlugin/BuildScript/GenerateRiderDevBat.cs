@@ -39,7 +39,7 @@ public class GenerateRiderDevBat
     {
         using (var sw = new StreamWriter(stream))
         {
-            var currentPath = productHomeDir / "Rider" / "Frontend" / "out" / "dev-run" / "Rider" / EditorPluginProduct.PluginFolder / "JetBrains.Rider.Unity.Editor.Plugin.Net46.Repacked.dll";
+            var currentPath = productHomeDir / "Rider" / "Frontend" / "out" / "dev-run" / "Rider" / EditorPluginProduct.EditorPluginFolder / "JetBrains.Rider.Unity.Editor.Plugin.Net46.Repacked.dll";
             sw.WriteLine(currentPath);
         }
     }

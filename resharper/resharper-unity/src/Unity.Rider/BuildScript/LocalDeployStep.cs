@@ -13,7 +13,7 @@ namespace JetBrains.ReSharper.Plugins.Unity.Rider.BuildScript
         [BuildStep]
         public static IEnumerable<TransformedSubplatformFileForPackaging> DoLocalDeploy(ProductBinariesDirArtifact productBinariesDirArtifact, IEnumerable<SubplatformFileForPackaging> files, ILogger logger)
         {
-            LocalDeployUtils.DeployFiles(UnityDebuggerProduct.SubplatformName, UnityDebuggerProduct.PluginFolder, files, productBinariesDirArtifact, logger);
+            LocalDeployUtils.DeployFiles(UnityDebuggerProduct.SubplatformName, UnityDebuggerProduct.DebuggerFolder, files, productBinariesDirArtifact, logger);
             return Array.Empty<TransformedSubplatformFileForPackaging>();
         }
     }

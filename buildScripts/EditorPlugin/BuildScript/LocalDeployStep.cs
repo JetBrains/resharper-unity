@@ -13,7 +13,7 @@ public class LocalDeployStep
     [BuildStep]
     public static IEnumerable<TransformedSubplatformFileForPackaging> DoLocalDeploy(ProductBinariesDirArtifact productBinariesDirArtifact, IEnumerable<SubplatformFileForPackaging> files, ILogger logger)
     {
-        LocalDeployUtils.DeployFiles(EditorPluginProduct.SubplatformName, EditorPluginProduct.PluginFolder, files, productBinariesDirArtifact, logger);
+        LocalDeployUtils.DeployFiles(EditorPluginProduct.SubplatformName, EditorPluginProduct.EditorPluginFolder, files, productBinariesDirArtifact, logger);
         return Array.Empty<TransformedSubplatformFileForPackaging>();
     }
 }
