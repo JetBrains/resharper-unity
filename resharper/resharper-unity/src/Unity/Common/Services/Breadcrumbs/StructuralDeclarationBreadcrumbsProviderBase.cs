@@ -16,6 +16,7 @@ using JetBrains.ReSharper.Psi.Tree;
 using JetBrains.ReSharper.Resources.Shell;
 using JetBrains.Rider.Model;
 using JetBrains.Util;
+using JetBrains.ViewModels.UI;
 
 namespace JetBrains.ReSharper.Plugins.Unity.Common.Services.Breadcrumbs
 {
