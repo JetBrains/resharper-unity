@@ -262,4 +262,7 @@
     <data name="InactiveShaderVariantBranch_Text" xml:space="preserve">
         <value>Inactive Shader Variant branch</value>
     </data>
+    <data name="UnityTestsRequireMetadataDiscovery_Text" xml:space="preserve">
+        <value>Unity tests support only the 'Metadata' test discovery. Select 'Metadata' in the NUnit settings</value>
+    </data>
 </root>

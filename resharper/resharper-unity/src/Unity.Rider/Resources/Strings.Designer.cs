@@ -138,5 +138,6 @@ namespace JetBrains.ReSharper.Plugins.Unity.Rider.Resources
     public static string ComponentUsageGroupingRule_ComponentUsageGroupingRule_UnityComponent => ResourceManager.GetString("ComponentUsageGroupingRule_ComponentUsageGroupingRule_UnityComponent");
     public static string ConfigureShaderVariantKeywordsQuickFix_Text => ResourceManager.GetString("ConfigureShaderVariantKeywordsQuickFix_Text");
     public static string InactiveShaderVariantBranch_Text => ResourceManager.GetString("InactiveShaderVariantBranch_Text");
+    public static string UnityTestsRequireMetadataDiscovery_Text => ResourceManager.GetString("UnityTestsRequireMetadataDiscovery_Text");
   }
 }
