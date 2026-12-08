@@ -13,6 +13,7 @@ using JetBrains.ReSharper.Plugins.Unity.Resources.Icons;
 using JetBrains.ReSharper.Psi.CSharp.CodeStyle;
 using JetBrains.Rider.Model.UIAutomation;
 using JetBrains.Threading;
+using JetBrains.ViewModels.UI.Extensions;
 
 namespace JetBrains.ReSharper.Plugins.Unity.Core.Application.UI.Options
 {

@@ -9,6 +9,7 @@ using JetBrains.ReSharper.Plugins.Unity.Rider.Resources;
 using JetBrains.Rider.Backend.Features.Settings.OptionsPage.CSharpFileLayout;
 using JetBrains.Rider.Model;
 using JetBrains.Rider.Model.UIAutomation;
+using JetBrains.ViewModels.UI.Extensions;
 using JetBrains.ViewModels.UI.Extensions.Properties;
 
 namespace JetBrains.ReSharper.Plugins.Unity.Rider.Integration.CSharp.Feature.Settings
