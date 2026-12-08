@@ -18,6 +18,7 @@ namespace JetBrains.Rider.Unity.Editor.AgentPrompt
   /// <remarks>
   /// Unity has no public API for the key events of all editor windows. This class adds a handler to the internal
   /// <c>EditorApplication.globalEventHandler</c>, which the Unity shortcut manager also uses.
+  /// The gesture works on each OS, see <see cref="DoublePressGesture"/>.
   /// </remarks>
   internal static class PromptGestureHandler
   {
@@ -25,17 +26,11 @@ namespace JetBrains.Rider.Unity.Editor.AgentPrompt
       "The project is not open in Rider\nOpen the project in Rider to use Ctrl+Ctrl for the Air prompt overlay.";
 
     private static readonly ILog ourLogger = Log.GetLog("PromptGestureHandler");
-    private static readonly DoublePressGesture ourPressGesture = new(0.5);
+    private static readonly DoublePressGesture ourPressGesture = new(ModifierKeys.Control, 0.5);
     private static Type ourPlayModeViewType;
 
     public static void Initialize(Lifetime lifetime)
     {
-      if (PluginSettings.SystemInfoRiderPlugin.OS != OS.Windows)
-      {
-        ourLogger.Verbose("The Ctrl+Ctrl prompt gesture is available only on Windows");
-        return;
-      }
-
       var globalEventHandlerField = typeof(EditorApplication).GetField("globalEventHandler",
         BindingFlags.Static | BindingFlags.NonPublic);
       if (globalEventHandlerField == null)
@@ -67,6 +62,13 @@ namespace JetBrains.Rider.Unity.Editor.AgentPrompt
         () => Selection.selectionChanged -= OnSelectionChanged);
       lifetime.Bracket(() => EditorApplication.update += OnUpdate,
         () => EditorApplication.update -= OnUpdate);
+
+      // macOS gives no key event for a modifier key alone
+      if (PluginSettings.SystemInfoRiderPlugin.OS == OS.MacOSX)
+      {
+        lifetime.Bracket(() => EditorApplication.modifierKeysChanged += OnModifierKeysChanged,
+          () => EditorApplication.modifierKeysChanged -= OnModifierKeysChanged);
+      }
     }
 
     private static Delegate CreateGlobalEventHandler(Type fieldType)
@@ -89,22 +91,14 @@ namespace JetBrains.Rider.Unity.Editor.AgentPrompt
       // rawType keeps the type of an event that another handler, e.g. the shortcut manager, has used
       switch (current.rawType)
       {
-        case EventType.KeyDown:
-          if (IsCtrl(current.keyCode))
-          {
-            if (ourPressGesture.OnKeyDown(IsBare(current) && !IsPlayModeViewFocused(),
-                  EditorApplication.timeSinceStartup))
-              RequestPromptOverlay();
-          }
-          else if (current.keyCode != KeyCode.None)
-          {
-            ourPressGesture.Reset();
-          }
-
+        // A character event has no key code
+        case EventType.KeyDown when current.keyCode != KeyCode.None:
+          if (ourPressGesture.OnKeyDown(ToModifierKey(current.keyCode), ToModifierKeys(current.modifiers),
+                !IsPlayModeViewFocused(), EditorApplication.timeSinceStartup))
+            RequestPromptOverlay();
           break;
         case EventType.KeyUp:
-          if (IsCtrl(current.keyCode))
-            ourPressGesture.OnKeyUp();
+          ourPressGesture.OnKeyUp(ToModifierKey(current.keyCode));
           break;
         case EventType.MouseDown:
         case EventType.ScrollWheel:
@@ -122,17 +116,46 @@ namespace JetBrains.Rider.Unity.Editor.AgentPrompt
     private static void OnUpdate()
     {
       if (!InternalEditorUtility.isApplicationActive)
+      {
         ourPressGesture.OnFocusLost();
+      }
     }
 
-    private static bool IsCtrl(KeyCode keyCode)
+    private static void OnModifierKeysChanged()
     {
-      return keyCode == KeyCode.LeftControl || keyCode == KeyCode.RightControl;
+      // Only a press in the editor counts
+      if (!InternalEditorUtility.isApplicationActive)
+        return;
+
+      // The callback gets no event, and Event.current can keep the keys of the last GUI event. A new event gets the
+      // keys that are down now. The event is not sent.
+      var modifiers = EditorGUIUtility.CommandEvent("ModifierKeysChanged").modifiers;
+      if (ourPressGesture.OnModifierKeysChanged(ToModifierKeys(modifiers), !IsPlayModeViewFocused(),
+            EditorApplication.timeSinceStartup))
+        RequestPromptOverlay();
     }
 
-    private static bool IsBare(Event keyEvent)
+    private static ModifierKeys ToModifierKey(KeyCode keyCode)
     {
-      return (keyEvent.modifiers & (EventModifiers.Shift | EventModifiers.Alt | EventModifiers.Command)) == 0;
+      return keyCode switch
+      {
+        KeyCode.LeftShift or KeyCode.RightShift => ModifierKeys.Shift,
+        KeyCode.LeftControl or KeyCode.RightControl => ModifierKeys.Control,
+        KeyCode.LeftAlt or KeyCode.RightAlt => ModifierKeys.Alt,
+        KeyCode.LeftCommand or KeyCode.RightCommand => ModifierKeys.Command,
+        KeyCode.LeftWindows or KeyCode.RightWindows => ModifierKeys.Command,
+        _ => ModifierKeys.None,
+      };
+    }
+
+    private static ModifierKeys ToModifierKeys(EventModifiers modifiers)
+    {
+      var keys = ModifierKeys.None;
+      if ((modifiers & EventModifiers.Shift) != 0) keys |= ModifierKeys.Shift;
+      if ((modifiers & EventModifiers.Control) != 0) keys |= ModifierKeys.Control;
+      if ((modifiers & EventModifiers.Alt) != 0) keys |= ModifierKeys.Alt;
+      if ((modifiers & EventModifiers.Command) != 0) keys |= ModifierKeys.Command;
+      return keys;
     }
 
     // In play mode the game reads Ctrl, e.g. the default "Fire1" input is the left Ctrl key
@@ -154,14 +177,19 @@ namespace JetBrains.Rider.Unity.Editor.AgentPrompt
       }
 
       ourLogger.Verbose("Ctrl+Ctrl: requesting the prompt overlay");
-      if (!model.RiderProcessId.HasValue())
+      // The backend sends the Rider process id only on Windows, where Rider needs it to take the foreground
+      if (PluginSettings.SystemInfoRiderPlugin.OS == OS.Windows)
       {
-        ourLogger.Verbose("Rider process id is not received yet, skipping the prompt overlay request");
-        return;
+        if (!model.RiderProcessId.HasValue())
+        {
+          ourLogger.Verbose("Rider process id is not received yet, skipping the prompt overlay request");
+          return;
+        }
+
+        var opener = new RiderFileOpener(RiderPathProvider.RiderPathLocator.RiderLocatorEnvironment);
+        opener.AllowSetForegroundWindow(model.RiderProcessId.Value);
       }
 
-      var opener = new RiderFileOpener(RiderPathProvider.RiderPathLocator.RiderLocatorEnvironment);
-      opener.AllowSetForegroundWindow(model.RiderProcessId.Value);
       model.RequestPromptOverlay();
     }
 
