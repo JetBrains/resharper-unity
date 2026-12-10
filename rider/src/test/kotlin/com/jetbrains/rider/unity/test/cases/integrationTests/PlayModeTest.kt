@@ -6,7 +6,7 @@ import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestEnvironment
 import com.jetbrains.rider.test.annotations.TestSettings
 import com.jetbrains.rider.test.annotations.UnityTestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
@@ -41,7 +41,7 @@ import org.junit.jupiter.api.Test
 @Tag(TeamCityTags.Plugins.Unity.Integration)
 abstract class PlayModeTest() : IntegrationTestWithUnityProjectBase() {
     @Test // Check play, pause, step, unpause, stop actions for Unity
-    @ChecklistItems(["Play Mode/PlayMode actions (play, stop. etc.)"])
+    @ChecklistItem("Play Mode", "PlayMode actions (play, stop. etc.)")
     fun checkPlayingPauseModesAndSteps() {
         play()
         pause()
@@ -51,7 +51,7 @@ abstract class PlayModeTest() : IntegrationTestWithUnityProjectBase() {
     }
 
     @Test // Check play, pause, step, unpause, stop actions for Unity with Attach to Unity Process
-    @ChecklistItems(["Play Mode/PlayMode actions (play, stop. etc.) while debugger attached"])
+    @ChecklistItem("Play Mode", "PlayMode actions (play, stop. etc.) while debugger attached")
     fun checkAttachDebuggerToUnityEditor() {
         attachDebuggerToUnityEditor({},
                                     {
@@ -64,7 +64,7 @@ abstract class PlayModeTest() : IntegrationTestWithUnityProjectBase() {
     }
 
     @Test // Check play, pause, step, unpause, stop actions for Unity with Attach to Unity Process and Play
-    @ChecklistItems(["Play Mode/PlayMode actions (play, stop. etc.) while debugger attached and play"])
+    @ChecklistItem("Play Mode", "PlayMode actions (play, stop. etc.) while debugger attached and play")
     fun checkAttachDebuggerToUnityEditorAndPlay() {
         attachDebuggerToUnityEditorAndPlay({},
                                            {
@@ -77,7 +77,7 @@ abstract class PlayModeTest() : IntegrationTestWithUnityProjectBase() {
     }
 
     @Test // Check start, update, quit logs
-    @ChecklistItems(["Play Mode/PlayMode logs"])
+    @ChecklistItem("Play Mode", "PlayMode logs")
     fun checkPlayModeLogs() {
         replaceFileContent(project, "NewBehaviourScript.cs",)
         rebuildSolutionWithReSharperBuild()

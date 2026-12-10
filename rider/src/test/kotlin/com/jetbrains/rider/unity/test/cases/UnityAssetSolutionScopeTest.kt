@@ -7,7 +7,7 @@ import com.jetbrains.rider.test.OpenSolutionParams
 import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Issue
 import com.jetbrains.rider.test.annotations.report.Severity
@@ -32,7 +32,7 @@ import org.junit.jupiter.api.Test
 class UnityAssetSolutionScopeTest : PerTestSettingsTestBase() {
 
     @Test // Unity Scenes must be inside RiderSolutionScope so CodeVision popup doesn't filter them out
-    @ChecklistItems(["Code vision/Unity scenes are in the solution scope for usages"])
+    @ChecklistItem("Code vision", "Unity scenes are in the solution scope for usages")
     fun assetSceneIsInSolutionScope() {
         withSolution("RiderSample", OpenSolutionParams().apply { waitForCaches = true }) {
             val solutionRoot = VfsUtil.findFile(project.solutionDirectoryPath, true)!!

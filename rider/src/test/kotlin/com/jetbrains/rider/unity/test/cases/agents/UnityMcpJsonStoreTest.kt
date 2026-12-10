@@ -16,7 +16,7 @@ import com.jetbrains.rider.plugins.unity.settings.agents.unityMcpUnnamedSharers
 import com.jetbrains.rider.plugins.unity.settings.agents.unityMcpWriteGroups
 import com.jetbrains.rider.plugins.unity.settings.agents.writeUnityMcpJsonStore
 import com.jetbrains.rider.test.annotations.Subsystem
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -57,7 +57,7 @@ class UnityMcpJsonStoreTest {
     private val junieEntry = UnityMcpServerEntry("/home/tester/.unity/bin/unity", listOf("mcp"))
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `the Codex store has no JSON owner`() {
         assertNull(unityMcpOwnedStore(UnityMcpStore.CODEX_CLI, unity, solution), "the Codex store is TOML, not JSON")
         val owned = UnityMcpStore.entries.filter { unityMcpOwnedStore(it, unity, solution) != null }
@@ -74,7 +74,7 @@ class UnityMcpJsonStoreTest {
      * what the other row put there. A difference here would make the two rows fight.
      */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `stores that share a file build the same entry`() {
         for (store in UnityMcpStore.entries) {
             val sharers = unityMcpStoreSharers(store)
@@ -95,7 +95,7 @@ class UnityMcpJsonStoreTest {
      * "Configure all" is that case, and a single click on a shared row is the other one.
      */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a batch names the rows it also unconfigures`() {
         assertEquals(
             listOf(UnityMcpStore.COPILOT_CLI),
@@ -121,7 +121,7 @@ class UnityMcpJsonStoreTest {
      * race the first and leave the store of the user torn.
      */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `no batch writes one store file twice`() {
         val batches = listOf(
             listOf(UnityMcpStore.CLAUDE_CODE_CLI),
@@ -137,7 +137,7 @@ class UnityMcpJsonStoreTest {
 
     /** A click on one shared row still writes the file of the row the user did not click. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a group holds every row over the file it writes`() {
         assertEquals(
             listOf(listOf(UnityMcpStore.CLAUDE_CODE_CLI, UnityMcpStore.COPILOT_CLI)),
@@ -156,7 +156,7 @@ class UnityMcpJsonStoreTest {
 
     /** Every row of a batch lands in exactly one group, so every row gets exactly one answer. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `every row of a batch reaches one group`() {
         val groups = unityMcpWriteGroups(UnityMcpStore.entries)
         val rows = groups.flatten()
@@ -166,7 +166,7 @@ class UnityMcpJsonStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a configure moves the Rider entry after every other server`() {
         val merged = unityMcpMergedStore(CLAUDE_WRITTEN_STORE, junieEntry)
 
@@ -183,7 +183,7 @@ class UnityMcpJsonStoreTest {
      * of this machine into a file under the version control of the user.
      */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `the Junie entry names the Unity CLI absolutely and carries the bare subcommand`() {
         val owned = unityMcpOwnedStore(UnityMcpStore.JUNIE_CLI, unity, solution)
 
@@ -194,7 +194,7 @@ class UnityMcpJsonStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `the Codex store is no JSON file, so it has no path here`() {
         assertNull(unityMcpJsonStoreFile(UnityMcpStore.CODEX_CLI, solution), "the Codex store is TOML")
         assertEquals(solution.resolve(".mcp.json"), unityMcpJsonStoreFile(UnityMcpStore.CLAUDE_CODE_CLI, solution))
@@ -214,7 +214,7 @@ class UnityMcpJsonStoreTest {
      * field on which the two entry shapes differ.
      */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `the project store entry keeps the stdio type`() {
         val owned = unityMcpOwnedStore(UnityMcpStore.CLAUDE_CODE_CLI, unity, solution)
 
@@ -232,7 +232,7 @@ class UnityMcpJsonStoreTest {
      * 20, and it settles the one disagreement the Copilot build left open.
      */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `no entry that Rider writes names a project`() {
         for (store in UnityMcpStore.entries) {
             val entry = unityMcpOwnedStore(store, unity, solution)?.entry ?: continue
@@ -247,7 +247,7 @@ class UnityMcpJsonStoreTest {
      * asserted here, because a JSON string of a Windows path carries its own escaping.
      */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `the project store entry writes the type first`() {
         val owned = unityMcpOwnedStore(UnityMcpStore.CLAUDE_CODE_CLI, unity, solution)
         val merged = unityMcpMergedStore(null, owned!!.entry)!!
@@ -263,14 +263,14 @@ class UnityMcpJsonStoreTest {
      * must keep their meaning.
      */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a store written by claude mcp add still reads as configured`() {
         assertEquals(UnityMcpEntry.PRESENT, readMcpServersEntry(CLAUDE_WRITTEN_STORE, fileExists = true, unity = null))
     }
 
     /** The Unity CLI writes this entry for every client. A configure over it must not add a second server. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a configure over the entry of the Unity CLI keeps one Unity server`() {
         assertEquals(UnityMcpEntry.PRESENT, readMcpServersEntry(UNITY_CLI_STORE, fileExists = true, unity = null))
 
@@ -284,7 +284,7 @@ class UnityMcpJsonStoreTest {
 
     /** A user can give the server any name, and Rider still finds it. A name alone does not make a Unity server. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `the command finds the Unity server and the name does not`() {
         assertEquals(
             UnityMcpEntry.PRESENT,
@@ -313,7 +313,7 @@ class UnityMcpJsonStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a server of a different Unity CLI reads as OTHER_CLI`() {
         val otherCli = """{"mcpServers": {"unity": {"command": "/opt/homebrew/bin/unity", "args": ["mcp"]}}}"""
 
@@ -334,7 +334,7 @@ class UnityMcpJsonStoreTest {
 
     /** The issue RIDER-144566 shows this server of MCP for Unity under the name that Rider writes. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a configure asks before it replaces another server named unity`() {
         assertTrue(
             unityMcpConfigureReplacesOtherServer("""{"mcpServers": {"unity": {"command": "uvx", "args": ["mcp-for-unity"]}}}"""),
@@ -346,7 +346,7 @@ class UnityMcpJsonStoreTest {
 
     /** A removal over the old bytes drops the entry, and the merge of Rider keeps the siblings. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a removal over a store written by claude mcp add drops the entry`() {
         val merged = unityMcpMergedStore(CLAUDE_WRITTEN_STORE, null)
 
@@ -355,7 +355,7 @@ class UnityMcpJsonStoreTest {
 
     /** The shape of the file that Rider creates. The two-space indent is the one of the platform writer. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a store with no file gets the whole file`() {
         assertEquals(
             """
@@ -376,14 +376,14 @@ class UnityMcpJsonStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `an empty file gets the whole file too`() {
         assertEquals(unityMcpMergedStore(null, junieEntry), unityMcpMergedStore("   \n", junieEntry))
     }
 
     /** The store of this machine held `idea` and `rider` beside the Unity entry on 2026-09-30. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `every other server survives a configure`() {
         val merged = unityMcpMergedStore(OTHER_SERVERS, junieEntry)
 
@@ -394,7 +394,7 @@ class UnityMcpJsonStoreTest {
 
     /** The platform writer keeps the root-level fields of the file, and so does this one. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a root-level field survives a configure`() {
         val merged = unityMcpMergedStore(ROOT_FIELD, junieEntry)
 
@@ -403,7 +403,7 @@ class UnityMcpJsonStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a second configure replaces the entry and adds no second one`() {
         val merged = unityMcpMergedStore(unityMcpMergedStore(null, junieEntry), junieEntry)
 
@@ -412,7 +412,7 @@ class UnityMcpJsonStoreTest {
 
     /** Two stores share this writer, and they disagree on one field. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `the writer keeps the type of the entry it is given`() {
         val merged = unityMcpMergedStore(null, UnityMcpServerEntry("/u", listOf("mcp"), type = "stdio"))
 
@@ -420,7 +420,7 @@ class UnityMcpJsonStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a removal drops the Unity entry and keeps the others`() {
         val merged = unityMcpMergedStore(unityMcpMergedStore(OTHER_SERVERS, junieEntry), null)
 
@@ -434,7 +434,7 @@ class UnityMcpJsonStoreTest {
      * The user owns this file, and a merge that guesses would drop what it could not read.
      */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a file that Rider cannot read gets no merge`() {
         assertNull(unityMcpMergedStore("not json at all", junieEntry))
         assertNull(unityMcpMergedStore("""["a list, and not an object"]""", junieEntry))
@@ -445,7 +445,7 @@ class UnityMcpJsonStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a configure creates the directories of the store and leaves no temp file`() {
         val file = solution.resolve(".junie").resolve("mcp").resolve("mcp.json")
 
@@ -462,7 +462,7 @@ class UnityMcpJsonStoreTest {
      * one store would share it. The platform writer uses the fixed name, and this one does not.
      */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a write keeps a file of the user that sits at the old temp name`() {
         val file = solution.resolve("mcp.json")
         val backup = solution.resolve("mcp.json.tmp")
@@ -474,7 +474,7 @@ class UnityMcpJsonStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a removal keeps the file and every other server`() {
         val file = solution.resolve("mcp.json")
         file.writeText(unityMcpMergedStore(OTHER_SERVERS, junieEntry)!!)
@@ -488,7 +488,7 @@ class UnityMcpJsonStoreTest {
 
     /** Nothing to remove is not a failure, and it must not leave a file either. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a removal over a missing file writes nothing`() {
         val file = solution.resolve("absent.json")
 
@@ -499,7 +499,7 @@ class UnityMcpJsonStoreTest {
 
     /** A removal that has nothing to remove must not reformat a file of the user. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a removal over a file without the entry leaves it byte for byte`() {
         val file = solution.resolve("mcp.json")
         file.writeText(OTHER_SERVERS)
@@ -510,7 +510,7 @@ class UnityMcpJsonStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a removal over a file that does not parse changes nothing and answers false`() {
         val file = solution.resolve("mcp.json")
         file.writeText("not json at all")
@@ -521,7 +521,7 @@ class UnityMcpJsonStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a removal over a blank file leaves it byte for byte`() {
         val file = solution.resolve("mcp.json")
         file.writeText(" \n")
@@ -532,7 +532,7 @@ class UnityMcpJsonStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a write over a directory at the store path throws and leaves the directory`() {
         val file = Files.createDirectory(solution.resolve("mcp.json"))
 
@@ -542,7 +542,7 @@ class UnityMcpJsonStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a configure over a file that does not parse changes nothing and answers false`() {
         val file = solution.resolve("mcp.json")
         file.writeText("not json at all")
@@ -554,7 +554,7 @@ class UnityMcpJsonStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `a configure over a non-object mcpServers changes nothing and answers false`() {
         val file = solution.resolve("mcp.json")
         file.writeText("""{"mcpServers": ["idea"]}""")
@@ -566,7 +566,7 @@ class UnityMcpJsonStoreTest {
     }
 
     /** The store file and nothing else. A temp file left behind would show up here. */
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     private fun filesIn(directory: Path): List<Path> =
         Files.list(directory).use { paths -> paths.sorted().toList() }
 
@@ -595,7 +595,7 @@ class UnityMcpJsonStoreTest {
     )
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/JSON configs of AI clients are written and removed"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "JSON configs of AI clients are written and removed")
     fun `the store decides the outcome of a write that Rider performed`() {
         for (case in outcomeCases) {
             assertEquals(case.expected, unityMcpFileWriteOutcome(case.written, case.confirmed), case.name)

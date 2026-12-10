@@ -29,7 +29,7 @@ import com.jetbrains.rider.plugins.unity.settings.agents.unityCliExecutableName
 import com.jetbrains.rider.plugins.unity.settings.agents.unityCliInstallMethodFromPath
 import com.jetbrains.rider.plugins.unity.settings.agents.unityCliVersionMessage
 import com.jetbrains.rider.test.annotations.Subsystem
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -73,7 +73,7 @@ class UnityCliDetectionTest {
     private val server get() = serverFixture.get()
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `the copy on the PATH wins, and the well-known roots are left unread`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -92,7 +92,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `UNITY_CLI_HOME is read before the roots in the home directory`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -115,7 +115,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a root that holds no file is skipped, and the next one answers`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -129,7 +129,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a Windows machine discovers the copy in LOCALAPPDATA when PATH is empty`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -160,7 +160,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a Windows machine discovers the MSIX alias in WindowsApps when PATH misses it`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -176,7 +176,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `an empty machine launches nothing and offers the install`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -192,7 +192,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a binary on the PATH that is not the Unity CLI reads as not installed, and Rider names it`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -221,7 +221,7 @@ class UnityCliDetectionTest {
     // The old guard was a regular expression that refused a `+` segment, so a copy that reported
     // one read as a foreign program. Semantic Versioning allows it.
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a version that carries build metadata is still the Unity CLI`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -245,7 +245,7 @@ class UnityCliDetectionTest {
     // segment verbatim to the end of the string. So the gate proves no content, and every sentence
     // that renders the version escapes it. This case pins both halves of that claim.
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a version that carries markup reaches the page escaped`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -268,7 +268,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a copy is identified by --version, then --help`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -284,7 +284,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `the Unity Editor on the PATH is not the Unity CLI, and only --version runs`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -305,7 +305,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `an empty --version output is not the Unity CLI, and only --version runs`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -326,7 +326,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a --version that exits with 1 is not the Unity CLI, even when it prints a version`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -347,7 +347,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a program name before the version is skipped, and the version is read`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -368,7 +368,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a banner line above the version is skipped, and the version is read`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -389,7 +389,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a help without the MCP server is not the Unity CLI`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -410,7 +410,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a help that names upgrade, and not self-update, is the Unity CLI`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -432,7 +432,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a --help that exits with 2 is not the Unity CLI, even when it prints the help`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -453,7 +453,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `the private copy of the Unity Hub is never reported and never launched`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -468,7 +468,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a root inside the bundle of the Unity Hub is never launched`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -491,7 +491,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `the latest version comes from the channel manifest of the installed version`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -513,7 +513,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a channel manifest that does not answer leaves the latest version unknown`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -527,7 +527,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a copy with an unchanged stamp runs --version and --help once`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -542,7 +542,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a copy with a new stamp runs --version and --help again`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -560,7 +560,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a copy without a stamp runs --version and --help on each read`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -576,7 +576,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a timed-out --help is not cached, so the next read runs it again`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -605,7 +605,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a version stays cached for six hours`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -626,7 +626,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a version runs --version and --help again after six hours`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -648,7 +648,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a copy whose --version exits with 1 is not run again within a minute`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -674,7 +674,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a copy whose --version exits with 1 runs --version again after a minute`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -700,7 +700,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a copy that fails --version once is detected on the next read after a minute`(
         @TestDisposable disposable: Disposable,
     ) {
@@ -735,13 +735,13 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a Caskroom copy of the Homebrew cask is Homebrew`() {
         assertEquals(UnityCliInstallMethod.HOMEBREW, methodOf(CASKROOM_COPY))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a WindowsApps alias and WinGet copies in the user or machine scope are WinGet`() {
         val alias = Path.of("/home/tester/AppData/Local/Microsoft/WindowsApps/unity.exe")
         val link = Path.of("/home/tester/AppData/Local/Microsoft/WinGet/Links/unity.exe")
@@ -754,7 +754,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a copy in a CDN folder is CDN`() {
         val copy = Path.of("/home/tester/.unity/bin/unity")
         val method = unityCliInstallMethodFromPath(
@@ -768,7 +768,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a link in a CDN folder to an apt copy is APT`() {
         val link = Path.of("/home/tester/.local/bin/unity")
         val method = unityCliInstallMethodFromPath(
@@ -782,7 +782,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a link in a CDN folder to an unknown copy is not CDN`() {
         val link = Path.of("/home/tester/.local/bin/unity")
         val method = unityCliInstallMethodFromPath(
@@ -796,7 +796,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a copy in a CDN folder behind a linked home folder is CDN`() {
         val copy = Path.of("/home/tester/.local/bin/unity")
         val method = unityCliInstallMethodFromPath(
@@ -810,32 +810,32 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a copy under usr that dpkg lists is APT`() {
         assertEquals(UnityCliInstallMethod.APT, methodOf(Path.of("/usr/bin/unity"), dpkgListsUnityCli = true))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a copy under usr without dpkg and with dnf is DNF`() {
         assertEquals(UnityCliInstallMethod.DNF, methodOf(Path.of("/usr/bin/unity"), dnfIsInstalled = true))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a copy under usr with neither dpkg nor dnf is UNKNOWN, as on Arch and openSUSE`() {
         assertEquals(UnityCliInstallMethod.UNKNOWN, methodOf(Path.of("/usr/bin/unity")))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a copy under usr local or in an unknown folder has no package manager`() {
         assertEquals(UnityCliInstallMethod.UNKNOWN, methodOf(Path.of("/usr/local/bin/unity")))
         assertEquals(UnityCliInstallMethod.UNKNOWN, methodOf(Path.of("/opt/tool/unity")))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `dpkg lists unity-cli when its list file is there`(@TempDir dpkgInfo: Path) {
         Files.createFile(dpkgInfo.resolve("unity-cli.list"))
 
@@ -844,7 +844,7 @@ class UnityCliDetectionTest {
 
     @Test
     @DisabledOnOs(OS.WINDOWS, disabledReason = "Windows file names cannot hold a colon")
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `dpkg lists unity-cli when its Multi-Arch list file carries the architecture`(@TempDir dpkgInfo: Path) {
         Files.createFile(dpkgInfo.resolve("unity-cli:amd64.list"))
 
@@ -852,7 +852,7 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `dpkg does not list unity-cli when only another package is listed`(@TempDir dpkgInfo: Path) {
         Files.createFile(dpkgInfo.resolve("other.list"))
 
@@ -860,33 +860,33 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `dpkg does not list unity-cli when its info folder is missing`(@TempDir tempDir: Path) {
         assertFalse(dpkgListsUnityCli(tempDir.resolve("missing")))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `the beta and alpha tags of the installed version name their channels`() {
         assertEquals("beta", unityCliChannel("", "1.0.0-beta.15"))
         assertEquals("alpha", unityCliChannel("", "1.0.0-alpha.3"))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a version with no pre-release tag is on the stable channel`() {
         assertEquals("stable", unityCliChannel("", "1.0.0"))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a forced channel wins over the channel of the installed version`() {
         assertEquals("stable", unityCliChannel("stable", "1.0.0-beta.1"))
         assertEquals("alpha", unityCliChannel("alpha", "1.0.0"))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `each channel names its manifest on the CDN`() {
         assertEquals("latest-beta.json", unityCliChannelManifest("beta"))
         assertEquals("latest-alpha.json", unityCliChannelManifest("alpha"))
@@ -896,45 +896,45 @@ class UnityCliDetectionTest {
     // --- parseUnityCliManifestVersion: the version inside a channel manifest ---
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a channel manifest reports its version`() {
         assertEquals(LATEST_VERSION, parseUnityCliManifestVersion("""{"version": "$LATEST_VERSION"}"""))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a manifest with no version field reports none`() {
         assertNull(parseUnityCliManifestVersion("""{"channel": "beta"}"""))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a manifest with a blank version reports none`() {
         assertNull(parseUnityCliManifestVersion("""{"version": ""}"""))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a document that is not JSON reports no version`() {
         assertNull(parseUnityCliManifestVersion("not json"))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a copy in a well-known root that the PATH does not have gives its directory`() {
         val environment = environment(executables = setOf(LOCAL_ROOT_COPY))
         assertEquals(LOCAL_ROOT_COPY.parent, environment.unityCliDirectoryOffPath())
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a copy on the PATH gives no directory`() {
         val environment = environment(onPath = BREW_COPY, executables = setOf(HOME_ROOT_COPY))
         assertNull(environment.unityCliDirectoryOffPath())
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `no copy in the well-known roots gives no directory`() {
         assertNull(environment().unityCliDirectoryOffPath())
     }
@@ -942,7 +942,7 @@ class UnityCliDetectionTest {
     // --- parseUnityCliVersion: the version word of `--version` ---
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `the version word of --version is the version, with or without a program name`() {
         assertEquals("1.0.0-beta.15", parseUnityCliVersion("1.0.0-beta.15"))
         assertEquals("1.0.0-beta.15", parseUnityCliVersion("unity 1.0.0-beta.15"))
@@ -950,19 +950,19 @@ class UnityCliDetectionTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a pre-release segment is kept to the end of the version word`() {
         assertEquals("1.0.0-something.123", parseUnityCliVersion("1.0.0-something.123"))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `white space around the version word is not part of the version`() {
         assertEquals("1.0.0", parseUnityCliVersion("  1.0.0\n"))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `output with no version word names no version`() {
         assertNull(parseUnityCliVersion("2022.3.10f1"), "a Unity Editor version read as the CLI version")
         assertNull(parseUnityCliVersion(""))
@@ -973,33 +973,33 @@ class UnityCliDetectionTest {
     // --- isUnityCliHelpOutput: the help of the CLI ---
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `the help of the CLI is recognized, in any letter case`() {
         assertTrue(isUnityCliHelpOutput(HELP_OUTPUT), "the help of the CLI was refused")
         assertTrue(isUnityCliHelpOutput(HELP_OUTPUT.uppercase()), "the upper-case help was refused")
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `the optparse help of the desktop shell is not the help of the CLI`() {
         assertFalse(isUnityCliHelpOutput(OPTPARSE_HELP))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a help without the MCP server is not the help of the CLI`() {
         assertFalse(isUnityCliHelpOutput(HELP_WITHOUT_MCP))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a help without the usage line is not the help of the CLI`() {
         val helpWithoutUsage = HELP_OUTPUT.replace("Usage: unity [options] [command]", "Synopsis: the CLI")
         assertFalse(isUnityCliHelpOutput(helpWithoutUsage))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Installed Unity CLI is detected"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Installed Unity CLI is detected")
     fun `a help with upgrade and no self-update is the help of the CLI`() {
         assertTrue(isUnityCliHelpOutput(HELP_OUTPUT.replace("self-update|upgrade", "upgrade")))
     }

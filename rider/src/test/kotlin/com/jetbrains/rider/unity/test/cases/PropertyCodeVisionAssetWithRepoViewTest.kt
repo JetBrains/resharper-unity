@@ -13,7 +13,7 @@ import com.jetbrains.rider.test.annotations.Mute
 import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
@@ -71,7 +71,7 @@ class PropertyCodeVisionAssetWithRepoViewTest : CodeLensTestBase() {
 
     @ParameterizedTest(name = "{0}") // Unity base code vision test
     @MethodSource("assetSettings")
-    @ChecklistItems(["Code vision/Base code vision"])
+    @ChecklistItem("Code vision", "Base code vision")
     @Solution("FindUsages_05_2018")
     fun baseTest(caseName: String, showProperties: String) = doUnityTest(showProperties,
             "Assets/NewBehaviourScript.cs") { false }
@@ -79,7 +79,7 @@ class PropertyCodeVisionAssetWithRepoViewTest : CodeLensTestBase() {
     @ParameterizedTest(name = "{0}") // Unity property code vision test
     @MethodSource("assetSettings")
     @Solution("RiderSample")
-    @ChecklistItems(["Code vision/Property code vision"])
+    @ChecklistItem("Code vision", "Property code vision")
     fun propertyCodeVision(caseName: String, showProperties: String) = doUnityTest(showProperties,
         "Assets/SampleScript.cs") { false }
 
@@ -87,7 +87,7 @@ class PropertyCodeVisionAssetWithRepoViewTest : CodeLensTestBase() {
     @ParameterizedTest(name = "{0}") // Unity property code vision test with typing
     @MethodSource("assetSettings")
     @Solution("RiderSample")
-    @ChecklistItems(["Code vision/Property code vision with typing"])
+    @ChecklistItem("Code vision", "Property code vision with typing")
     fun propertyCodeVisionWithTyping(caseName: String, showProperties: String) = doUnityTest(showProperties,
         "Assets/SampleScript.cs") {
         typeFromOffset("1", 577)
@@ -98,21 +98,21 @@ class PropertyCodeVisionAssetWithRepoViewTest : CodeLensTestBase() {
     @ParameterizedTest(name = "{0}") // Unity base code vision  test with yaml off
     @MethodSource("assetSettings")
     @Solution("FindUsages_05_2018")
-    @ChecklistItems(["Code vision/Base code vision with yaml off"])
+    @ChecklistItem("Code vision", "Base code vision with yaml off")
     fun baseTestYamlOff(caseName: String, showProperties: String) = doUnityTest(showProperties,
         "Assets/NewBehaviourScript.cs") { false }
 
     @ParameterizedTest(name = "{0}") // Unity property code vision test with yaml off
     @MethodSource("assetSettings")
     @Solution("RiderSample")
-    @ChecklistItems(["Code vision/Property code vision with yaml off"])
+    @ChecklistItem("Code vision", "Property code vision with yaml off")
     fun propertyCodeVisionYamlOff(caseName: String, showProperties: String) = doUnityTest(showProperties,
         "Assets/SampleScript.cs") { false }
 
     @ParameterizedTest(name = "{0}") // Unity property code vision test with yaml off and typing
     @MethodSource("assetSettings")
     @Solution("RiderSample")
-    @ChecklistItems(["Code vision/Property code vision with yaml off and typing"])
+    @ChecklistItem("Code vision", "Property code vision with yaml off and typing")
     fun propertyCodeVisionWithTypingYamlOff(caseName: String, showProperties: String) = doUnityTest(showProperties,
         "Assets/SampleScript.cs") {
         typeFromOffset("1", 577)
@@ -122,7 +122,7 @@ class PropertyCodeVisionAssetWithRepoViewTest : CodeLensTestBase() {
     @ParameterizedTest(name = "{0}") // Unity property scriptable object code vision test
     @MethodSource("assetSettings")
     @Solution("RiderSample")
-    @ChecklistItems(["Code vision/Property scriptable object code vision"])
+    @ChecklistItem("Code vision", "Property scriptable object code vision")
     fun propertyCodeVisionScriptableObject(caseName: String, showProperties: String) = doUnityTest(showProperties,
         "Assets/TestScriptableObject.cs") {
         true
@@ -133,7 +133,7 @@ class PropertyCodeVisionAssetWithRepoViewTest : CodeLensTestBase() {
     @ParameterizedTest(name = "{0}") // Unity prefab modification code vision test
     @MethodSource("assetSettings")
     @Solution("PrefabModificationTestSolution")
-    @ChecklistItems(["Code vision/Prefab modification code vision"])
+    @ChecklistItem("Code vision", "Prefab modification code vision")
     fun prefabModifications01(caseName: String, showProperties: String) = doUnityTest("True",
         "Assets/Script1.cs") {
         true
@@ -142,7 +142,7 @@ class PropertyCodeVisionAssetWithRepoViewTest : CodeLensTestBase() {
     @ParameterizedTest(name = "{0}") // Unity prefab modification code vision test
     @MethodSource("assetSettings")
     @Solution("PrefabModificationTestSolution")
-    @ChecklistItems(["Code vision/Prefab modification code vision"])
+    @ChecklistItem("Code vision", "Prefab modification code vision")
     fun prefabModifications02(caseName: String, showProperties: String) = doUnityTest("True",
         "Assets/Script2.cs") {
         true
@@ -151,7 +151,7 @@ class PropertyCodeVisionAssetWithRepoViewTest : CodeLensTestBase() {
     @ParameterizedTest(name = "{0}") // Unity prefab modification code vision test
     @MethodSource("assetSettings")
     @Solution("PrefabModificationTestSolution")
-    @ChecklistItems(["Code vision/Prefab modification code vision"])
+    @ChecklistItem("Code vision", "Prefab modification code vision")
     fun prefabModifications03(caseName: String, showProperties: String) = doUnityTest("True",
         "Assets/Script3.cs") {
         true
@@ -160,7 +160,7 @@ class PropertyCodeVisionAssetWithRepoViewTest : CodeLensTestBase() {
     @ParameterizedTest(name = "{0}") // Unity prefab modification code vision test
     @MethodSource("assetSettings")
     @Solution("PrefabModificationTestSolution")
-    @ChecklistItems(["Code vision/Prefab modification code vision"])
+    @ChecklistItem("Code vision", "Prefab modification code vision")
     fun prefabModifications04(caseName: String, showProperties: String) = doUnityTest("True",
         "Assets/Script4.cs") {
         true
@@ -169,7 +169,7 @@ class PropertyCodeVisionAssetWithRepoViewTest : CodeLensTestBase() {
     @ParameterizedTest(name = "{0}") // Unity prefab modification code vision test
     @MethodSource("assetSettings")
     @Solution("PrefabModificationTestSolution")
-    @ChecklistItems(["Code vision/Prefab modification code vision"])
+    @ChecklistItem("Code vision", "Prefab modification code vision")
     fun prefabModifications05(caseName: String, showProperties: String) = doUnityTest("True",
         "Assets/Script5.cs") {
         true

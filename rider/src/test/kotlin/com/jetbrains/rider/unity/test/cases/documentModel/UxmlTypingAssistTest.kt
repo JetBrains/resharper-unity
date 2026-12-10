@@ -3,7 +3,7 @@ package com.jetbrains.rider.unity.test.cases.documentModel
 import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Issue
 import com.jetbrains.rider.test.enums.BuildTool
@@ -24,7 +24,7 @@ import org.junit.jupiter.api.Test
 @Tag(TeamCityTags.Plugins.Unity.General)
 abstract class UxmlTypingAssistTestBase(mode: PatchEngineEditorTestMode) : PatchEngineEditorTestBase(mode) {
     @Test
-    @ChecklistItems(["USS and UXML/UXML typing assist"])
+    @ChecklistItem("USS and UXML", "UXML typing assist")
     fun testTypeClosingAngleBracket() {
         dumpOpenedEditorFacade("Assets/UI/Menu.uxml", "Menu.uxml") {
             type(">")
@@ -33,7 +33,7 @@ abstract class UxmlTypingAssistTestBase(mode: PatchEngineEditorTestMode) : Patch
     }
 
     @Test
-    @ChecklistItems(["USS and UXML/UXML typing assist"])
+    @ChecklistItem("USS and UXML", "UXML typing assist")
     fun testTypeSlashAfterOpenAngleBracket() {
         dumpOpenedEditorFacade("Assets/UI/Menu.uxml", "Menu.uxml") {
             type("/")

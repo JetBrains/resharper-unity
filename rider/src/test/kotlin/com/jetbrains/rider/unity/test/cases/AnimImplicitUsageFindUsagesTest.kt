@@ -6,7 +6,7 @@ import com.jetbrains.rider.test.annotations.Mute
 import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
@@ -42,38 +42,38 @@ class AnimImplicitUsageFindUsagesTest : PerClassSolutionTestBase() {
     }
 
     @Test // Test find usages on class
-    @ChecklistItems(["Anim Implicit Usages/on Class"])
+    @ChecklistItem("Anim Implicit Usages", "on Class")
     fun testOnClass() {
         doFindUsagesTest("Assets/AnimEventHolder.cs", "AnimEventHolder")
     }
 
     @Test // Test find usages on Event
-    @ChecklistItems(["Anim Implicit Usages/on Event"])
+    @ChecklistItem("Anim Implicit Usages", "on Event")
     fun test01() {
         doFindUsagesTest("Assets/AnimEventHolder.cs", "void AnimEvent")
     }
 
     @Test
     @Mute("RIDER-88306 Sorting FindUsages results for non-ProjectFiles") // Test Sorting FindUsages results
-    @ChecklistItems(["Anim Implicit Usages/Sorting FindUsages results"])
+    @ChecklistItem("Anim Implicit Usages", "Sorting FindUsages results")
     fun testSorting() {
         doFindUsagesTest("Assets/AnimEventHolder.cs", "void AnimEventDouble")
     }
 
     @Test // Test find usages on Event with ControllerMod
-    @ChecklistItems(["Anim Implicit Usages/on Event with ControllerMod"])
+    @ChecklistItem("Anim Implicit Usages", "on Event with ControllerMod")
     fun testAnimEventWithControllerMod() {
         doFindUsagesTest("Assets/AnimEventHolder.cs", "void AnimEventWithControllerMod")
     }
 
     @Test // Test find usages on Event with ControllerMod and ScriptMod
-    @ChecklistItems(["Anim Implicit Usages/on Event with ControllerMod and ScriptMod"])
+    @ChecklistItem("Anim Implicit Usages", "on Event with ControllerMod and ScriptMod")
     fun testAnimEventWithControllerAndScriptMod() {
         doFindUsagesTest("Assets/AnimEventHolderWithControllerAndScriptMod.cs", "void AnimEventWithControllerAndScriptMod")
     }
 
     @Test // Test find usages on Event with ScriptMod
-    @ChecklistItems(["Anim Implicit Usages/on Event with ScriptMod"])
+    @ChecklistItem("Anim Implicit Usages", "on Event with ScriptMod")
     fun testAnimEventWithScriptMod() {
         doFindUsagesTest("Assets/AnimEventHolderWithScriptMod.cs", "void AnimEventWithScriptMod")
     }

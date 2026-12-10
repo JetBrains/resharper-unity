@@ -10,7 +10,7 @@ import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestEnvironment
 import com.jetbrains.rider.test.annotations.TestSettings
 import com.jetbrains.rider.test.annotations.UnityTestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
@@ -79,7 +79,7 @@ abstract class DotsSystemApiQueryEvaluationTest : IntegrationTestWithUnityProjec
     )
 
     @Test // Evaluate SystemAPI.Query inside a DOTS system
-    @ChecklistItems(["Evaluation/SystemAPI.Query in DOTS"])
+    @ChecklistItem("Evaluation", "SystemAPI.Query in DOTS")
     fun evaluateSystemApiQuery() {
         attachDebuggerToUnityEditorAndPlay(
             {

@@ -12,7 +12,7 @@ import com.jetbrains.rider.test.annotations.Mute
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestEnvironment
 import com.jetbrains.rider.test.annotations.TestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Issue
 import com.jetbrains.rider.test.annotations.report.Severity
@@ -52,7 +52,7 @@ class UnityExplorerTest : PerTestSettingsTestBase() {
     @Mute("RIDER-101228")
     @Issue("RIDER-70098 Rider adds Unity meta files in a non-Unity project")
     @TestSettings(allowMultipleBackends = true)
-    @ChecklistItems(["Unity explorer/Add script with multiple backends"])
+    @ChecklistItem("Unity explorer", "Add script with multiple backends")
     fun testMultipleBackendsAddNewItem() {
         val params = OpenSolutionParams()
         params.waitForCaches = true
@@ -74,7 +74,7 @@ class UnityExplorerTest : PerTestSettingsTestBase() {
     }
 
     @Test // Add a new folder and script to the project
-    @ChecklistItems(["Unity explorer/Add folder and script"])
+    @ChecklistItem("Unity explorer", "Add folder and script")
     fun testUnityExplorer01() {
         val params = OpenSolutionParams()
         withSolution("SimpleUnityProject", params) {
@@ -110,7 +110,7 @@ class UnityExplorerTest : PerTestSettingsTestBase() {
     @Issue("RIDER-92886")
     @TestSettings(sdkVersion = SdkVersion.LATEST_STABLE, buildTool = BuildTool.SDK)
     @TestEnvironment(platform = [PlatformType.MAC_OS_ALL, PlatformType.LINUX_ALL])
-    @ChecklistItems(["Unity explorer/Loading with a special folder"])
+    @ChecklistItem("Unity explorer", "Loading with a special folder")
     fun test_project_loading_with_special_folder() { // infinite loading caused by a "..\\" folder
         withSolution("AnimImplicitUsageTest", OpenSolutionParams().apply {
             preprocessTempDirectory = {
@@ -129,7 +129,7 @@ class UnityExplorerTest : PerTestSettingsTestBase() {
 
     @Test // Start/Stop Index actions are hidden in the Unity Explorer but stay available in the Solution Explorer
     @Issue("RIDER-75848")
-    @ChecklistItems(["Unity explorer/Start and Stop Index actions are hidden"])
+    @ChecklistItem("Unity explorer", "Start and Stop Index actions are hidden")
     fun testStartStopIndexHiddenInUnityExplorer() {
         // AssetDatabasePathCompletionProject has a real Packages/ root, so we exercise the reported scenario
         // (right-click on Packages or its content) alongside the Assets tree.

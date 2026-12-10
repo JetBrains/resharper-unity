@@ -12,7 +12,7 @@ import com.jetbrains.rider.test.annotations.Mute
 import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.base.PerTestSolutionTestBase
 import com.jetbrains.rider.test.enums.BuildTool
 import com.jetbrains.rider.test.enums.sdk.SdkVersion
@@ -38,7 +38,7 @@ class InputSystemUnityEventModeTest : PerTestSolutionTestBase() {
 
     @Mute("RIDER-96147")
     @Test
-    @ChecklistItems(["Find Usages in Input system/Script usages event mode"])
+    @ChecklistItem("Find Usages in Input system", "Script usages event mode")
     fun usedCodeTest() {
         val projectLifetime = project.lifetime
         val model = project.solution.frontendBackendModel

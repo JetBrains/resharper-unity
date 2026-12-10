@@ -14,7 +14,7 @@ import com.jetbrains.rider.plugins.unity.settings.agents.unityMcpCodexStoreFile
 import com.jetbrains.rider.plugins.unity.settings.agents.unityMcpCodexStoreWithEntry
 import com.jetbrains.rider.plugins.unity.settings.agents.unityMcpCodexStoreWithoutEntry
 import com.jetbrains.rider.test.annotations.Subsystem
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -42,13 +42,13 @@ class UnityMcpCodexStoreTest {
     private val unityCommand = Gson().toJson(unity.toString())
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `the network policy stays without the entry, as codex mcp remove leaves it`() {
         assertEquals(CODEX_REMOVE_RESULT, unityMcpCodexStoreWithoutEntry(UNITY_CLI_STORE))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `another server, its comments and its sub-tables stay as they are`() {
         val store = """
             # my servers
@@ -84,7 +84,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `Windows line endings stay`() {
         val store = "[mcp_servers.unity]\r\ncommand = \"unity\"\r\n\r\n[sandbox_workspace_write]\r\nnetwork_access = true\r\n"
 
@@ -92,7 +92,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a quoted header names the same entry`() {
         val store = "[ mcp_servers . \"unity\" ]\ncommand = \"unity\"\n[other]\nkey = 1\n"
 
@@ -100,7 +100,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a store with no Unity entry is not changed`() {
         val store = "[mcp_servers.unity-editor]\ncommand = \"x\"\n[mcp_servers.unityx]\ncommand = \"y\"\n"
 
@@ -108,7 +108,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a header inside a multi-line string is text and not a table`() {
         val store = "[notes]\ntext = \"\"\"\n[mcp_servers.unity]\n\"\"\"\nafter = 1\n"
 
@@ -116,7 +116,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a header inside a multi-line array of the entry goes with the entry`() {
         val store = "[mcp_servers.unity]\nargs = [\n[\"mcp\"]\n]\n[other]\nkey = 1\n"
 
@@ -124,7 +124,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `an entry Rider cannot remove line by line leaves the file alone`() {
         val stores = listOf(
             "mcp_servers.unity.command = \"unity\"\n",
@@ -138,7 +138,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a file that does not parse leaves the file alone`() {
         val stores = listOf(
             "[mcp_servers.unity\ncommand = \"unity\"\n",
@@ -152,7 +152,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a store with only what the Unity CLI wrote goes whole`() {
         val removal = unityMcpCodexRemoval(UNITY_CLI_STORE)!!
 
@@ -162,7 +162,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a store with only the entry goes whole`() {
         val removal = unityMcpCodexRemoval("[mcp_servers.unity]\ncommand = \"unity\"\nargs = [\"mcp\"]\n")!!
 
@@ -170,13 +170,13 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `the Copy snippet of the Codex row is what a removal takes whole`() {
         assertTrue(unityMcpCodexRemoval(unityMcpCodexSnippet(Path.of("unity")))!!.deletesStore)
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `the merge that the Unity CLI wrote into a user store asks, and the user content stays`() {
         val removal = unityMcpCodexRemoval(MERGED_STORE)!!
 
@@ -187,7 +187,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a key or a value that the Unity CLI does not write stays`() {
         val store = """
             [mcp_servers.unity]
@@ -219,7 +219,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a comment keeps its line and its table`() {
         val store = """
             [mcp_servers.unity]
@@ -247,7 +247,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a dotted key and an inline table are user content`() {
         val stores = listOf(
             "[mcp_servers.unity]\ncommand = \"unity\"\n[features]\nnetwork_proxy.enabled = true\n",
@@ -261,7 +261,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a header with a comment loses its policy keys and keeps its line`() {
         val removal = unityMcpCodexRemoval("[sandbox_workspace_write] # mine\nnetwork_access = true\n")!!
 
@@ -270,7 +270,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `an array of tables with a network policy key stays as it is`() {
         val store = "[[sandbox_workspace_write]]\nnetwork_access = true\n"
 
@@ -278,7 +278,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `quoted keys and literal strings count as the network policy`() {
         val store = """
             [mcp_servers.unity]
@@ -297,7 +297,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a Unity-only store with Windows line endings goes whole, and a mixed one keeps them`() {
         val unityOnly = "[mcp_servers.unity]\r\ncommand = \"unity\"\r\n\r\n[sandbox_workspace_write]\r\nnetwork_access = true\r\n"
         val mixed = "[mcp_servers.github]\r\ncommand = \"gh\"\r\n\r\n[sandbox_workspace_write]\r\nnetwork_access = true\r\n"
@@ -307,7 +307,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a missing store is already without the entry, and no file appears`() {
         val file = unityMcpCodexStoreFile(directory)
 
@@ -316,7 +316,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `the removal deletes a Unity-only store in the solution, and its empty folder`() {
         val file = unityMcpCodexStoreFile(directory)
         assertEquals(directory.resolve(".codex").resolve("config.toml"), file)
@@ -329,7 +329,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `the removal keeps the Codex folder when it holds another file`() {
         val file = unityMcpCodexStoreFile(directory)
         Files.createDirectories(file.parent)
@@ -344,7 +344,7 @@ class UnityMcpCodexStoreTest {
 
     @Test
     @EnabledOnOs(OS.WINDOWS)
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `the removal succeeds when another process holds the empty Codex folder`() {
         val file = unityMcpCodexStoreFile(directory)
         Files.createDirectories(file.parent)
@@ -364,7 +364,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a mixed store keeps the network policy unless the user agreed to remove it`() {
         val file = unityMcpCodexStoreFile(directory)
         Files.createDirectories(file.parent)
@@ -379,7 +379,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a store Rider cannot edit stays as it was`() {
         val file = unityMcpCodexStoreFile(directory)
         Files.createDirectories(file.parent)
@@ -391,7 +391,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `the command of the entry reads from the store`() {
         val windowsStore = """
             [mcp_servers.unity]
@@ -408,7 +408,7 @@ class UnityMcpCodexStoreTest {
 
     /** RIDER-144843: the issue shows this server of MCP for Unity under the name that Rider writes. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a configure asks before it replaces another server named unity`() {
         val replacement = listOf(
             "[mcp_servers.unity]\ncommand = \"uvx\"\nargs = [\"mcp-for-unity\"]\n",
@@ -439,7 +439,7 @@ class UnityMcpCodexStoreTest {
 
     /** A configure writes nothing to a store that Rider cannot edit, so Rider does not ask about a replacement. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a configure does not ask about another server in a store that Rider cannot edit`() {
         val store = "[mcp_servers.unity]\ncommand = \"uvx\"\n\n[features]\nnetwork_proxy.enabled = true\n"
 
@@ -450,7 +450,7 @@ class UnityMcpCodexStoreTest {
 
     /** On Windows, the PATH lookup can find a wrapper such as `unity.cmd`. The entry of the detected Unity CLI is no other server. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a configure replaces the entry of the detected Unity CLI without a question`() {
         val wrapper = Path.of("/home/tester/bin/unity.cmd")
         val store = "[mcp_servers.unity]\ncommand = \"/home/tester/bin/unity.cmd\"\nargs = [\"mcp\"]\n"
@@ -461,7 +461,7 @@ class UnityMcpCodexStoreTest {
 
     /** RIDER-144842: the issue shows this store, where the user turned off the network access of the sandbox. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a configure asks before it replaces a value of the network policy`() {
         assertEquals(listOf("sandbox_workspace_write.network_access = false"), unityMcpCodexNetworkPolicyToReplace(ISSUE_STORE))
 
@@ -484,7 +484,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a configure that keeps or adds the network policy asks nothing`() {
         val stores = listOf(
             UNITY_CLI_STORE,
@@ -507,7 +507,7 @@ class UnityMcpCodexStoreTest {
 
     /** RIDER-144842: after the user agrees, the replaced line loses its comment, and the removal takes the key. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a replaced value loses its comment, and the removal takes the key`() {
         val written = unityMcpCodexStoreWithEntry(ISSUE_STORE, unity)!!
 
@@ -535,19 +535,19 @@ class UnityMcpCodexStoreTest {
         """.trimIndent() + "\n"
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `an empty store gets the network policy, then the entry, with one blank line between tables`() {
         assertEquals(writtenTables(), unityMcpCodexStoreWithEntry("", unity))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `the user content of the store stays in place, and the tables follow it`() {
         assertEquals(USER_CONTENT + "\n" + writtenTables(), unityMcpCodexStoreWithEntry(USER_CONTENT, unity))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `an existing sandbox table keeps its other keys, and network_access turns true on the same line`() {
         val store = "[sandbox_workspace_write]\nwritable_roots = [\"/tmp\"]\nnetwork_access = false\n"
         val expected = """
@@ -573,7 +573,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `an existing proxy table gets the missing key right after enabled`() {
         val store = "[features.network_proxy]\nenabled = true\n"
         val expected = """
@@ -598,7 +598,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a single quoted allow line stays as it is, and the missing hosts follow it`() {
         val store = """
             [features.network_proxy]
@@ -630,7 +630,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `an old entry with another command is replaced by one Unity table`() {
         val store = "[mcp_servers.unity]\ncommand = \"/opt/homebrew/bin/unity\"\nargs = [\"mcp\"]\n"
 
@@ -638,7 +638,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a second write over its own result changes nothing`() {
         val once = unityMcpCodexStoreWithEntry(USER_CONTENT, unity)!!
 
@@ -646,7 +646,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `Windows line endings stay in the lines that Rider adds`() {
         val written = unityMcpCodexStoreWithEntry("model = \"o3\"\r\n", unity)!!
 
@@ -654,7 +654,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a store that a line scan cannot edit safely gives no write`() {
         val stores = listOf(
             "sandbox_workspace_write.network_access = true\n",
@@ -670,7 +670,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a table header with a comment does not stop the write, and the comment stays`() {
         val store = """
             [features] # flags
@@ -701,7 +701,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `network_access comes after the last key of a sandbox table with a comment on its header`() {
         val store = """
             [sandbox_workspace_write] # mine
@@ -730,13 +730,13 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `an array of tables still stops the write`() {
         assertNull(unityMcpCodexStoreWithEntry("[[features]]\nx = 1\n", unity))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `the removal takes back what the write added and keeps the user lines`() {
         val written = unityMcpCodexStoreWithEntry(USER_CONTENT, unity)!!
 
@@ -744,7 +744,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a write over a header with a comment is taken back by the removal`() {
         val store = "[sandbox_workspace_write] # mine\nwritable_roots = [\"/tmp\"]\n"
         val written = unityMcpCodexStoreWithEntry(store, unity)!!
@@ -753,7 +753,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `the Unity table, its sub-tables and a dotted key count as the entry`() {
         assertEquals(true, hasUnityMcpCodexEntry("[mcp_servers.unity]\ncommand = \"unity\"\n"))
         assertEquals(true, hasUnityMcpCodexEntry("[mcp_servers.unity.env]\nUNITY_QUIET = \"1\"\n"))
@@ -763,7 +763,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `an inline mcp_servers or unity table gives no answer`() {
         assertNull(
             hasUnityMcpCodexEntry("mcp_servers = { unity = { command = \"unity\", args = [\"mcp\"] } }\n"),
@@ -775,7 +775,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a missing store is created with the entry and the network policy`() {
         val file = unityMcpCodexStoreFile(directory)
 
@@ -784,7 +784,7 @@ class UnityMcpCodexStoreTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Codex config is edited without losing other settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Codex config is edited without losing other settings")
     fun `a store that Rider cannot edit stays as it is on disk`() {
         val file = unityMcpCodexStoreFile(directory)
         Files.createDirectories(file.parent)

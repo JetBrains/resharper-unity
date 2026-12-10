@@ -22,7 +22,7 @@ import com.jetbrains.rider.plugins.unity.settings.agents.unityMcpRestartLine
 import com.jetbrains.rider.plugins.unity.settings.agents.unityMcpRowStatus
 import com.jetbrains.rider.plugins.unity.settings.agents.unityMcpSectionState
 import com.jetbrains.rider.test.annotations.Subsystem
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -169,7 +169,7 @@ class UnityMcpRowPresentationTest {
     )
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/MCP client rows in settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "MCP client rows in settings")
     fun eachRowProducesItsState() {
         for (case in rowCases) {
             assertEquals(case.expected, case.row.state, case.name)
@@ -177,7 +177,7 @@ class UnityMcpRowPresentationTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/MCP client rows in settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "MCP client rows in settings")
     fun everyRowStateHasACase() {
         assertEquals(
             UnityMcpRowState.entries.toSet(),
@@ -187,7 +187,7 @@ class UnityMcpRowPresentationTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/MCP client rows in settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "MCP client rows in settings")
     fun `a Codex store that Rider cannot edit fails its row with a problem text`() {
         val row = row(entry = UnityMcpEntry.UNREADABLE, failure = UnityMcpFailure.CODEX_STORE_SHAPE)
 
@@ -217,7 +217,7 @@ class UnityMcpRowPresentationTest {
      * file is not. The row offered "Open Configuration File" anyway, and the click did nothing.
      */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/MCP client rows in settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "MCP client rows in settings")
     fun `a row offers Remove only while the store may hold the entry`() {
         assertTrue(unityMcpCanRemove(row(entry = UnityMcpEntry.PRESENT)))
         assertTrue(unityMcpCanRemove(row(entry = UnityMcpEntry.UNREADABLE)))
@@ -229,7 +229,7 @@ class UnityMcpRowPresentationTest {
 
     /** Found in a manual run on 2026-10-08: the click on a broken JSON store wrote nothing and blamed the write. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/MCP client rows in settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "MCP client rows in settings")
     fun `a broken JSON store cannot be configured, and the Codex row still can`() {
         for (store in listOf(UnityMcpStore.CLAUDE_CODE_CLI, UnityMcpStore.COPILOT_CLI, UnityMcpStore.JUNIE_CLI)) {
             assertFalse(unityMcpCanConfigure(row(entry = UnityMcpEntry.UNREADABLE, store = store)), "$store")
@@ -244,7 +244,7 @@ class UnityMcpRowPresentationTest {
 
     /** RIDER-144470: Rider does not look for the agent, so a row can be configured for an agent that Rider cannot find. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/MCP client rows in settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "MCP client rows in settings")
     fun `every row without an entry can be configured`() {
         for (store in UnityMcpStore.entries) {
             assertTrue(unityMcpCanConfigure(row(entry = UnityMcpEntry.ABSENT, store = store)), "$store")
@@ -253,7 +253,7 @@ class UnityMcpRowPresentationTest {
 
     /** RIDER-144088: Auto-Configure replaces the entry of a different Unity CLI, and Remove drops it. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/MCP client rows in settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "MCP client rows in settings")
     fun `a row with the entry of a different Unity CLI can be configured and removed`() {
         for (store in listOf(UnityMcpStore.CLAUDE_CODE_CLI, UnityMcpStore.COPILOT_CLI, UnityMcpStore.JUNIE_CLI)) {
             val row = row(entry = UnityMcpEntry.OTHER_CLI, store = store)
@@ -263,7 +263,7 @@ class UnityMcpRowPresentationTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/MCP client rows in settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "MCP client rows in settings")
     fun `a row offers its store only once a file is there`() {
         assertEquals(
             "/Users/dev/projects/game/.mcp.json",
@@ -283,7 +283,7 @@ class UnityMcpRowPresentationTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/MCP client rows in settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "MCP client rows in settings")
     fun `the restart line names the write that landed`() {
         assertEquals(
             UnityMcpRestartLine.REMOVED,
@@ -303,7 +303,7 @@ class UnityMcpRowPresentationTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/MCP client rows in settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "MCP client rows in settings")
     fun `only a solution with no Unity project hides the body of the section`() {
         assertEquals(
             setOf(UnityMcpSectionState.NO_PROJECT),
@@ -312,7 +312,7 @@ class UnityMcpRowPresentationTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/MCP client rows in settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "MCP client rows in settings")
     fun `the gate message asks only for the steps that are missing`() {
         assertEquals(
             UnityBundle.message("unity.agents.mcp.needs.setup"),
@@ -331,7 +331,7 @@ class UnityMcpRowPresentationTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/MCP client rows in settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "MCP client rows in settings")
     fun `the gate message names the old Editor when it blocks the package`() {
         val oldEditor = UnityOldEditor("6000.0", "2022.3.62f1")
         val oldEditorText = UnityBundle.message("unity.agents.old.editor.gate", "6000.0", "2022.3.62f1")
@@ -404,7 +404,7 @@ class UnityMcpRowPresentationTest {
     )
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/MCP client rows in settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "MCP client rows in settings")
     fun eachCliStateProducesItsGate() {
         for (case in gateCases) {
             assertEquals(case.expected, unityMcpSectionState(case.cli, case.unityProject), case.name)
@@ -412,7 +412,7 @@ class UnityMcpRowPresentationTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/MCP client rows in settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "MCP client rows in settings")
     fun everySectionStateHasACase() {
         assertEquals(
             UnityMcpSectionState.entries.toSet(),
@@ -428,7 +428,7 @@ class UnityMcpRowPresentationTest {
      * entry, and a header that does not parse is not an answer.
      */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/MCP client rows in settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "MCP client rows in settings")
     fun theCodexReaderPinsEveryFileShape() {
         assertEquals(
             UnityMcpEntry.ABSENT,
@@ -459,7 +459,7 @@ class UnityMcpRowPresentationTest {
 
     /** RIDER-144088: a configured entry can run another Unity CLI, so the reader compares the command of the store. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/MCP client rows in settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "MCP client rows in settings")
     fun `the Codex reader compares the command of the entry with the detected Unity CLI`() {
         assertEquals(UnityMcpEntry.PRESENT, codexEntry(codexStore("/home/tester/.unity/bin/unity")))
         assertEquals(UnityMcpEntry.OTHER_CLI, codexEntry(codexStore("/opt/homebrew/bin/unity")))
@@ -478,7 +478,7 @@ class UnityMcpRowPresentationTest {
 
     /** RIDER-144843: the issue shows this server of MCP for Unity under the name that Rider writes. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/MCP client rows in settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "MCP client rows in settings")
     fun `the Codex reader takes another server named unity as no entry`() {
         val otherServer = "[mcp_servers.unity]\ncommand = \"uvx\"\nargs = [\"mcp-for-unity\"]\n"
 
@@ -509,7 +509,7 @@ class UnityMcpRowPresentationTest {
 
     /** On Windows, the PATH lookup can find a wrapper such as `unity.cmd`. The entry that runs the detected Unity CLI is the entry. */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/MCP client rows in settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "MCP client rows in settings")
     fun `the Codex reader takes the detected Unity CLI as the entry under any file name`() {
         val wrapper = Path.of("/home/tester/bin/unity.cmd")
         val store = codexStore("/home/tester/bin/unity.cmd")
@@ -519,7 +519,7 @@ class UnityMcpRowPresentationTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/MCP client rows in settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "MCP client rows in settings")
     fun `the Codex reader reads a dotted key and a command it cannot read as the entry`() {
         assertEquals(
             UnityMcpEntry.PRESENT,
@@ -535,7 +535,7 @@ class UnityMcpRowPresentationTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/MCP client rows in settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "MCP client rows in settings")
     fun `a read with no Unity CLI takes any entry as present`() {
         assertEquals(
             UnityMcpEntry.PRESENT,
@@ -551,7 +551,7 @@ class UnityMcpRowPresentationTest {
      * the row it ran on. So this case walks every gate, every reading and the restart line.
      */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/MCP client rows in settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "MCP client rows in settings")
     fun `the two rows over one file agree on every state the store decides`() {
         val shared = listOf(UnityMcpStore.CLAUDE_CODE_CLI, UnityMcpStore.COPILOT_CLI)
         for (section in UnityMcpSectionState.entries) {
@@ -577,7 +577,7 @@ class UnityMcpRowPresentationTest {
      * fail safe, because the user owns this file and it can hold anything.
      */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/MCP client rows in settings"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "MCP client rows in settings")
     fun theClaudeCodeReaderPinsEveryFileShape() {
         assertEquals(
             UnityMcpEntry.ABSENT,

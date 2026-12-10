@@ -5,7 +5,7 @@ import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestEnvironment
 import com.jetbrains.rider.test.annotations.TestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.base.PerTestSolutionTestBase
 import com.jetbrains.rider.test.enums.BuildTool
 import com.jetbrains.rider.test.enums.PlatformType
@@ -30,7 +30,7 @@ class UssTest : PerTestSolutionTestBase() {
     }
 
     @Test
-    @ChecklistItems(["Highlightings/Tags for uss files"])
+    @ChecklistItem("Highlightings", "Tags for uss files")
     fun highlighterTagsTest() {
         executeWithGold(testGoldFile) {
             withOpenedEditor("Assets/Uxml/Menu.uss") {

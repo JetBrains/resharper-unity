@@ -6,7 +6,7 @@ import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestEnvironment
 import com.jetbrains.rider.test.annotations.TestSettings
 import com.jetbrains.rider.test.annotations.UnityTestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
@@ -35,7 +35,7 @@ import kotlin.io.path.absolutePathString
 @Tag(TeamCityTags.Plugins.Unity.Integration)
 abstract class UnitTestingTest() : IntegrationTestWithUnityProjectBase() {
     @Test // Check run all tests from project
-    @ChecklistItems(["Run all tests from the Project"])
+    @ChecklistItem("Run all tests from the Project")
     fun checkRunAllTestsFromProject() {
         withUtFacade(project) {
             it.waitForDiscovering()
@@ -51,7 +51,7 @@ abstract class UnitTestingTest() : IntegrationTestWithUnityProjectBase() {
     }
 
     @Test // RIDER-54359. Check refresh assets before Test
-    @ChecklistItems(["Refresh assets before test"])
+    @ChecklistItem("Refresh assets before test")
     fun checkRefreshBeforeTest() {
         val file = activeSolutionDirectory.resolve("Assets").resolve("Tests").resolve("NewTestScript.cs")
         withOpenedEditor(file.absolutePathString()) { // the nature of exploration for Unity requires file to be opened

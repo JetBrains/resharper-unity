@@ -4,7 +4,7 @@ import com.jetbrains.rdclient.editors.FrontendTextControlHost
 import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
@@ -35,7 +35,7 @@ import kotlin.io.path.pathString
 @Tag(TeamCityTags.Plugins.Unity.General)
 class QuickFixProjectSettingsTest : RefactoringsTestBase() {
     @Test // Quick fix for adding to build settings
-    @ChecklistItems(["Quick Fix Project Settings/Adding to build settings"])
+    @ChecklistItem("Quick Fix Project Settings", "Adding to build settings")
     fun testAddToBuildSettings() {
         withOpenedEditor(Path.of("Assets", "NewBehaviourScript.cs").pathString, "SceneCompletionTest.cs") {
             FrontendTextControlHost.getInstance(project!!)
@@ -49,7 +49,7 @@ class QuickFixProjectSettingsTest : RefactoringsTestBase() {
     }
 
     @Test // Quick fix for enabling scene at build settings
-    @ChecklistItems(["Quick Fix Project Settings/Enabling scene at build settings"])
+    @ChecklistItem("Quick Fix Project Settings", "Enabling scene at build settings")
     fun testEnableSceneAtBuildSettings() {
         withOpenedEditor(Path.of("Assets", "NewBehaviourScript.cs").pathString, "SceneCompletionTest.cs") {
             FrontendTextControlHost.getInstance(project!!)
@@ -63,7 +63,7 @@ class QuickFixProjectSettingsTest : RefactoringsTestBase() {
     }
 
     @Test // Quick fix for specifying full scene name
-    @ChecklistItems(["Quick Fix Project Settings/Specifying full scene name"])
+    @ChecklistItem("Quick Fix Project Settings", "Specifying full scene name")
     fun testSpecifyFullSceneName() {
         doTestWithDumpDocument {
             withOpenedEditor(Path.of("Assets", "NewBehaviourScript.cs").pathString, "SceneCompletionTest.cs") {

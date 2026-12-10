@@ -13,7 +13,7 @@ import com.jetbrains.rider.test.annotations.Mute
 import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.base.PerTestSolutionTestBase
 import com.jetbrains.rider.test.enums.BuildTool
 import com.jetbrains.rider.test.enums.sdk.SdkVersion
@@ -57,7 +57,7 @@ class InputSystemTest : PerTestSolutionTestBase() {
     }
 
     @Test
-    @ChecklistItems(["Find Usages in Input system/Script usages"])
+    @ChecklistItem("Find Usages in Input system", "Script usages")
     fun findUsagesTest() {
         // PlayerInput is attached to Cube
         // NewBehaviourScript is attached Cube
@@ -65,7 +65,7 @@ class InputSystemTest : PerTestSolutionTestBase() {
     }
 
     @Test
-    @ChecklistItems(["Find Usages in Input system/Prefab usages"])
+    @ChecklistItem("Find Usages in Input system", "Prefab usages")
     fun findUsagesWithPrefab1Test() {
         // Cube1 is a prefab
         // PlayerInput is attached to the Cube1 prefab
@@ -74,19 +74,19 @@ class InputSystemTest : PerTestSolutionTestBase() {
     }
 
     @Test
-    @ChecklistItems(["Find Usages in Input system/Prefab usages"])
+    @ChecklistItem("Find Usages in Input system", "Prefab usages")
     fun findUsagesWithPrefab2Test() {
         doFindUsagesTest("Assets/NewBehaviourScript2.cs", "OnJump1WithPrefab2")
     }
 
     @Test
-    @ChecklistItems(["Find Usages in Input system/Prefab usages"])
+    @ChecklistItem("Find Usages in Input system", "Prefab usages")
     fun findUsagesWithPrefab3Test() {
         doFindUsagesTest("Assets/NewBehaviourScript3.cs", "OnJump1WithPrefab3")
     }
 
     @Test
-    @ChecklistItems(["Find Usages in Input system/Prefab usages"])
+    @ChecklistItem("Find Usages in Input system", "Prefab usages")
     fun findUsagesWithPrefab4Test() {
         // Cube4 is a prefab
         // PlayerInput is attached to Cube4 on the scene
@@ -96,7 +96,7 @@ class InputSystemTest : PerTestSolutionTestBase() {
 
     @Test
     @Mute("broadcast support is not yet implemented")
-    @ChecklistItems(["Find Usages in Input system/BroadcastScript usages"])
+    @ChecklistItem("Find Usages in Input system", "BroadcastScript usages")
     fun findUsagesBroadcastScriptTest() {
         doFindUsagesTest("Assets/BroadcastScript1.cs", "OnBroadcastScript1")
     }
@@ -118,7 +118,7 @@ class InputSystemTest : PerTestSolutionTestBase() {
     }
 
     @Test
-    @ChecklistItems(["Find Usages in Input system/Used code by script"])
+    @ChecklistItem("Find Usages in Input system", "Used code by script")
     fun usedCodeTest() {
         // PlayerInput is attached to Cube
         // NewBehaviourScript is attached Cube
@@ -126,7 +126,7 @@ class InputSystemTest : PerTestSolutionTestBase() {
     }
 
     @Test
-    @ChecklistItems(["Find Usages in Input system/Used code by prefab"])
+    @ChecklistItem("Find Usages in Input system", "Used code by prefab")
     fun usedCodeTestWithPrefab1() {
         // Cube1 is a prefab
         // PlayerInput is attached to the Cube1 prefab
@@ -135,7 +135,7 @@ class InputSystemTest : PerTestSolutionTestBase() {
     }
 
     @Test
-    @ChecklistItems(["Find Usages in Input system/Used code by prefab"])
+    @ChecklistItem("Find Usages in Input system", "Used code by prefab")
     fun usedCodeTestWithPrefab2() {
         // Cube2 is a prefab, but everything is attached on the scene:
         // PlayerInput is attached to Cube2 on the scene
@@ -144,7 +144,7 @@ class InputSystemTest : PerTestSolutionTestBase() {
     }
 
     @Test
-    @ChecklistItems(["Find Usages in Input system/Used code by prefab"])
+    @ChecklistItem("Find Usages in Input system", "Used code by prefab")
     fun usedCodeTestWithPrefab3() {
         // Cube3 is a prefab, everything is attached to the prefab:
         // PlayerInput is attached to Cube2 on the prefab
@@ -153,7 +153,7 @@ class InputSystemTest : PerTestSolutionTestBase() {
     }
 
     @Test
-    @ChecklistItems(["Find Usages in Input system/Used code by prefab"])
+    @ChecklistItem("Find Usages in Input system", "Used code by prefab")
     fun usedCodeTestWithPrefab4() {
         // Cube4 is a prefab
         // PlayerInput is attached to Cube4 on the scene
@@ -163,7 +163,7 @@ class InputSystemTest : PerTestSolutionTestBase() {
 
     @Mute("RIDER-92327")
     @Test
-    @ChecklistItems(["Find Usages in Input system/Used code by BroadcastScript"])
+    @ChecklistItem("Find Usages in Input system", "Used code by BroadcastScript")
     fun usedCodeTestBroadcastScript1() {
         // PlayerInput is attached to root (Cube)
         // BroadcastScript1 is attached to child (Cube2)

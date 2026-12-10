@@ -16,7 +16,7 @@ import com.jetbrains.rider.plugins.unity.settings.agents.unityCliCdnUrl
 import com.jetbrains.rider.plugins.unity.settings.agents.unityCliInstallOutcome
 import com.jetbrains.rider.plugins.unity.settings.agents.unityCliInstallerCommandLine
 import com.jetbrains.rider.test.annotations.Subsystem
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -52,7 +52,7 @@ class UnityCliInstallTest {
     private val installer: Path = Path.of("/tmp/unity-cli-1234-install.sh")
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `the shell command runs bash on the file, and it is never interactive`() {
         val commandLine = unityCliInstallerCommandLine(UnityCliInstallerScript.SHELL, installer, null)
 
@@ -64,7 +64,7 @@ class UnityCliInstallTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `the PowerShell command reads no profile and stays non-interactive`() {
         val script = Path.of("C:\\Temp\\unity-cli-1234-install.ps1")
 
@@ -78,7 +78,7 @@ class UnityCliInstallTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `every command scrubs the CDN base of the environment of the child`() {
         for (script in UnityCliInstallerScript.entries) {
             val commandLine = unityCliInstallerCommandLine(script, installer, null)
@@ -89,7 +89,7 @@ class UnityCliInstallTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `every command scrubs BASH_ENV of the environment of the child`() {
         for (script in UnityCliInstallerScript.entries) {
             val commandLine = unityCliInstallerCommandLine(script, installer, null)
@@ -101,7 +101,7 @@ class UnityCliInstallTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `every command tells the installer to skip the agent setup`() {
         for (script in UnityCliInstallerScript.entries) {
             val commandLine = unityCliInstallerCommandLine(script, installer, null)
@@ -112,7 +112,7 @@ class UnityCliInstallTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `Rider deletes the installer script once the process ends`() {
         val script = UnityCliInstallerScript.forCurrentOs() ?: return
         val installerFile = Files.createTempFile("unity-cli-test-", "-${script.fileName}")
@@ -126,7 +126,7 @@ class UnityCliInstallTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `a named channel reaches the environment, and no channel leaves it out`() {
         val beta = unityCliInstallerCommandLine(UnityCliInstallerScript.SHELL, installer, "beta")
         val stable = unityCliInstallerCommandLine(UnityCliInstallerScript.SHELL, installer, null)
@@ -136,7 +136,7 @@ class UnityCliInstallTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `a stable manifest that answers 200 asks for no channel`() {
         server.createContext("/latest.json") { exchange ->
             val body = """{"version": "1.0.0"}""".toByteArray()
@@ -151,7 +151,7 @@ class UnityCliInstallTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `a stable manifest that answers 404 asks for beta`() {
         // This is what the CDN of Unity does today, so an install with no channel fails. The probe
         // is why Rider needs no release to follow the stable one.
@@ -166,7 +166,7 @@ class UnityCliInstallTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `a forced channel skips the probe`() {
         // No context is registered on the server, so a probe would answer 404 and ask for beta.
         val alpha = runBlocking { probeUnityCliChannel("${server.url}/", forcedChannel = "alpha") }
@@ -177,14 +177,14 @@ class UnityCliInstallTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `a non-zero exit code is a stopped installer`() {
         assertEquals(UnityCliFailure.INSTALLER_EXIT_CODE, unityCliInstallOutcome(exitCode = 1, cliFound = false))
         assertEquals(UnityCliFailure.INSTALLER_EXIT_CODE, unityCliInstallOutcome(exitCode = 1, cliFound = true))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `an installer that never started names no exit code`() {
         assertEquals(UnityCliFailure.LAUNCH_FAILED, unityCliInstallOutcome(exitCode = null, cliFound = false))
         // The verification never runs, because there is nothing to verify.
@@ -192,19 +192,19 @@ class UnityCliInstallTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `an exit code of zero with nothing to find is a failed verification`() {
         assertEquals(UnityCliFailure.VERIFICATION, unityCliInstallOutcome(exitCode = 0, cliFound = false))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `an exit code of zero with a copy to find is no failure`() {
         assertNull(unityCliInstallOutcome(exitCode = 0, cliFound = true))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `the base of the CDN joins one slash, whether it carries one or not`() {
         assertEquals(
             "https://public-cdn.cloud.unity3d.com/hub/prod/cli/install.sh",

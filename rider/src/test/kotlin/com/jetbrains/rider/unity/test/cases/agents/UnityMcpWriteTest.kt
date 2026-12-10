@@ -19,7 +19,7 @@ import com.jetbrains.rider.plugins.unity.settings.agents.unityMcpRestartNeeded
 import com.jetbrains.rider.plugins.unity.settings.agents.unityMcpRowSnippet
 import com.jetbrains.rider.plugins.unity.settings.agents.unityMcpWriteConfirmed
 import com.jetbrains.rider.test.annotations.Subsystem
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -51,7 +51,7 @@ class UnityMcpWriteTest {
      * directory. It uses the server name of the stores, so a pasted copy reads "Configured".
      */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Manual configuration snippet"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Manual configuration snippet")
     fun `the manual snippet holds the absolute command and the project pin`() {
         assertEquals(
             """
@@ -71,7 +71,7 @@ class UnityMcpWriteTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Manual configuration snippet"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Manual configuration snippet")
     fun `the manual snippet drops the pin when no project is open`() {
         assertEquals(
             """
@@ -89,7 +89,7 @@ class UnityMcpWriteTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Manual configuration snippet"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Manual configuration snippet")
     fun `the manual snippet escapes a Windows path`() {
         val snippet = unityMcpManualSnippet(Path.of("""C:\Users\tester\unity.exe"""), null)
 
@@ -100,7 +100,7 @@ class UnityMcpWriteTest {
      * A pasted snippet must not add a second Unity server next to the one that Auto-Configure writes.
      */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Manual configuration snippet"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Manual configuration snippet")
     fun `a pasted manual snippet reads as configured in a JSON store`() {
         val pasted = """{"mcpServers": ${unityMcpManualSnippet(unity, solution)}}"""
 
@@ -108,7 +108,7 @@ class UnityMcpWriteTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Manual configuration snippet"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Manual configuration snippet")
     fun `the copy on a JSON row equals the entry Rider writes`() {
         for (store in UnityMcpStore.entries.filter { it != UnityMcpStore.CODEX_CLI }) {
             val written = unityMcpMergedStore(null, unityMcpOwnedStore(store, unity, solution)?.entry)
@@ -124,7 +124,7 @@ class UnityMcpWriteTest {
      * The Codex store is TOML, so its row copies the four tables that Rider writes into it.
      */
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Manual configuration snippet"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Manual configuration snippet")
     fun `the copy on the Codex row is the TOML that Rider writes`() {
         assertEquals(
             """
@@ -149,7 +149,7 @@ class UnityMcpWriteTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Manual configuration snippet"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Manual configuration snippet")
     fun `the Codex snippet keeps a quote and an ampersand literal`() {
         val path = Path.of("/home/o'neil/R&D/unity")
         val snippet = unityMcpCodexSnippet(path)
@@ -158,7 +158,7 @@ class UnityMcpWriteTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Manual configuration snippet"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Manual configuration snippet")
     fun `the Codex snippet escapes a Windows path`() {
         val snippet = unityMcpCodexSnippet(Path.of("""C:\Users\tester\unity.exe"""))
 
@@ -182,7 +182,7 @@ class UnityMcpWriteTest {
     )
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Manual configuration snippet"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Manual configuration snippet")
     fun `the store says whether a write landed`() {
         for (case in confirmCases) {
             assertEquals(case.expected, unityMcpWriteConfirmed(case.operation, case.entry), case.name)
@@ -215,7 +215,7 @@ class UnityMcpWriteTest {
     )
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Manual configuration snippet"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Manual configuration snippet")
     fun `a write asks for a restart only when it moved the entry`() {
         for (case in restartCases) {
             assertEquals(
@@ -248,7 +248,7 @@ class UnityMcpWriteTest {
     )
 
     @Test
-    @ChecklistItems(["Unity for Agents/MCP configuration/Manual configuration snippet"])
+    @ChecklistItem("Unity for Agents", "MCP configuration", "Manual configuration snippet")
     fun `only a read that began after the release can drop it`() {
         for (case in staleCases) {
             assertEquals(

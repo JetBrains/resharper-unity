@@ -19,7 +19,7 @@ import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestEnvironment
 import com.jetbrains.rider.test.annotations.TestSettings
 import com.jetbrains.rider.test.annotations.UnityTestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
@@ -75,7 +75,7 @@ abstract class UnityScriptingBackendDetectionTestBase(
      * the executable inside it. The detector must read the same backend from either path.
      */
     @Test
-    @ChecklistItems(["Detect the scripting backend of a prebuilt Unity Player"])
+    @ChecklistItem("Detect the scripting backend of a prebuilt Unity Player")
     fun detectScriptingBackend() {
         val playerFile = getPlayerFile()
         assertEquals(expectedBackend, detectBackend(playerFile),
@@ -96,7 +96,7 @@ abstract class UnityScriptingBackendDetectionTestBase(
      * so the session cannot bind, and the warning is the point.
      */
     @Test
-    @ChecklistItems(["Warn that an IL2CPP player supports attach only"])
+    @ChecklistItem("Warn that an IL2CPP player supports attach only")
     fun warnAboutIl2cppDebugLimitation() {
         val playerFile = getPlayerFile()
         val seen = CopyOnWriteArrayList<Notification>()

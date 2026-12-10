@@ -7,7 +7,7 @@ import com.jetbrains.rider.test.annotations.Mute
 import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Issue
 import com.jetbrains.rider.test.annotations.report.Issues
@@ -56,7 +56,7 @@ class UnityProjectModelViewExtensionsWithRepoViewTest : PerTestProjectModelTestB
     // todo: add test with solution, where one of the asmdef-s doesn't target Editor, this would cause only .Player project without normal one
 
     @Test // Add a new script to the project
-    @ChecklistItems(["Unity explorer/Add new script"])
+    @ChecklistItem("Unity explorer", "Add new script")
     fun testAddNewItem() {
         testUnityProjectModel({ dumpFilesContent = false }) {
             //dump("Init") {}
@@ -73,7 +73,7 @@ class UnityProjectModelViewExtensionsWithRepoViewTest : PerTestProjectModelTestB
     }
 
     @Test // Rename an script in the project
-    @ChecklistItems(["Unity explorer/Rename script"])
+    @ChecklistItem("Unity explorer", "Rename script")
     fun testRenameFile() {
         testUnityProjectModel({ dumpFilesContent = false }) {
             dump("Rename file") {
@@ -93,7 +93,7 @@ class UnityProjectModelViewExtensionsWithRepoViewTest : PerTestProjectModelTestB
 
     @Mute("RIDER-124341")
     @Test // Rename a folder in the project
-    @ChecklistItems(["Unity explorer/Rename folder"])
+    @ChecklistItem("Unity explorer", "Rename folder")
     fun testRenameFolder() {
         testUnityProjectModel({ dumpFilesContent = false }) {
             dump("Rename folder") {
@@ -111,7 +111,7 @@ class UnityProjectModelViewExtensionsWithRepoViewTest : PerTestProjectModelTestB
     }
 
     @Test // Rename a folder in the project
-    @ChecklistItems(["Unity explorer/Rename folder"])
+    @ChecklistItem("Unity explorer", "Rename folder")
     fun testRenameFolder2() {
         testUnityProjectModel({ dumpFilesContent = false }) {
             dump("Rename folder") {
@@ -125,7 +125,7 @@ class UnityProjectModelViewExtensionsWithRepoViewTest : PerTestProjectModelTestB
 
     @Mute("RIDER-124341")
     @Test // Rename a folder in the project
-    @ChecklistItems(["Unity explorer/Rename folder"])
+    @ChecklistItem("Unity explorer", "Rename folder")
     fun testRenameFolder3() {
         testUnityProjectModel({ dumpFilesContent = false }) {
             dump("Rename folder") {
@@ -138,7 +138,7 @@ class UnityProjectModelViewExtensionsWithRepoViewTest : PerTestProjectModelTestB
     }
 
     @Test // Delete a script in the project
-    @ChecklistItems(["Unity explorer/Delete script"])
+    @ChecklistItem("Unity explorer", "Delete script")
     fun testDeleteFile() {
         val metaFile = project.solutionDirectoryPath.resolve("Assets/AsmdefResponse/NewBehaviourScript.cs.meta")
         Assertions.assertTrue(metaFile.exists(), "We expect meta file exists.")
@@ -160,7 +160,7 @@ class UnityProjectModelViewExtensionsWithRepoViewTest : PerTestProjectModelTestB
     @Mute("RIDER-124341")
     @Test // Move a script in the project
     @Issues([Issue("RIDER-41182"), Issue("RIDER-91321")])
-    @ChecklistItems(["Unity explorer/Move script"])
+    @ChecklistItem("Unity explorer", "Move script")
     fun testMoveFile() {
         val originFile = project.solutionDirectoryPath.resolve("Assets").resolve("Class1.cs")
         val originMetaFile = originFile.resolveSibling(originFile.name + ".meta")
@@ -193,7 +193,7 @@ class UnityProjectModelViewExtensionsWithRepoViewTest : PerTestProjectModelTestB
 
     @Test // Move a script in the project
     @Issue("RIDER-63575")
-    @ChecklistItems(["Unity explorer/Move script"])
+    @ChecklistItem("Unity explorer", "Move script")
     fun testMoveFile2() {
         val originFile = project.solutionDirectoryPath.resolve("Assets/AsmdefResponse/SS/rrr.cs")
         val originMetaFile = originFile.resolveSibling(originFile.name + ".meta")

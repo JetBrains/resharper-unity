@@ -9,7 +9,7 @@ import com.intellij.testFramework.junit5.TestDisposable
 import com.jetbrains.rider.plugins.unity.settings.agents.UnityForAgentsConfigurableProvider
 import com.jetbrains.rider.plugins.unity.settings.agents.UnityForAgentsFeature
 import com.jetbrains.rider.test.annotations.Subsystem
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -52,7 +52,7 @@ class UnityForAgentsFeatureTest {
      * the test would pass whatever the declaration says. `@TestApplication` above is what loads them.
      */
     @Test
-    @ChecklistItems(["Unity for Agents/Settings page appears only with the feature on"])
+    @ChecklistItem("Unity for Agents", "Settings page appears only with the feature on")
     fun `the default of the declaration and the default of the code agree`() {
         val declared = Registry.getInstance().getBundleValueOrNull(UnityForAgentsFeature.ENABLED_KEY)
 
@@ -69,7 +69,7 @@ class UnityForAgentsFeatureTest {
      */
     @Test
     @RegistryKey(key = UnityForAgentsFeature.ENABLED_KEY, value = "true")
-    @ChecklistItems(["Unity for Agents/Settings page appears only with the feature on"])
+    @ChecklistItem("Unity for Agents", "Settings page appears only with the feature on")
     fun `the default of the balloon key and the default of the code agree`() {
         val key = UnityForAgentsFeature.SUGGEST_CLI_INSTALL_KEY
         val declared = Registry.getInstance().getBundleValueOrNull(key)
@@ -81,7 +81,7 @@ class UnityForAgentsFeatureTest {
     /** A [com.intellij.openapi.options.Configurable] has no hook that hides it, so the page must never be created. */
     @Test
     @RegistryKey(key = UnityForAgentsFeature.ENABLED_KEY, value = "false")
-    @ChecklistItems(["Unity for Agents/Settings page appears only with the feature on"])
+    @ChecklistItem("Unity for Agents", "Settings page appears only with the feature on")
     fun `the settings page is not created while the feature is off`(@TestDisposable disposable: Disposable) {
         val provider = UnityForAgentsConfigurableProvider(MockProject(null, disposable))
 
@@ -90,7 +90,7 @@ class UnityForAgentsFeatureTest {
 
     @Test
     @RegistryKey(key = UnityForAgentsFeature.ENABLED_KEY, value = "true")
-    @ChecklistItems(["Unity for Agents/Settings page appears only with the feature on"])
+    @ChecklistItem("Unity for Agents", "Settings page appears only with the feature on")
     fun `the settings page is created once the feature is on`(@TestDisposable disposable: Disposable) {
         val provider = UnityForAgentsConfigurableProvider(MockProject(null, disposable))
 

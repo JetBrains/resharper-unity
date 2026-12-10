@@ -9,7 +9,7 @@ import com.jetbrains.rider.test.annotations.Mute
 import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
@@ -63,7 +63,7 @@ class UnityDotsAutocompletionTest : PerTestSolutionTestBase() {
             *LogTraceScenarios.Roslyn.categories.toTypedArray())
 
     @Test // DOTS Source GenCompletion
-    @ChecklistItems(["DOTS Source GenCompletion"])
+    @ChecklistItem("DOTS Source GenCompletion")
     fun test_DotsSourceGenCompletion() {
         waitForRoslynReady()
         buildSolutionWithReSharperBuild()

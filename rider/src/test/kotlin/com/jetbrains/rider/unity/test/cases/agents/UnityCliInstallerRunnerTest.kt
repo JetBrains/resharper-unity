@@ -6,7 +6,7 @@ import com.intellij.testFramework.common.timeoutRunBlocking
 import com.intellij.testFramework.junit5.TestApplication
 import com.jetbrains.rider.plugins.unity.settings.agents.UnityCliInstallerRunner
 import com.jetbrains.rider.test.annotations.Subsystem
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -43,7 +43,7 @@ import kotlin.time.Duration.Companion.seconds
 class UnityCliInstallerRunnerTest {
     @Test
     @Timeout(20)
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `the exit code of the command reaches the caller`() {
         val exitCode = timeoutRunBlocking(timeout = 15.seconds) {
             UnityCliInstallerRunner.getInstance().runInstaller(exitingWithCode()) {}
@@ -54,7 +54,7 @@ class UnityCliInstallerRunnerTest {
 
     @Test
     @Timeout(20)
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `a command that cannot start reports no exit code`() {
         val exitCode = timeoutRunBlocking(timeout = 15.seconds) {
             UnityCliInstallerRunner.getInstance()
@@ -76,7 +76,7 @@ class UnityCliInstallerRunnerTest {
      */
     @Test
     @Timeout(40)
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `a cancelled wait kills the process, so its output stops`() {
         timeoutRunBlocking(timeout = 35.seconds) {
             val chunks = AtomicLong()
@@ -104,7 +104,7 @@ class UnityCliInstallerRunnerTest {
 
     @Test
     @Timeout(60)
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `a flooding command does not forward without bound`() {
         val forwarded = AtomicLong()
 

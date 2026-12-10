@@ -15,7 +15,7 @@ import com.jetbrains.rider.test.OpenSolutionParams
 import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Issue
 import com.jetbrains.rider.test.annotations.report.Severity
@@ -60,7 +60,7 @@ class UnityIterateContentBoundTest : PerTestSolutionTestBase() {
     private val index get() = ProjectFileIndex.getInstance(project)
 
     @Test
-    @ChecklistItems(["Unity project file index/iterateContent yields assets but not generated directories"])
+    @ChecklistItem("Unity project file index", "iterateContent yields assets but not generated directories")
     fun iterateContentYieldsTheProjectsOwnFilesAndNothingGenerated() {
         awaitTheSolutionFolderBlanket()
 
@@ -101,7 +101,7 @@ class UnityIterateContentBoundTest : PerTestSolutionTestBase() {
      * finishes opening and the shape cannot be provoked from outside.
      */
     @Test
-    @ChecklistItems(["Unity project file index/A content root is recognised whatever VirtualFile shape it arrives in"])
+    @ChecklistItem("Unity project file index", "A content root is recognised whatever VirtualFile shape it arrives in")
     fun theBoundRecognisesAssetsWhenItArrivesAsACacheAvoidingTransient() {
         awaitTheSolutionFolderBlanket()
 
@@ -123,7 +123,7 @@ class UnityIterateContentBoundTest : PerTestSolutionTestBase() {
     }
 
     @Test
-    @ChecklistItems(["Unity project file index/The bound survives a caller-supplied file filter"])
+    @ChecklistItem("Unity project file index", "The bound survives a caller-supplied file filter")
     fun theBoundHoldsWhenTheCallersFilterRejectsTheDirectory() {
         awaitTheSolutionFolderBlanket()
 
@@ -145,7 +145,7 @@ class UnityIterateContentBoundTest : PerTestSolutionTestBase() {
      * the ones that end up emitted.
      */
     @Test
-    @ChecklistItems(["Unity project file index/The caller's filter is asked about a node the augmentor is about to prune"])
+    @ChecklistItem("Unity project file index", "The caller's filter is asked about a node the augmentor is about to prune")
     fun theCallersFilterIsAskedAboutLibraryEvenThoughTheAugmentorPrunesIt() {
         awaitTheSolutionFolderBlanket()
 

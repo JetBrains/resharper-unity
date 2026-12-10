@@ -7,7 +7,7 @@ import com.jetbrains.rider.completion.RiderCodeCompletionExtraSettings
 import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
@@ -65,7 +65,7 @@ class TagsCompletionTest : PerTestSolutionTestBase() {
         "\"Würzburg\"")
 
     @Test // Check completion for basic tags (Finish, PLayer, Respawn, EditorOnly and etc.)
-    @ChecklistItems(["Tags Completion/Basic tags (Finish, Player, Respawn, EditorOnly)"])
+    @ChecklistItem("Tags Completion", "Basic tags (Finish, Player, Respawn, EditorOnly)")
     fun testTag_PrimitiveCompletion() {
         withOpenedEditor(Path.of("Assets", "NewBehaviourScript.cs").pathString, "TagCompletionTest1.cs") {
             typeWithLatency("\"")

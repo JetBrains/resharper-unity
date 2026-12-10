@@ -3,7 +3,7 @@ import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestEnvironment
 import com.jetbrains.rider.test.annotations.TestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
@@ -29,49 +29,49 @@ class FindUguiUsagesPrefabModificationsTest : FindUsagesAssetTestBase() {
         get() = super.traceCategories + "JetBrains.ReSharper.Plugins.Unity.Yaml.Psi.DeferredCaches.UnityEvents"
 
     @Test // Find Usages for event OnClickFromPrefabModification
-    @ChecklistItems(["Find Ugui Usages Prefab Modifications/for event OnClickFromPrefabModification"])
+    @ChecklistItem("Find Ugui Usages Prefab Modifications", "for event OnClickFromPrefabModification")
     fun findUguiUsagesPrefab01() {
         disableAllGroups()
         doTest(5, 20, "PlayerInput.cs")
     }
 
     @Test // Find Usages for event OnClickFromPrefab
-    @ChecklistItems(["Find Ugui Usages Prefab Modifications/for event OnClickFromPrefab"])
+    @ChecklistItem("Find Ugui Usages Prefab Modifications", "for event OnClickFromPrefab")
     fun findUguiUsagesPrefab02() {
         disableAllGroups()
         doTest(10, 20, "PlayerInput.cs")
     }
 
     @Test // Find Usages for event
-    @ChecklistItems(["Find Ugui Usages Prefab Modifications/for event"])
+    @ChecklistItem("Find Ugui Usages Prefab Modifications", "for event")
     fun findUguiUsagesPrefab03() {
         disableAllGroups()
         doTest(6, 20, "EventTrigger/even.cs")
     }
 
     @Test // Find Usages for event
-    @ChecklistItems(["Find Ugui Usages Prefab Modifications/for event"])
+    @ChecklistItem("Find Ugui Usages Prefab Modifications", "for event")
     fun findUguiUsagesPrefab031() {
         disableAllGroups()
         doTest(11, 20, "EventTrigger/even.cs")
     }
 
     @Test // Find Usages for event
-    @ChecklistItems(["Find Ugui Usages Prefab Modifications/for event"])
+    @ChecklistItem("Find Ugui Usages Prefab Modifications", "for event")
     fun findUguiUsagesPrefab032() {
         disableAllGroups()
         doTest(16, 20, "EventTrigger/even.cs")
     }
 
     @Test // Find Usages for event
-    @ChecklistItems(["Find Ugui Usages Prefab Modifications/for event"])
+    @ChecklistItem("Find Ugui Usages Prefab Modifications", "for event")
     fun findUguiUsagesPrefab033() {
         disableAllGroups()
         doTest(21, 30, "EventTrigger/even.cs")
     }
 
     @Test // Find Usages for event
-    @ChecklistItems(["Find Ugui Usages Prefab Modifications/for event"])
+    @ChecklistItem("Find Ugui Usages Prefab Modifications", "for event")
     fun findUguiUsagesPrefab04() {
         disableAllGroups()
         doTest(6, 20, "EventTrigger/NewBehaviourScript.cs")
@@ -79,7 +79,7 @@ class FindUguiUsagesPrefabModificationsTest : FindUsagesAssetTestBase() {
     }
 
     @Test // Find Usages for event
-    @ChecklistItems(["Find Ugui Usages Prefab Modifications/for event"])
+    @ChecklistItem("Find Ugui Usages Prefab Modifications", "for event")
     fun findUguiUsagesPrefab041() {
         disableAllGroups()
         doTest(11, 25, "EventTrigger/NewBehaviourScript.cs")

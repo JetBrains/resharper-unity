@@ -7,7 +7,7 @@ import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestEnvironment
 import com.jetbrains.rider.test.annotations.TestSettings
 import com.jetbrains.rider.test.annotations.UnityTestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
@@ -38,7 +38,7 @@ import kotlin.test.assertNotNull
 abstract class UnityPlayerDebuggerTestBase() : UnityPlayerTestBase(){
 
     @Test // Check breakpoint for prebuilt Player)
-    @ChecklistItems(["Debug prebuilt Unity Player"])
+    @ChecklistItem("Debug prebuilt Unity Player")
     fun checkBreakpoint() {
         val playerFile = getPlayerFile()
         assertNotNull(playerFile, "Player file was not found or does not exist")

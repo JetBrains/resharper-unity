@@ -12,7 +12,7 @@ import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestEnvironment
 import com.jetbrains.rider.test.annotations.TestSettings
 import com.jetbrains.rider.test.annotations.UnityTestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
@@ -53,7 +53,7 @@ abstract class UnityProfilerIntegrationTest : IntegrationTestWithUnityProjectBas
     }
 
     @Test // Check profiler timings data streaming from Unity
-    @ChecklistItems(["Profiler/Timings Loading"])
+    @ChecklistItem("Profiler", "Timings Loading")
     fun checkProfilerTimingsLoading() {
         // Run profiler automation in Unity (starts play mode, profiles, stops)
         runProfilerAutomation()
@@ -77,7 +77,7 @@ abstract class UnityProfilerIntegrationTest : IntegrationTestWithUnityProjectBas
     }
 
     @Test // Check navigation from Unity profiler to source code
-    @ChecklistItems(["Profiler/Navigation from Unity Profiler"])
+    @ChecklistItem("Profiler", "Navigation from Unity Profiler")
     fun checkNavigationFromUnityProfiler() {
         // Verify no file is open before profiler automation — proves that navigateByQualifiedName
         // inside runProfilerAutomation() is what opens the file.
@@ -95,7 +95,7 @@ abstract class UnityProfilerIntegrationTest : IntegrationTestWithUnityProjectBas
     }
 
     @Test // Check navigation from Unity profiler to exact Profiler.BeginSample call
-    @ChecklistItems(["Profiler/Navigation to BeginSample"])
+    @ChecklistItem("Profiler", "Navigation to BeginSample")
     fun checkNavigationToBeginSample() {
         // runProfilerAutomation() opens UnoptimizedMonoBehaviour.cs via navigateByQualifiedName
         runProfilerAutomation()
@@ -107,7 +107,7 @@ abstract class UnityProfilerIntegrationTest : IntegrationTestWithUnityProjectBas
     }
 
     @Test // Check navigation falls back to method when BeginSample marker not found
-    @ChecklistItems(["Profiler/Navigation BeginSample Fallback"])
+    @ChecklistItem("Profiler", "Navigation BeginSample Fallback")
     fun checkNavigationToBeginSampleFallback() {
         runProfilerAutomation()
         waitForProfilerSnapshotTimings()
@@ -118,7 +118,7 @@ abstract class UnityProfilerIntegrationTest : IntegrationTestWithUnityProjectBas
     }
 
     @Test // Check navigation to first BeginSample when label is duplicated
-    @ChecklistItems(["Profiler/Navigation to First Duplicate BeginSample"])
+    @ChecklistItem("Profiler", "Navigation to First Duplicate BeginSample")
     fun checkNavigationToDuplicateBeginSample() {
         runProfilerAutomation()
         waitForProfilerSnapshotTimings()
@@ -129,7 +129,7 @@ abstract class UnityProfilerIntegrationTest : IntegrationTestWithUnityProjectBas
     }
 
     @Test // Check navigationWarning fires when target is unresolvable
-    @ChecklistItems(["Profiler/Navigation Warning"])
+    @ChecklistItem("Profiler", "Navigation Warning")
     fun checkNavigationWarningOnUnresolvableTarget() {
         runProfilerAutomation()
         waitForProfilerSnapshotTimings()
@@ -153,7 +153,7 @@ abstract class UnityProfilerIntegrationTest : IntegrationTestWithUnityProjectBas
     }
 
     @Test // Check profiler gutter marks appear in editor
-    @ChecklistItems(["Profiler/Gutter Marks"])
+    @ChecklistItem("Profiler", "Gutter Marks")
     fun checkProfilerGutterMarks() {
         
         // runProfilerAutomation() also simulates a double-click in the Unity Profiler (fires
@@ -181,7 +181,7 @@ abstract class UnityProfilerIntegrationTest : IntegrationTestWithUnityProjectBas
     }
 
     @Test // Check frame selection updates profiler data
-    @ChecklistItems(["Profiler/Frame Selection"])
+    @ChecklistItem("Profiler", "Frame Selection")
     fun checkFrameSelection() {
         // Run profiler automation
         runProfilerAutomation()
@@ -226,7 +226,7 @@ abstract class UnityProfilerIntegrationTest : IntegrationTestWithUnityProjectBas
     }
 
     @Test // Check profiler tool window availability
-    @ChecklistItems(["Profiler/Tool Window"])
+    @ChecklistItem("Profiler", "Tool Window")
     fun checkProfilerToolWindow() {
         runProfilerAutomation()
         waitForProfilerSnapshotTimings()
@@ -239,7 +239,7 @@ abstract class UnityProfilerIntegrationTest : IntegrationTestWithUnityProjectBas
     }
 
     @Test // Check navigation from gutter to profiler tool window (filter)
-    @ChecklistItems(["Profiler/Navigation from Gutter to Tool Window"])
+    @ChecklistItem("Profiler", "Navigation from Gutter to Tool Window")
     fun checkNavigationFromGutterToToolWindow() {
 
         // runProfilerAutomation() fires navigateByQualifiedName, opening UnoptimizedMonoBehaviour.cs

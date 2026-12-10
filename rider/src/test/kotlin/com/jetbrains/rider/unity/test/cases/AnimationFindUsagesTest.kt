@@ -2,7 +2,7 @@ package com.jetbrains.rider.unity.test.cases
 import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
@@ -25,7 +25,7 @@ import org.junit.jupiter.params.provider.MethodSource
 open class AnimationFindUsagesTest : FindUsagesAssetTestBase() {
     @ParameterizedTest(name = "{0}") // Test animation find usages for method
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Animation Find Usages/on Method"])
+    @ChecklistItem("Animation Find Usages", "on Method")
     fun animationFindUsagesForMethod(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -34,7 +34,7 @@ open class AnimationFindUsagesTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}") // Test animation find usages in base class
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Animation Find Usages/on Base Class"])
+    @ChecklistItem("Animation Find Usages", "on Base Class")
     fun animationFindUsagesInBaseClass(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -43,7 +43,7 @@ open class AnimationFindUsagesTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}") // Test animation find usages for property getter
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Animation Find Usages/on Property Getter"])
+    @ChecklistItem("Animation Find Usages", "on Property Getter")
     fun animationFindUsagesForPropertyGetter(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -52,7 +52,7 @@ open class AnimationFindUsagesTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}") // Test animation find usages for property setter
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Animation Find Usages/on Property Setter"])
+    @ChecklistItem("Animation Find Usages", "on Property Setter")
     fun animationFindUsagesForPropertySetter(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }

@@ -3,7 +3,7 @@ import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestEnvironment
 import com.jetbrains.rider.test.annotations.TestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.enums.BuildTool
 import com.jetbrains.rider.test.enums.PlatformType
 import com.jetbrains.rider.test.enums.sdk.SdkVersion
@@ -26,7 +26,7 @@ class FindUsagesInPrefabModificationsTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Find Usages In Prefab Modifications"])
+    @ChecklistItem("Find Usages In Prefab Modifications")
     fun findUsagesInPrefabModification01(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -36,7 +36,7 @@ class FindUsagesInPrefabModificationsTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Find Usages In Prefab Modifications"])
+    @ChecklistItem("Find Usages In Prefab Modifications")
     fun findUsagesInPrefabModification02(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -46,7 +46,7 @@ class FindUsagesInPrefabModificationsTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Find Usages In Prefab Modifications"])
+    @ChecklistItem("Find Usages In Prefab Modifications")
     fun findUsagesInPrefabModification03(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -56,7 +56,7 @@ class FindUsagesInPrefabModificationsTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Find Usages In Prefab Modifications"])
+    @ChecklistItem("Find Usages In Prefab Modifications")
     fun findUsagesInPrefabModification04(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -66,7 +66,7 @@ class FindUsagesInPrefabModificationsTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Find Usages In Prefab Modifications"])
+    @ChecklistItem("Find Usages In Prefab Modifications")
     fun findUsagesInPrefabModification05(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -76,7 +76,7 @@ class FindUsagesInPrefabModificationsTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Find Usages In Prefab Modifications"])
+    @ChecklistItem("Find Usages In Prefab Modifications")
     fun findUsagesInPrefabModification06(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -86,7 +86,7 @@ class FindUsagesInPrefabModificationsTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Find Usages In Prefab Modifications"])
+    @ChecklistItem("Find Usages In Prefab Modifications")
     fun findUsagesInPrefabModification07(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -96,7 +96,7 @@ class FindUsagesInPrefabModificationsTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Find Usages In Prefab Modifications"])
+    @ChecklistItem("Find Usages In Prefab Modifications")
     fun findUsagesInPrefabModification08(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -106,7 +106,7 @@ class FindUsagesInPrefabModificationsTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Find Usages In Prefab Modifications"])
+    @ChecklistItem("Find Usages In Prefab Modifications")
     fun findUsagesInPrefabModification09(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -116,7 +116,7 @@ class FindUsagesInPrefabModificationsTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Find Usages In Prefab Modifications"])
+    @ChecklistItem("Find Usages In Prefab Modifications")
     fun findUsagesInPrefabModification10(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -126,7 +126,7 @@ class FindUsagesInPrefabModificationsTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Find Usages In Prefab Modifications"])
+    @ChecklistItem("Find Usages In Prefab Modifications")
     fun findUsagesInPrefabModification11(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -136,7 +136,7 @@ class FindUsagesInPrefabModificationsTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Find Usages In Prefab Modifications"])
+    @ChecklistItem("Find Usages In Prefab Modifications")
     fun findUsagesInPrefabModification12(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -146,7 +146,7 @@ class FindUsagesInPrefabModificationsTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Find Usages In Prefab Modifications"])
+    @ChecklistItem("Find Usages In Prefab Modifications")
     fun findUsagesInPrefabModification13(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -156,7 +156,7 @@ class FindUsagesInPrefabModificationsTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Find Usages In Prefab Modifications"])
+    @ChecklistItem("Find Usages In Prefab Modifications")
     fun findUsagesInPrefabModification14(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -166,7 +166,7 @@ class FindUsagesInPrefabModificationsTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Find Usages In Prefab Modifications"])
+    @ChecklistItem("Find Usages In Prefab Modifications")
     fun findUsagesInPrefabModification15(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -176,7 +176,7 @@ class FindUsagesInPrefabModificationsTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Find Usages In Prefab Modifications"])
+    @ChecklistItem("Find Usages In Prefab Modifications")
     fun findUsagesInPrefabModification16(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -186,7 +186,7 @@ class FindUsagesInPrefabModificationsTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Find Usages In Prefab Modifications"])
+    @ChecklistItem("Find Usages In Prefab Modifications")
     fun findUsagesInPrefabModification17(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -196,7 +196,7 @@ class FindUsagesInPrefabModificationsTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Find Usages In Prefab Modifications"])
+    @ChecklistItem("Find Usages In Prefab Modifications")
     fun findUsagesInPrefabModification18(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -206,7 +206,7 @@ class FindUsagesInPrefabModificationsTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Find Usages In Prefab Modifications"])
+    @ChecklistItem("Find Usages In Prefab Modifications")
     fun findUsagesInPrefabModification19(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -216,7 +216,7 @@ class FindUsagesInPrefabModificationsTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Find Usages In Prefab Modifications"])
+    @ChecklistItem("Find Usages In Prefab Modifications")
     fun findUsagesInPrefabModification20(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }
@@ -226,7 +226,7 @@ class FindUsagesInPrefabModificationsTest : FindUsagesAssetTestBase() {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("findUsagesGrouping")
-    @ChecklistItems(["Find Usages In Prefab Modifications"])
+    @ChecklistItem("Find Usages In Prefab Modifications")
     fun findUsagesInPrefabModification21(@Suppress("unused") caseName: String, groups: List<String>?) {
         disableAllGroups()
         groups?.forEach { group -> setGroupingEnabled(group, true) }

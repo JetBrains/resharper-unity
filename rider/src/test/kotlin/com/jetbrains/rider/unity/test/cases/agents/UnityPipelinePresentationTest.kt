@@ -14,7 +14,7 @@ import com.jetbrains.rider.plugins.unity.settings.agents.unityPipelineHasNewerVe
 import com.jetbrains.rider.plugins.unity.settings.agents.unityPipelineLowestMinimumEditor
 import com.jetbrains.rider.plugins.unity.settings.agents.unityPipelineReleaseFor
 import com.jetbrains.rider.test.annotations.Subsystem
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -33,7 +33,7 @@ import org.junit.jupiter.api.Test
 @Tag(TeamCityTags.Plugins.Unity.General)
 class UnityPipelinePresentationTest {
     @Test
-    @ChecklistItems(["Unity for Agents/Setup/Setup offers come in priority order"])
+    @ChecklistItem("Unity for Agents", "Setup", "Setup offers come in priority order")
     fun `the offer ladder resolves in priority order`() {
         assertEquals(
             UnityPipelineOffer.BUSY,
@@ -149,7 +149,7 @@ class UnityPipelinePresentationTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Setup/Setup offers come in priority order"])
+    @ChecklistItem("Unity for Agents", "Setup", "Setup offers come in priority order")
     fun `newer version check only answers true when latest is newer than installed`() {
         assertTrue(unityPipelineHasNewerVersion("0.8.0-exp.1", "0.7.0-exp.1"))
         assertFalse(unityPipelineHasNewerVersion("0.8.0-exp.1", "0.8.0-exp.1"))
@@ -159,7 +159,7 @@ class UnityPipelinePresentationTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Setup/Setup offers come in priority order"])
+    @ChecklistItem("Unity for Agents", "Setup", "Setup offers come in priority order")
     fun `needs pipeline package answers true for absent version, false for present, and null for unreadable`() {
         assertEquals(
             true,
@@ -175,7 +175,7 @@ class UnityPipelinePresentationTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Setup/Setup offers come in priority order"])
+    @ChecklistItem("Unity for Agents", "Setup", "Setup offers come in priority order")
     fun `every offer value is reached by at least one case`() {
         val presentations = listOf(
             UnityPipelinePresentation(operation = UnityPipelineOperation.INSTALLING),
@@ -210,7 +210,7 @@ class UnityPipelinePresentationTest {
     private data class EditorCase(val editor: String?, val minimum: String?, val expected: Boolean)
 
     @Test
-    @ChecklistItems(["Unity for Agents/Setup/Setup offers come in priority order"])
+    @ChecklistItem("Unity for Agents", "Setup", "Setup offers come in priority order")
     fun `an Editor is older only when its major and minor numbers are below the minimum`() {
         val cases = listOf(
             EditorCase("2022.3.62f1", "6000.0", true),
@@ -228,7 +228,7 @@ class UnityPipelinePresentationTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Setup/Setup offers come in priority order"])
+    @ChecklistItem("Unity for Agents", "Setup", "Setup offers come in priority order")
     fun `an old Editor without the package offers EDITOR_TOO_OLD, also with a held failure`() {
         assertEquals(
             UnityPipelineOffer.EDITOR_TOO_OLD,
@@ -252,7 +252,7 @@ class UnityPipelinePresentationTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Setup/Setup offers come in priority order"])
+    @ChecklistItem("Unity for Agents", "Setup", "Setup offers come in priority order")
     fun `an old Editor with the package shows it as installed, and offers no upgrade`() {
         assertEquals(
             UnityPipelineOffer.INSTALLED,
@@ -276,7 +276,7 @@ class UnityPipelinePresentationTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Setup/Setup offers come in priority order"])
+    @ChecklistItem("Unity for Agents", "Setup", "Setup offers come in priority order")
     fun `an old Editor without the Unity CLI offers EDITOR_TOO_OLD for an absent package`() {
         assertEquals(
             UnityPipelineOffer.EDITOR_TOO_OLD,
@@ -290,7 +290,7 @@ class UnityPipelinePresentationTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Setup/Setup offers come in priority order"])
+    @ChecklistItem("Unity for Agents", "Setup", "Setup offers come in priority order")
     fun `a supported Editor keeps the install and the upgrade offers`() {
         assertEquals(
             UnityPipelineOffer.INSTALL,
@@ -314,7 +314,7 @@ class UnityPipelinePresentationTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Setup/Setup offers come in priority order"])
+    @ChecklistItem("Unity for Agents", "Setup", "Setup offers come in priority order")
     fun `setup adds the package only for an absent package and a supported Editor`() {
         val oldEditor = UnityPipelinePresentation(
             manifest = UnityPipelineManifest(version = null),
@@ -331,7 +331,7 @@ class UnityPipelinePresentationTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Setup/Setup offers come in priority order"])
+    @ChecklistItem("Unity for Agents", "Setup", "Setup offers come in priority order")
     fun `blockingEditor names the old Editor only when it keeps an absent package out`() {
         assertEquals(
             UnityOldEditor("6000.0", "2022.3.62f1"),
@@ -372,7 +372,7 @@ class UnityPipelinePresentationTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Setup/Setup offers come in priority order"])
+    @ChecklistItem("Unity for Agents", "Setup", "Setup offers come in priority order")
     fun `the newest release that the Editor supports is picked`() {
         val registry = UnityPipelineRegistry(
             latest = "1.0.0",
@@ -392,14 +392,14 @@ class UnityPipelinePresentationTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Setup/Setup offers come in priority order"])
+    @ChecklistItem("Unity for Agents", "Setup", "Setup offers come in priority order")
     fun `a release without a minimum Editor fits every Editor`() {
         val registry = UnityPipelineRegistry("1.0.0", listOf(UnityPipelineRelease("1.0.0", null)))
         assertEquals(UnityPipelineRelease("1.0.0", null), unityPipelineReleaseFor(registry, "2022.3.62f1"))
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Setup/Setup offers come in priority order"])
+    @ChecklistItem("Unity for Agents", "Setup", "Setup offers come in priority order")
     fun `the lowest minimum Editor is the oldest one of the releases`() {
         val registry = UnityPipelineRegistry(
             latest = "1.0.0",
@@ -412,7 +412,7 @@ class UnityPipelinePresentationTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Setup/Setup offers come in priority order"])
+    @ChecklistItem("Unity for Agents", "Setup", "Setup offers come in priority order")
     fun `the lowest minimum Editor is null when a release names no minimum`() {
         val registry = UnityPipelineRegistry(
             latest = "1.0.0",

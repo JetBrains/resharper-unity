@@ -2,7 +2,7 @@ package com.jetbrains.rider.unity.test.cases.documentModel
 
 import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Test
 
 @Subsystem(SubsystemConstants.UNITY_SHADERS)
 @Feature("Breadcrumbs in Shader files")
-@ChecklistItems(["Breadcrumbs in .shader"])
+@ChecklistItem("Breadcrumbs in .shader")
 @Severity(SeverityLevel.NORMAL)
 @Solution("SimpleUnityProjectWithShaders")
 @Tag(TeamCityTags.Plugins.Unity.General)

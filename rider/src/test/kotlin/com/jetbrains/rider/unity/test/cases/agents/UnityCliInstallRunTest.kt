@@ -7,7 +7,7 @@ import com.jetbrains.rider.plugins.unity.settings.agents.UnityCliInstallResult
 import com.jetbrains.rider.plugins.unity.settings.agents.UnityCliInstallerScript
 import com.jetbrains.rider.plugins.unity.settings.agents.runUnityCliInstall
 import com.jetbrains.rider.test.annotations.Subsystem
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -39,7 +39,7 @@ class UnityCliInstallRunTest {
     private val installer: Path = Path.of("/tmp/unity-cli-1234-install.sh")
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `a stopped installer carries its exit code out`() {
         val result = install(exitCode = 3, cliFound = false)
 
@@ -48,7 +48,7 @@ class UnityCliInstallRunTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `an installer that exits 0 and leaves nothing is a failed verification`() {
         val result = install(exitCode = 0, cliFound = false)
 
@@ -56,7 +56,7 @@ class UnityCliInstallRunTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `an installer that exits 0 and leaves a copy is no failure`() {
         val result = install(exitCode = 0, cliFound = true)
 
@@ -64,7 +64,7 @@ class UnityCliInstallRunTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `a failed download stops before the installer runs`() {
         var ran = false
 
@@ -77,7 +77,7 @@ class UnityCliInstallRunTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `a cancelled download reports nothing, and it runs nothing`() {
         var ran = false
 
@@ -94,7 +94,7 @@ class UnityCliInstallRunTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `a cancelled installer reports nothing`() {
         assertThrows(CancellationException::class.java) {
             runBlocking {
@@ -111,7 +111,7 @@ class UnityCliInstallRunTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `the download reads the script of the operating system from the base of the CDN`() {
         val urls = mutableListOf<String>()
 
@@ -135,7 +135,7 @@ class UnityCliInstallRunTest {
     }
 
     @Test
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `the forced channel reaches the command of the installer`() {
         var commandLine: GeneralCommandLine? = null
 

@@ -15,7 +15,7 @@ import com.jetbrains.rider.test.OpenSolutionParams
 import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Issue
 import com.jetbrains.rider.test.annotations.report.Severity
@@ -61,7 +61,7 @@ class UnityProjectFileIndexAugmentorTest : PerTestSolutionTestBase() {
     private val index get() = ProjectFileIndex.getInstance(project)
 
     @Test // the first call resolves projectDir; every later one reads the field instead of resolving again
-    @ChecklistItems(["Unity project file index/projectDir is memoized per project"])
+    @ChecklistItem("Unity project file index", "projectDir is memoized per project")
     fun projectDirIsMemoizedAndTheHitPathReadsIt() {
         val augmentor = newAugmentor()
         val script = assetScript()
@@ -84,7 +84,7 @@ class UnityProjectFileIndexAugmentorTest : PerTestSolutionTestBase() {
     }
 
     @Test // isValid is the whole invalidation story: a stale cached directory is dropped and re-resolved
-    @ChecklistItems(["Unity project file index/Invalidated projectDir is re-resolved"])
+    @ChecklistItem("Unity project file index", "Invalidated projectDir is re-resolved")
     fun invalidatedProjectDirIsDiscardedAndReResolved() {
         val augmentor = newAugmentor()
         val script = assetScript()
@@ -102,7 +102,7 @@ class UnityProjectFileIndexAugmentorTest : PerTestSolutionTestBase() {
     }
 
     @Test // the Unity roots are deliberately NOT memoized alongside projectDir — the VFS already caches them
-    @ChecklistItems(["Unity project file index/Packages created after first use is recognised"])
+    @ChecklistItem("Unity project file index", "Packages created after first use is recognised")
     fun packagesDirectoryAppearingLaterIsStillFound() {
         val augmentor = newAugmentor()
 

@@ -18,7 +18,7 @@ import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestEnvironment
 import com.jetbrains.rider.test.annotations.TestSettings
 import com.jetbrains.rider.test.annotations.UnityTestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
@@ -70,7 +70,7 @@ import kotlin.time.Duration.Companion.minutes
 @Tag(TeamCityTags.Plugins.Unity.Integration)
 abstract class DebuggerTest : IntegrationTestWithUnityProjectBase() {
     @Test // Check 2 breakpoints in simple Unity App
-    @ChecklistItems(["Breakpoints/Simple breakpoint"])
+    @ChecklistItem("Breakpoints", "Simple breakpoint")
     fun checkBreakpoint() {
         attachDebuggerToUnityEditorAndPlay(
             {
@@ -88,7 +88,7 @@ abstract class DebuggerTest : IntegrationTestWithUnityProjectBase() {
     }
 
     @Test // Check scene handle extraction with multiple loaded scenes
-    @ChecklistItems(["Verify scene handle extraction works correctly"])
+    @ChecklistItem("Verify scene handle extraction works correctly")
     // Dedicated project that additively loads a second scene, so the shared project stays single-scene for the other tests.
     @Solution("UnitySceneHandleExtraction/Project")
     fun checkSceneHandleExtractionMultipleScenes() {
@@ -116,7 +116,7 @@ abstract class DebuggerTest : IntegrationTestWithUnityProjectBase() {
     }
 
     @Test // Check texture debugging in simple Unity App
-    @ChecklistItems(["Breakpoints/Texture breakpoint"])
+    @ChecklistItem("Breakpoints", "Texture breakpoint")
     fun checkTextureDebugging() {
         attachDebuggerToUnityEditorAndPlay(
             beforeRun = {
@@ -153,7 +153,7 @@ abstract class DebuggerTest : IntegrationTestWithUnityProjectBase() {
     }
 
     @Test // Check Unity pause point in debugging for simple Unity App
-    @ChecklistItems(["Breakpoints/Unity Pause Points"])
+    @ChecklistItem("Breakpoints", "Unity Pause Points")
     fun checkUnityPausePoint() {
         attachDebuggerToUnityEditorAndPlay(
             test = {
@@ -166,7 +166,7 @@ abstract class DebuggerTest : IntegrationTestWithUnityProjectBase() {
     }
 
     @Test // Check exception breakpoint with 'Just My Code' for simple Unity App. RIDER-24651
-    @ChecklistItems(["Breakpoints/Exception Breakpoint"])
+    @ChecklistItem("Breakpoints", "Exception Breakpoint")
     fun checkExceptionBreakpointWithJustMyCode() {
         // CoreCLR has the runtime_invoke in the stack that does the try/catch, breaking this test, since it's considered "other code",
         // even though it's a very tiny and technical glue code, not really a kind of external lib. Until we decide what to do with it,
@@ -187,7 +187,7 @@ abstract class DebuggerTest : IntegrationTestWithUnityProjectBase() {
     }
 
     @Test // Check evaluation after restarting the game. RIDER-23087
-    @ChecklistItems(["Evaluation/Evaluation After Restart Game"])
+    @ChecklistItem("Evaluation", "Evaluation After Restart Game")
     fun checkEvaluationAfterRestartGame() {
         var breakpoint: XLineBreakpoint<out XBreakpointProperties<*>>? = null
         attachDebuggerToUnityEditorAndPlay(
@@ -215,7 +215,7 @@ abstract class DebuggerTest : IntegrationTestWithUnityProjectBase() {
     }
 
     @Test // Simple Stepping test
-    @ChecklistItems(["Stepping/Simple Stepping"])
+    @ChecklistItem("Stepping", "Simple Stepping")
     fun checkSimpleStepping() {
         attachDebuggerToUnityEditorAndPlay(
             {
@@ -235,7 +235,7 @@ abstract class DebuggerTest : IntegrationTestWithUnityProjectBase() {
     }
 
     @Test // Check simple evaluation
-    @ChecklistItems(["Evaluation/Simple evaluation"])
+    @ChecklistItem("Evaluation", "Simple evaluation")
     fun checkSimpleEvaluation() {
         attachDebuggerToUnityEditorAndPlay(
             {
@@ -252,7 +252,7 @@ abstract class DebuggerTest : IntegrationTestWithUnityProjectBase() {
     }
     
     @Test // Regression: addUnityPausepoint creates a pausepoint and never a line breakpoint
-    @ChecklistItems(["Breakpoints/Unity Pause Points"])
+    @ChecklistItem("Breakpoints", "Unity Pause Points")
     fun checkAddUnityPausepointNeverCreatesLineBreakpoint() {
         val breakpointManager = XDebuggerManager.getInstance(project).breakpointManager
         val pausepointType = XDebuggerUtil.getInstance()

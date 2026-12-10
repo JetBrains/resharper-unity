@@ -10,7 +10,7 @@ import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestEnvironment
 import com.jetbrains.rider.test.annotations.TestSettings
 import com.jetbrains.rider.test.annotations.UnityTestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
@@ -57,7 +57,7 @@ abstract class DotsDebuggerTest() : IntegrationTestWithUnityProjectBase() {
         }
     
     @Test // Check breakpoint for Unity DOTS code
-    @ChecklistItems(["Breakpoints/Breakpoint in DOTS"])
+    @ChecklistItem("Breakpoints", "Breakpoint in DOTS")
     fun checkBreakpointInDOTSCode() {
         attachDebuggerToUnityEditorAndPlay(
             {
@@ -81,7 +81,7 @@ abstract class DotsDebuggerTest() : IntegrationTestWithUnityProjectBase() {
     }
 
     @Test // Check Ref Presentation in DOTS code for simple app
-    @ChecklistItems(["Breakpoints/Ref Presentation in DOTS"])
+    @ChecklistItem("Breakpoints", "Ref Presentation in DOTS")
     fun checkRefPresentationInDOTSCode() {
         attachDebuggerToUnityEditorAndPlay(
             {
@@ -105,7 +105,7 @@ abstract class DotsDebuggerTest() : IntegrationTestWithUnityProjectBase() {
     }
 
     @Test // Check Unity pause point in debugging for Unity DOTS
-    @ChecklistItems(["Breakpoints/Unity Pause Points in DOTS"])
+    @ChecklistItem("Breakpoints", "Unity Pause Points in DOTS")
     fun checkUnityPausePoint() {
         attachDebuggerToUnityEditorAndPlay(
             test = {

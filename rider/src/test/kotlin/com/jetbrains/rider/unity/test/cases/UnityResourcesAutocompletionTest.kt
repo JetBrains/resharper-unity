@@ -7,7 +7,7 @@ import com.jetbrains.rider.completion.RiderCodeCompletionExtraSettings
 import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
@@ -56,7 +56,7 @@ class UnityResourcesAutocompletionTest : PerTestSolutionTestBase() {
             "JetBrains.ReSharper.Plugins.Unity.UnityEditorIntegration.Packages")
 
     @Test // Unity Resources Completion for Load
-    @ChecklistItems(["Unity Resources Completion/Load"])
+    @ChecklistItem("Unity Resources Completion", "Load")
     fun test_UnityResourcesLoadCompletion() {
         waitForUnityPackagesCache()
         withOpenedEditor(Path.of("Assets", "EscapeFromRider.cs").pathString, "UnityResourcesLoadCompletion.cs") {
@@ -78,7 +78,7 @@ class UnityResourcesAutocompletionTest : PerTestSolutionTestBase() {
     }
 
     @Test // Unity Resources Completion for LoadAll
-    @ChecklistItems(["Unity Resources Completion/LoadAll"])
+    @ChecklistItem("Unity Resources Completion", "LoadAll")
     fun test_UnityResourcesLoadAllCompletion() {
         waitForUnityPackagesCache()
         withOpenedEditor(Path.of("Assets", "EscapeFromRider.cs").pathString, "UnityResourcesLoadAllCompletion.cs") {
@@ -100,7 +100,7 @@ class UnityResourcesAutocompletionTest : PerTestSolutionTestBase() {
     }
 
     @Test // Unity Resources Completion for LoadAsync
-    @ChecklistItems(["Unity Resources Completion/LoadAsync"])
+    @ChecklistItem("Unity Resources Completion", "LoadAsync")
     fun test_UnityResourcesLoadAsyncCompletion() {
         waitForUnityPackagesCache()
         withOpenedEditor(Path.of("Assets", "EscapeFromRider.cs").pathString, "UnityResourcesLoadAsyncCompletion.cs") {

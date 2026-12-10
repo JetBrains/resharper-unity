@@ -12,7 +12,7 @@ import com.jetbrains.rider.plugins.unity.settings.agents.UnityCliInstallerScript
 import com.jetbrains.rider.plugins.unity.settings.agents.runUnityCliInstall
 import com.jetbrains.rider.test.annotations.Mute
 import com.jetbrains.rider.test.annotations.Subsystem
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
@@ -53,7 +53,7 @@ class UnityCliInstallStandInTest {
 
     @Test
     @Timeout(60)
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `a script that exits 0 and leaves a copy is a working install`() {
         val result = install(exitCode = 0, leavesCli = true)
 
@@ -63,7 +63,7 @@ class UnityCliInstallStandInTest {
 
     @Test
     @Timeout(60)
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `a script that stops carries its own exit code out of the process`() {
         val result = install(exitCode = EXIT_CODE, leavesCli = false)
 
@@ -73,7 +73,7 @@ class UnityCliInstallStandInTest {
 
     @Test
     @Timeout(60)
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `a script that exits 0 and leaves nothing fails the verification`() {
         val result = install(exitCode = 0, leavesCli = false)
 
@@ -82,7 +82,7 @@ class UnityCliInstallStandInTest {
 
     @Test
     @Timeout(60)
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `the forced channel reaches the environment of the process`() {
         install(exitCode = 0, leavesCli = true)
 
@@ -91,7 +91,7 @@ class UnityCliInstallStandInTest {
 
     @Test
     @Timeout(60)
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `the skip of the agent setup reaches the environment of the process`() {
         install(exitCode = 0, leavesCli = true)
 
@@ -100,7 +100,7 @@ class UnityCliInstallStandInTest {
 
     @Test
     @Timeout(60)
-    @ChecklistItems(["Unity for Agents/Unity CLI/Install runs safely and is verified"])
+    @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `Rider deletes the script the process ran`() {
         val installer = writeStandIn(exitCode = 0, leavesCli = true)
 

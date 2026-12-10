@@ -11,7 +11,7 @@ import com.jetbrains.rider.test.annotations.Mute
 import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
@@ -69,7 +69,7 @@ class ProjectSettingsCompletionTest : PerTestSolutionTestBase() {
             "JetBrains.ReSharper.Psi.Files")
 
     @Test // Test scene primitive completion
-    @ChecklistItems(["Project Settings Completion/Scene primitive"])
+    @ChecklistItem("Project Settings Completion", "Scene primitive")
     fun testScene_PrimitiveCompletion() {
         withOpenedEditor(Path.of("Assets", "NewBehaviourScript.cs").pathString, "SceneCompletionTest.cs") {
             typeWithLatency("\"")
@@ -86,7 +86,7 @@ class ProjectSettingsCompletionTest : PerTestSolutionTestBase() {
     }
 
     @Test // Test Animator state primitive completion
-    @ChecklistItems(["Project Settings Completion/Animator state primitive"])
+    @ChecklistItem("Project Settings Completion", "Animator state primitive")
     fun testAnimatorState_PrimitiveCompletion() {
         withOpenedEditor(Path.of("Assets", "NewBehaviourScript.cs").pathString, "AnimatorStateCompletionTest.cs") {
             typeWithLatency("\"")
@@ -96,7 +96,7 @@ class ProjectSettingsCompletionTest : PerTestSolutionTestBase() {
     }
 
     @Test // Test Input primitive completion
-    @ChecklistItems(["Project Settings Completion/Input primitive"])
+    @ChecklistItem("Project Settings Completion", "Input primitive")
     fun testInput_PrimitiveCompletion() {
         withOpenedEditor(Path.of("Assets", "NewBehaviourScript.cs").pathString, "InputCompletionTest.cs") {
             typeWithLatency("\"")
@@ -125,7 +125,7 @@ class ProjectSettingsCompletionTest : PerTestSolutionTestBase() {
         "\"TransparentFX\"")
 
     @Test // Test Layer primitive completion
-    @ChecklistItems(["Project Settings Completion/Layer primitive"])
+    @ChecklistItem("Project Settings Completion", "Layer primitive")
     fun testLayer_PrimitiveCompletion() {
         withOpenedEditor(Path.of("Assets", "NewBehaviourScript.cs").pathString, "LayerCompletionTest1.cs") {
             typeWithLatency("\"")
@@ -139,7 +139,7 @@ class ProjectSettingsCompletionTest : PerTestSolutionTestBase() {
     }
 
     @Test // Test Layer primitive completion with turned off Yaml
-    @ChecklistItems(["Project Settings Completion/Layer primitive with turned off Yaml"])
+    @ChecklistItem("Project Settings Completion", "Layer primitive with turned off Yaml")
     fun testLayer_PrimitiveCompletion_YamlOff() {
         withOpenedEditor(Path.of("Assets", "NewBehaviourScript.cs").pathString, "LayerCompletionTest1.cs") {
             typeWithLatency("\"")
@@ -149,7 +149,7 @@ class ProjectSettingsCompletionTest : PerTestSolutionTestBase() {
 
     @Test // Test Layer completion after modification
     @Mute("RIDER-84785")
-    @ChecklistItems(["Project Settings Completion/Layer completion after modification"])
+    @ChecklistItem("Project Settings Completion", "Layer completion after modification")
     fun testLayer_CompletionAfterModification() {
         withOpenedEditor(Path.of("Assets", "NewBehaviourScript.cs").pathString, "LayerCompletionTest1.cs") {
             typeWithLatency("\"")

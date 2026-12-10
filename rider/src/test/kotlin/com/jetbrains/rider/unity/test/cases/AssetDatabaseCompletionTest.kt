@@ -7,7 +7,7 @@ import com.jetbrains.rider.completion.RiderCodeCompletionExtraSettings
 import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.annotations.report.Severity
 import com.jetbrains.rider.test.annotations.report.SeverityLevel
@@ -61,7 +61,7 @@ class AssetDatabaseCompletionTest : PerTestSolutionTestBase(), TestApiScopes.Edi
             "JetBrains.ReSharper.Plugins.Unity.UnityEditorIntegration.Packages")
 
     @Test // Test empty path for asset database
-    @ChecklistItems(["Asset Database Completion/Empty path"])
+    @ChecklistItem("Asset Database Completion", "Empty path")
     fun test_EmptyPath() {
         waitForUnityPackagesCache()
         withOpenedEditor(Path.of("Assets", "EscapeFromRider.cs").pathString, "EmptyPathTest.cs") {
@@ -74,7 +74,7 @@ class AssetDatabaseCompletionTest : PerTestSolutionTestBase(), TestApiScopes.Edi
     }
 
     @Test // Test not full path for asset database
-    @ChecklistItems(["Asset Database Completion/Not full path"])
+    @ChecklistItem("Asset Database Completion", "Not full path")
     fun test_NotFullAssetsPathTest() {
         waitForUnityPackagesCache()
         withOpenedEditor(Path.of("Assets", "EscapeFromRider.cs").pathString, "NotFullAssetsPathTest.cs") {
@@ -86,7 +86,7 @@ class AssetDatabaseCompletionTest : PerTestSolutionTestBase(), TestApiScopes.Edi
     }
 
     @Test // Test Assets folder path for asset database
-    @ChecklistItems(["Asset Database Completion/Assets folder path"])
+    @ChecklistItem("Asset Database Completion", "Assets folder path")
     fun test_AssetsFolderTest() {
         waitForUnityPackagesCache()
         withOpenedEditor(Path.of("Assets", "EscapeFromRider.cs").pathString, "AssetsFolderTest.cs") {
@@ -101,7 +101,7 @@ class AssetDatabaseCompletionTest : PerTestSolutionTestBase(), TestApiScopes.Edi
     }
 
     @Test // Test Assets folder path for asset database with caret inside
-    @ChecklistItems(["Asset Database Completion/Assets folder path with caret inside"])
+    @ChecklistItem("Asset Database Completion", "Assets folder path with caret inside")
     fun test_AssetsFolderCaretInside() {
         waitForUnityPackagesCache()
         withOpenedEditor(Path.of("Assets", "EscapeFromRider.cs").pathString, "AssetsFolderTest.cs") {
@@ -113,7 +113,7 @@ class AssetDatabaseCompletionTest : PerTestSolutionTestBase(), TestApiScopes.Edi
     }
 
     @Test // Test Assets internal folder path for asset database
-    @ChecklistItems(["Asset Database Completion/Assets internal folder path"])
+    @ChecklistItem("Asset Database Completion", "Assets internal folder path")
     fun test_AssetsInternalFolderTest() {
         waitForUnityPackagesCache()
         withOpenedEditor(Path.of("Assets", "EscapeFromRider.cs").pathString, "AssetsInternalFolderTest.cs") {
@@ -125,7 +125,7 @@ class AssetDatabaseCompletionTest : PerTestSolutionTestBase(), TestApiScopes.Edi
     }
 
     @Test // Test Package folder path for asset database
-    @ChecklistItems(["Asset Database Completion/Package folder path"])
+    @ChecklistItem("Asset Database Completion", "Package folder path")
     fun test_PackagesFolderTest() {
         waitForUnityPackagesCache()
         withOpenedEditor(Path.of("Assets", "EscapeFromRider.cs").pathString, "PackagesFolderTest.cs") {
@@ -141,7 +141,7 @@ class AssetDatabaseCompletionTest : PerTestSolutionTestBase(), TestApiScopes.Edi
     }
 
     @Test // Test Package internal folder path for asset database
-    @ChecklistItems(["Asset Database Completion/Package internal folder path"])
+    @ChecklistItem("Asset Database Completion", "Package internal folder path")
     fun test_PackagesInternalFolderTest() {
         waitForUnityPackagesCache()
         withOpenedEditor(Path.of("Assets", "EscapeFromRider.cs").pathString, "PackagesInternalFolderTest.cs") {
