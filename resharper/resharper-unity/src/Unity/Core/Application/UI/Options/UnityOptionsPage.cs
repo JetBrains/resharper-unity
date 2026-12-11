@@ -12,7 +12,6 @@ using JetBrains.Application.UI.Options.OptionsDialog;
 using JetBrains.Application.UI.Options.OptionsDialog.SimpleOptions;
 using JetBrains.Application.UI.Options.OptionsDialog.SimpleOptions.ViewModel;
 using JetBrains.DataFlow;
-using JetBrains.IDE.UI.Extensions;
 using JetBrains.IDE.UI.Options;
 using JetBrains.Lifetimes;
 using JetBrains.ReSharper.Feature.Services.OptionPages.CodeEditing;
@@ -24,6 +23,7 @@ using JetBrains.ReSharper.Psi.CSharp.Naming2;
 using JetBrains.ReSharper.Psi.Naming.Settings;
 using JetBrains.ReSharper.Resources.Shell;
 using JetBrains.Rider.Model.UIAutomation;
+using JetBrains.ViewModels.UI.Extensions;
 
 namespace JetBrains.ReSharper.Plugins.Unity.Core.Application.UI.Options
 {

@@ -6,7 +6,6 @@ using JetBrains.Application;
 using JetBrains.Application.I18n;
 using JetBrains.Application.Parts;
 using JetBrains.DataFlow;
-using JetBrains.IDE.UI.Extensions;
 using JetBrains.Lifetimes;
 using JetBrains.ReSharper.Feature.Services.LiveTemplates.Scope;
 using JetBrains.ReSharper.Feature.Services.LiveTemplates.Templates;
@@ -15,6 +14,7 @@ using JetBrains.ReSharper.Plugins.Unity.Resources.Icons;
 using JetBrains.ReSharper.Plugins.Unity.Shaders.ShaderLab.Psi.Parsing;
 using JetBrains.ReSharper.Psi.Resources;
 using JetBrains.Rider.Model.UIAutomation;
+using JetBrains.ViewModels.UI.Extensions;
 using Strings = JetBrains.ReSharper.Plugins.Unity.Shaders.Resources.Strings;
 
 namespace JetBrains.ReSharper.Plugins.Unity.Shaders.ShaderLab.Feature.Services.LiveTemplates.Scope

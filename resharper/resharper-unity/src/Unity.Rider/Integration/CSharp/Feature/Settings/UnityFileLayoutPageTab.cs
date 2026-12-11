@@ -3,7 +3,6 @@
 using JetBrains.Application.Parts;
 using JetBrains.Application.UI.Options;
 using JetBrains.Application.UI.Options.OptionsDialog;
-using JetBrains.IDE.UI.Extensions;
 using JetBrains.Lifetimes;
 using JetBrains.ReSharper.Plugins.Unity.Rider.Resources;
 using JetBrains.Rider.Backend.Features.Settings.OptionsPage.CSharpFileLayout;
