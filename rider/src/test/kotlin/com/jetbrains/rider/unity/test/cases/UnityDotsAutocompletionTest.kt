@@ -5,6 +5,7 @@ import com.intellij.codeInsight.editorActions.CompletionAutoPopupHandler
 import com.intellij.testFramework.TestModeFlags
 import com.jetbrains.rider.completion.RiderCodeCompletionExtraSettings
 import com.jetbrains.rider.diagnostics.LogTraceScenarios
+import com.jetbrains.rider.test.OpenSolutionParams
 import com.jetbrains.rider.test.annotations.Mute
 import com.jetbrains.rider.test.annotations.Solution
 import com.jetbrains.rider.test.annotations.Subsystem
@@ -30,6 +31,7 @@ import com.jetbrains.rider.test.scriptingApi.waitForNextRoslynReady
 import com.jetbrains.rider.test.scriptingApi.waitForRoslynReady
 import com.jetbrains.rider.test.scriptingApi.withOpenedEditor
 import com.jetbrains.rider.unity.test.framework.api.prepareAssemblies
+import com.jetbrains.rider.unity.test.framework.api.syncPackagesLockModificationTime
 import com.jetbrains.rider.unity.test.framework.api.waitForUnityPackagesCache
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
@@ -43,6 +45,10 @@ import org.junit.jupiter.api.Test
 @Solution("UnityDotsAutocompletionTestData")
 @Tag(TeamCityTags.Plugins.Unity.General)
 class UnityDotsAutocompletionTest : PerTestSolutionTestBase() {
+    override fun modifyOpenSolutionParams(params: OpenSolutionParams) {
+        params.preprocessTempDirectory = { syncPackagesLockModificationTime(it) }
+    }
+
     override val traceCategories: List<String>
         get() = listOf(
             "#com.jetbrains.rdclient.completion",
