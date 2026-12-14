@@ -79,9 +79,11 @@ import java.time.Duration
 import kotlin.io.path.copyTo
 import kotlin.io.path.createDirectories
 import kotlin.io.path.exists
+import kotlin.io.path.getLastModifiedTime
 import kotlin.io.path.listDirectoryEntries
 import kotlin.io.path.name
 import kotlin.io.path.readText
+import kotlin.io.path.setLastModifiedTime
 import kotlin.io.path.writeText
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
@@ -108,6 +110,16 @@ fun prepareAssemblies(activeSolutionDirectory: Path) {
     for (file in unity2022_2_15f1_ref_asm.root.listDirectoryEntries()) {
         val target = activeSolutionDirectory.combine(file.name)
         file.copyTo(target)
+    }
+}
+
+/** The solution copy can make `manifest.json` newer than `packages-lock.json`, and then the backend ignores the lock file as out of date. */
+fun syncPackagesLockModificationTime(solutionDirectory: Path) {
+    val packagesDirectory = solutionDirectory.resolve("Packages")
+    val manifest = packagesDirectory.resolve("manifest.json")
+    val packagesLock = packagesDirectory.resolve("packages-lock.json")
+    if (manifest.exists() && packagesLock.exists()) {
+        packagesLock.setLastModifiedTime(manifest.getLastModifiedTime())
     }
 }
 
