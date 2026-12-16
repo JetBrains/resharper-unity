@@ -1,6 +1,5 @@
 using JetBrains.Build;
 using JetBrains.ReSharper.Plugins.Unity.Rider.BuildScript;
-using JetBrains.Rider.Backend.BuildScript;
 using JetBrains.Rider.Backend.Install;
 
 namespace JetBrains.ReSharper.Plugins.Unity.Rider.Install
@@ -12,10 +11,9 @@ namespace JetBrains.ReSharper.Plugins.Unity.Rider.Install
     {
       return new[]
       {
-        new RiderBundledProductArtifact(
+        RiderBundledProductArtifact.CreateCompiledIntoBackendHost(
           UnityInRiderProduct.ProductTechnicalName,
-          UnityInRiderProduct.ThisSubplatformName,
-          RiderLocations.DotFilesFolder),
+          UnityInRiderProduct.ThisSubplatformName),
         new RiderBundledProductArtifact(
             UnityDebuggerProduct.ProductTechnicalName,
             UnityDebuggerProduct.SubplatformName,
