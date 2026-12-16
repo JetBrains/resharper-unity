@@ -14,8 +14,7 @@ namespace JetBrains.ReSharper.Plugins.Unity.DebuggerTools.Install
         new RiderBundledProductArtifact(
             DebuggerToolsProduct.ProductTechnicalName,
             DebuggerToolsProduct.SubplatformName,
-            DebuggerToolsProduct.DebuggerToolsFolder,
-          allowCommonPluginFiles: false),
+            DebuggerToolsProduct.DebuggerToolsFolder),
       };
     }
   }

@@ -14,8 +14,7 @@ namespace JetBrains.ReSharper.Plugins.Unity.EditorPlugin.Install
         new RiderBundledProductArtifact(
             EditorPluginProduct.ProductTechnicalName,
             EditorPluginProduct.SubplatformName,
-            EditorPluginProduct.EditorPluginFolder,
-          allowCommonPluginFiles: false),
+            EditorPluginProduct.EditorPluginFolder),
       };
     }
   }

@@ -15,13 +15,11 @@ namespace JetBrains.ReSharper.Plugins.Unity.Rider.Install
         new RiderBundledProductArtifact(
           UnityInRiderProduct.ProductTechnicalName,
           UnityInRiderProduct.ThisSubplatformName,
-          RiderLocations.DotFilesFolder,
-          allowCommonPluginFiles: false),
+          RiderLocations.DotFilesFolder),
         new RiderBundledProductArtifact(
             UnityDebuggerProduct.ProductTechnicalName,
             UnityDebuggerProduct.SubplatformName,
-            UnityDebuggerProduct.DebuggerFolder,
-            allowCommonPluginFiles: false)
+            UnityDebuggerProduct.DebuggerFolder)
       };
     }
   }
