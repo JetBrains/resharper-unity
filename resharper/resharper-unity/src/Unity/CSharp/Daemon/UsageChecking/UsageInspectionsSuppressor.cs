@@ -20,6 +20,7 @@ using JetBrains.ReSharper.Plugins.Unity.Yaml.Psi.DeferredCaches.UnityEvents;
 using JetBrains.ReSharper.Psi;
 using JetBrains.ReSharper.Psi.CodeAnnotations;
 using JetBrains.ReSharper.Psi.CSharp.Util;
+using JetBrains.ReSharper.Psi.Util;
 
 namespace JetBrains.ReSharper.Plugins.Unity.CSharp.Daemon.UsageChecking
 {
@@ -99,7 +100,9 @@ namespace JetBrains.ReSharper.Plugins.Unity.CSharp.Daemon.UsageChecking
                     break;
 
                 case IField field when unityApi.IsSerialisedField(field).HasFlag(SerializedFieldStatus.SerializedField):
-                    return new ImplicitUseFlags(ImplicitUseKindFlags.Assign);
+                    var flags = ImplicitUseKindFlags.Assign;
+                    if (IsUnityEventUsedInAssets(solution, field)) flags |= ImplicitUseKindFlags.Access;
+                    return new ImplicitUseFlags(flags);
 
                 case IField field when unityApi.IsOdinInspectorField(field):
                     return new ImplicitUseFlags(ImplicitUseKindFlags.Assign);
@@ -198,17 +201,32 @@ namespace JetBrains.ReSharper.Plugins.Unity.CSharp.Daemon.UsageChecking
                 return false;
 
             var solution = method.GetSolution();
-            var isForceText = solution.GetComponent<AssetSerializationMode>().IsForceText;
-            var assetIndexingEnabled = solution.GetComponent<AssetIndexingSupport>().IsEnabled.Value;
-            var deferredCacheCompletedOnce = solution.GetComponent<DeferredCacheController>().CompletedOnce.Value;
-
-            if (!assetIndexingEnabled || !isForceText || !deferredCacheCompletedOnce)
+            if (!IsAssetUsageDataAvailable(solution))
                 return unityApi.IsPotentialEventHandler(method, false); // if yaml parsing is disabled, we will consider private methods as unused
 
             var eventsCount = solution
                 .GetComponent<UnityEventsElementContainer>()
                 .GetAssetUsagesCount(method, out bool estimatedResult);
             return eventsCount > 0 || estimatedResult;
+        }
+
+        private static bool IsUnityEventUsedInAssets(ISolution solution, IField field)
+        {
+            if (field.Type.GetTypeElement().DerivesFromUnityEvent() && IsAssetUsageDataAvailable(solution))
+            {
+                var usagesCount = solution
+                    .GetComponent<UnityEventsElementContainer>()
+                    .GetUsageCountForEvent(field, out var estimatedResult);
+                return usagesCount > 0 || estimatedResult;
+            }
+            return false;
+        }
+
+        private static bool IsAssetUsageDataAvailable(ISolution solution)
+        {
+            return solution.GetComponent<AssetSerializationMode>().IsForceText &&
+                   solution.GetComponent<AssetIndexingSupport>().IsEnabled.Value &&
+                   solution.GetComponent<DeferredCacheController>().CompletedOnce.Value;
         }
 
         // If the method is marked with an attribute that has a method that is itself marked with RequiredSignature,

@@ -7,7 +7,7 @@ public class NewBehaviourScript : MonoBehaviour
     public UnityEvent voidEvent;
     public CustomEvent customEvent;
     public IndirectCustomEvent indirectCustomEvent;
-
+    public UnityEvent unusedVoidEvent;
     public void VoidHandler() {
 	}
 
