@@ -1,0 +1,5 @@
+# Backported from 'master' branch, dotnet/Plugins/ReSharperUnity/rider/src/main/gen/OWNERSHIP, review class 'generated'
+/gen/**/*Modifications.kt
+/gen/**/impl/*Impl.kt
+# review-class: generated
+owner 'Rider GameDev'
