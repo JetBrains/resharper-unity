@@ -8,9 +8,9 @@ namespace JetBrains.Debugger.Worker.Plugins.Unity.Breakpoints
     [DebuggerSessionComponent]
     public class UnityPausePointBreakpointAdditionalDataProvider : IBreakpointAdditionalDataProvider
     {
-        public IBreakpointAdditionalData? GetData(BreakpointAdditionalDataModel additionalDataModel)
+        public IBreakpointAdditionalData? GetData(BreakpointId breakpointId, BreakpointAdditionalDataModel model)
         {
-            return additionalDataModel is UnityPausepointAdditionalDataModel
+            return model is UnityPausepointAdditionalDataModel
                 ? new UnityPausePointAdditionalData()
                 : null;
         }
