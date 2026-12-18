@@ -48,7 +48,7 @@ jvm_library(
         ":agents",
         "@community//platform/core-api:core_test_lib",
         "@community//platform/util:util_test_lib",
-        "//plugins/air/backend/agent-extensions/skills:skills_test_lib",
+        "@community//plugins/mcp-server/mcpserver.skills:mcpserver.skills_test_lib",
         "//dotnet/Plugins/ReSharperUnity/rider/src/main:rider-plugins-unity-backend_test_lib",
         "@community//libraries/rd/core:core_test_lib",
         "//rider/plugins/plugins-appender/mcpServer:mcpServer_test_lib",
