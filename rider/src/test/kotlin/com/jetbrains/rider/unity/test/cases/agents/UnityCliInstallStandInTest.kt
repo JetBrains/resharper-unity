@@ -1,6 +1,8 @@
 package com.jetbrains.rider.unity.test.cases.agents
 
+import com.intellij.openapi.diagnostic.logger
 import com.intellij.openapi.util.SystemInfo
+import com.intellij.openapi.util.io.NioFiles
 import com.intellij.testFramework.common.timeoutRunBlocking
 import com.intellij.testFramework.common.waitUntil
 import com.intellij.testFramework.junit5.TestApplication
@@ -16,15 +18,19 @@ import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.annotations.report.Feature
 import com.jetbrains.rider.test.reporting.SubsystemConstants
 import com.jetbrains.rider.test.shared.constants.TeamCityTags
+import org.junit.jupiter.api.AfterAll
+import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.Timeout
 import org.junit.jupiter.api.io.TempDir
+import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.io.path.exists
+import kotlin.io.path.notExists
 import kotlin.io.path.readText
 import kotlin.time.Duration.Companion.seconds
 
@@ -50,6 +56,19 @@ import kotlin.time.Duration.Companion.seconds
 class UnityCliInstallStandInTest {
     @TempDir
     lateinit var directory: Path
+
+    /** The scripts that this case wrote. */
+    private val installers = mutableListOf<Path>()
+
+    /**
+     * Rider deletes the script after it reports the end of the process, so the delete can still run when the case ends.
+     * The wait keeps the delete of [directory] by JUnit out of that race.
+     */
+    @AfterEach
+    fun waitUntilRiderDeletesTheScripts() {
+        directories.add(directory)
+        awaitScriptsDeleted()
+    }
 
     @Test
     @Timeout(60)
@@ -99,15 +118,23 @@ class UnityCliInstallStandInTest {
     }
 
     @Test
-    @Timeout(60)
+    @Timeout(120)
     @ChecklistItem("Unity for Agents", "Unity CLI", "Install runs safely and is verified")
     fun `Rider deletes the script the process ran`() {
         val installer = writeStandIn(exitCode = 0, leavesCli = true)
 
         run(installer) { Files.exists(cliFile) }
 
-        timeoutRunBlocking(timeout = 30.seconds) {
-            waitUntil("Rider left the installer script behind") { !installer.exists() }
+        awaitScriptsDeleted()
+    }
+
+    /**
+     * On Windows, a file that waits for its delete refuses access. Then `exists()` answers false, but the directory still
+     * lists the file. `notExists()` answers true only when the file is gone.
+     */
+    private fun awaitScriptsDeleted() {
+        timeoutRunBlocking(timeout = 60.seconds) {
+            waitUntil("Rider left the installer script behind") { installers.all { it.notExists() } }
         }
     }
 
@@ -129,6 +156,7 @@ class UnityCliInstallStandInTest {
     /** The paths are written into the body, because the command carries no argument. */
     private fun writeStandIn(exitCode: Int, leavesCli: Boolean): Path {
         val installer = Files.createTempFile(directory, "unity-cli-", "-${script.fileName}")
+        installers.add(installer)
         val body = when (script) {
             UnityCliInstallerScript.SHELL -> """
                 printf '%s' "${'$'}UNITY_CLI_CHANNEL" > '$channelFile'
@@ -157,11 +185,32 @@ class UnityCliInstallStandInTest {
 
     private val cliFile: Path get() = directory.resolve("unity")
 
-    private companion object {
+    companion object {
+        private val LOG = logger<UnityCliInstallStandInTest>()
+
         /** No meaning of its own. It is neither 0 nor 1, so no default can pass for it. */
-        const val EXIT_CODE = 7
+        private const val EXIT_CODE = 7
 
         /** Any value skips the probe of the CDN, so the case reaches no network. */
-        const val CHANNEL = "beta"
+        private const val CHANNEL = "beta"
+
+        /** The temporary directories of all cases. JUnit can fail to delete one when a case fails. */
+        private val directories = mutableSetOf<Path>()
+
+        /** A directory that JUnit left behind would stay on the agent, so this delete is the last try. */
+        @AfterAll
+        @JvmStatic
+        fun deleteLeftDirectories() {
+            for (directory in directories) {
+                if (!directory.exists()) continue
+                try {
+                    NioFiles.deleteRecursively(directory)
+                }
+                catch (e: IOException) {
+                    LOG.warn("The test could not delete $directory", e)
+                }
+            }
+            directories.clear()
+        }
     }
 }
