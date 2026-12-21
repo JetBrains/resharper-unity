@@ -36,7 +36,7 @@ namespace JetBrains.ReSharper.Plugins.Unity.CSharp.Feature.Services.SerializeRef
         string FullyQualifiedName,
         Dictionary<ElementId, TypeParameter> TypeParametersDictionary,
         FieldAdapter[] SerializedFields,
-        List<TypeParameterResolve> TypeParameterResolves);
+        IReadOnlyList<TypeParameterResolve> TypeParameterResolves);
 
     internal static class SerializeReferenceTypesUtils
     {
@@ -119,36 +119,6 @@ namespace JetBrains.ReSharper.Plugins.Unity.CSharp.Feature.Services.SerializeRef
             return result;
         }
 
-        private static Dictionary<ElementId, TypeParameter> GetTypeParametersDict(IMetadataTypeInfo metadataTypeInfo,
-            IPsiAssemblyFile assemblyFile, IUnityElementIdProvider unityElementIdProvider)
-        {
-            var metadataTypeParameters = metadataTypeInfo.TypeParameters;
-            var result = new Dictionary<ElementId, TypeParameter>();
-            foreach (var typeParameter in metadataTypeParameters)
-            {
-                var elementId = unityElementIdProvider.GetElementId(typeParameter, assemblyFile);
-                if (elementId == null)
-                    continue;
-
-                var parameterName = GetParameterNameDescription(typeParameter);
-
-                var parameter = new TypeParameter(
-                    elementId.Value,
-                    parameterName,
-                    (int)typeParameter.Index,
-                    new CountingSet<ElementId>()
-                );
-
-                if (!result.TryAdd(elementId.Value, parameter))
-                {
-                    ourLogger.Warn("Duplicate ElementId {0} for type parameter '{1}' in {2}",
-                        elementId.Value, typeParameter.Name, metadataTypeInfo.FullyQualifiedName);
-                }
-            }
-
-            return result;
-        }
-
         internal static void CollectClassData(ClassInfoAdapter classInfoAdapter,
             ClassMetaInfoDictionary resultInfoTypeToInterfaces,
             CountingSet<TypeParameterResolve> resultTypeParameterResolves)
@@ -157,8 +127,9 @@ namespace JetBrains.ReSharper.Plugins.Unity.CSharp.Feature.Services.SerializeRef
             if (classId == null)
                 return;
 
-            foreach (var typeParameterResolve in classInfoAdapter.TypeParameterResolves)
-                resultTypeParameterResolves.Add(typeParameterResolve);
+            var typeParameterResolves = classInfoAdapter.TypeParameterResolves;
+            for (var index = 0; index < typeParameterResolves.Count; index++)
+                resultTypeParameterResolves.Add(typeParameterResolves[index]);
 
             ProcessFields(classInfoAdapter, resultInfoTypeToInterfaces);
         }
@@ -248,60 +219,6 @@ namespace JetBrains.ReSharper.Plugins.Unity.CSharp.Feature.Services.SerializeRef
             }
         }
 
-        private static FieldAdapter ToAdapter(this IMetadataField? metadataField, IPsiAssemblyFile assemblyFile,
-            IUnityElementIdProvider unityElementIdProvider)
-        {
-            //Property with backing field will be represented as IMetadataField
-            var isValid = metadataField is { IsStatic: false, IsLiteral: false, IsInitOnly: false, NotSerialized: false };
-            if (!isValid)
-                return FieldAdapter.InValidFieldAdapter;
-
-            var metadataFieldType = GetUnityFieldType(metadataField);
-
-            var isUnityFieldType = metadataFieldType != null;
-            var isObjectTypeField = metadataFieldType != null &&
-                                    Equals(metadataFieldType.FullName, PredefinedType.OBJECT_FQN.FullName);
-            var elementId = metadataFieldType != null
-                ? unityElementIdProvider.GetElementId(metadataFieldType, assemblyFile)
-                : null;
-            var typeFullName = GetTypeFullNameDescription(metadataFieldType);
-            var fieldName = GetMetadataFieldNameDescription(metadataField);
-            var isTypeParameterType = metadataFieldType is IMetadataTypeParameterReferenceType;
-
-            return new FieldAdapter(isValid, isUnityFieldType, isObjectTypeField, elementId, typeFullName,
-                isTypeParameterType, fieldName);
-        }
-
-        private static IMetadataType? GetUnityFieldType(IMetadataField? metadataField)
-        {
-            if (metadataField == null)
-                return null;
-
-            var fieldType = metadataField.Type;
-
-            switch (fieldType)
-            {
-                case IMetadataTypeParameterReferenceType:
-                    return fieldType;
-                case IMetadataArrayType { Rank: 1 } metadataArrayType:
-                    return metadataArrayType.ElementType;
-                case IMetadataClassType metadataClassType:
-                {
-                    var typeParameters = metadataClassType.Arguments;
-
-                    if (typeParameters.Length == 0)
-                        return metadataClassType;
-
-                    if (metadataClassType.Type.IsList()) //List<>
-                        return typeParameters[0];
-
-                    break;
-                }
-            }
-
-            return null;
-        }
-
         public static bool HasFieldAttribute(this IProperty property, IClrTypeName clrTypeName)
         {
             Assertion.Require(property != null, "property != null");
@@ -353,93 +270,6 @@ namespace JetBrains.ReSharper.Plugins.Unity.CSharp.Feature.Services.SerializeRef
             return new FieldAdapter(isValid, isUnityFieldType, isObjectTypeField, elementId, typeFullName,
                 isTypeParameterType, fieldName);
         }
-
-        // for some reason built-in IsValueType returns false
-        private static bool IsValueType(IMetadataTypeInfo metadataTypeInfo)
-        {
-            return metadataTypeInfo.FullyQualifiedName.Equals("System.ValueType");
-        }
-
-        internal static ClassInfoAdapter ToAdapter(this IMetadataTypeInfo classType, IPsiAssemblyFile assemblyFile,
-            IUnityElementIdProvider provider)
-        {
-            var elementId = provider.GetElementId(classType, assemblyFile);
-
-            var metadataSuperClassTypes =
-                classType.InterfaceImplementations.Select(i => i.Interface)
-                    .Concat(new[] { classType.Base }).Where(t => t != null).ToList();
-
-            var superClasses =
-                metadataSuperClassTypes
-                    .Where(t => t != null && !t.IsObject() && !IsValueType(t.Type) && !t.Type.IsArray() && !t.Type.IsList())
-                    .Select(t => provider.GetElementId(t!.Type, assemblyFile))
-                    .Select(id => new KeyValuePair<ElementId, int>(id!.Value, 1));
-
-            var fullyQualifiedName = GetClassTypeFullyQualifiedNameDescription(classType);
-            var typeParametersDictionary =
-                GetTypeParametersDict(classType, assemblyFile, provider);
-
-            var serializedFields = classType.GetFields()
-                .Where(f => f.HasCustomAttribute(KnownTypes.SerializeReference.FullName))
-                .Select(f => f.ToAdapter(assemblyFile, provider)).ToArray();
-
-            var typeResolves = GetTypeParameterResolves(assemblyFile, provider, metadataSuperClassTypes);
-
-            return new ClassInfoAdapter(elementId, CreateCountingSet(superClasses), fullyQualifiedName,
-                typeParametersDictionary, serializedFields, typeResolves);
-        }
-
-        private static List<TypeParameterResolve> GetTypeParameterResolves(IPsiAssemblyFile assemblyFile,
-            IUnityElementIdProvider provider,
-            IEnumerable<IMetadataClassType> metadataSuperClassTypes)
-        {
-            var typeResolves = new List<TypeParameterResolve>();
-
-            foreach (var superClassType in metadataSuperClassTypes)
-            {
-                if (superClassType == null || Equals(superClassType.FullName, PredefinedType.OBJECT_FQN.FullName))
-                    continue;
-
-                for (var index = 0; index < superClassType.Arguments.Length; index++)
-                {
-                    var metadataType = superClassType.Arguments[index];
-
-                    var parameterId =
-                        provider.GetElementId(superClassType.Type.TypeParameters[index], assemblyFile);
-
-                    if (parameterId == null)
-                        continue;
-
-                    ElementId? resolvedId = null;
-                    var typeParameterName = string.Empty;
-
-                    switch (metadataType)
-                    {
-                        case IMetadataTypeParameterReferenceType parameterReferenceType:
-                            resolvedId = provider.GetElementId(parameterReferenceType.TypeParameter, assemblyFile);
-                            typeParameterName = GetTypeParameterNameDescription(parameterReferenceType);
-                            break;
-                        case IMetadataClassType parameterClassType:
-                            resolvedId = provider.GetElementId(parameterClassType.Type, assemblyFile);
-                            typeParameterName = GetTypeParameterNameDescription(parameterClassType);
-                            break;
-                    }
-
-                    if (resolvedId == null)
-                        continue;
-
-
-                    typeResolves.Add(new TypeParameterResolve(
-                        GetResolutionDescription(superClassType, index, metadataType, typeParameterName),
-                        parameterId.Value,
-                        resolvedId.Value
-                    ));
-                }
-            }
-
-            return typeResolves;
-        }
-
 
         internal static ClassInfoAdapter ToAdapter(this ITypeElement typeElement,
             IUnityElementIdProvider provider)
@@ -526,7 +356,7 @@ namespace JetBrains.ReSharper.Plugins.Unity.CSharp.Feature.Services.SerializeRef
 
         #region Additiona debug info
 
-        private static bool IsDetailedInfoEnabled()
+        internal static bool IsDetailedInfoEnabled()
         {
             return ourLogger.IsEnabled(LoggingLevel.TRACE);
         }
@@ -545,55 +375,11 @@ namespace JetBrains.ReSharper.Plugins.Unity.CSharp.Feature.Services.SerializeRef
             return string.Empty;
         }
 
-        private static string GetResolutionDescription(IMetadataClassType superClassType, int index,
-            IMetadataType metadataType, string typeParameterName)
-        {
-            if (IsDetailedInfoEnabled())
-                return $"{superClassType.FullName}:[{index}]{metadataType.FullName}->{typeParameterName}";
-            return string.Empty;
-        }
-
-        private static string GetTypeParameterNameDescription(IMetadataClassType parameterClassType)
-        {
-            if (IsDetailedInfoEnabled())
-                return parameterClassType.FullName;
-            return string.Empty;
-        }
-
-        private static string GetTypeParameterNameDescription(
-            IMetadataTypeParameterReferenceType parameterReferenceType)
-        {
-            if (IsDetailedInfoEnabled())
-                return parameterReferenceType.TypeParameter.Name;
-            return string.Empty;
-        }
-
         private static string GetDeclaredElementNameDescription(ITypeElement classLikeDeclaration,
             ITypeParameter typeParameterOfTypeDeclaration)
         {
             if (IsDetailedInfoEnabled())
                 return $"{classLikeDeclaration.GetClrName()}<{typeParameterOfTypeDeclaration.ShortName}[{typeParameterOfTypeDeclaration.Index}]>";
-            return string.Empty;
-        }
-
-        private static string GetParameterNameDescription(IMetadataTypeParameter typeParameter)
-        {
-            if (IsDetailedInfoEnabled())
-                return $"{typeParameter.TypeOwner.FullyQualifiedName}<{typeParameter.Name}[{typeParameter.Index}]>";
-            return string.Empty;
-        }
-
-        private static string GetMetadataFieldNameDescription(IMetadataField? metadataField)
-        {
-            if (IsDetailedInfoEnabled())
-                return metadataField?.Name ?? string.Empty;
-            return string.Empty;
-        }
-
-        private static string GetTypeFullNameDescription(IMetadataType? metadataFieldType)
-        {
-            if (IsDetailedInfoEnabled())
-                return metadataFieldType != null ? metadataFieldType.FullName : string.Empty;
             return string.Empty;
         }
 
@@ -608,13 +394,6 @@ namespace JetBrains.ReSharper.Plugins.Unity.CSharp.Feature.Services.SerializeRef
         {
             if (IsDetailedInfoEnabled())
                 return declaredType != null ? declaredType.GetClrName().FullName : string.Empty;
-            return string.Empty;
-        }
-
-        private static string GetClassTypeFullyQualifiedNameDescription(IMetadataTypeInfo classType)
-        {
-            if (IsDetailedInfoEnabled())
-                return classType.FullyQualifiedName;
             return string.Empty;
         }
 

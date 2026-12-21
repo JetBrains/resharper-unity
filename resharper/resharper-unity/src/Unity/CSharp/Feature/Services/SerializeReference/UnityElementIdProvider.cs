@@ -1,11 +1,8 @@
 #nullable enable
-using System;
 using JetBrains.Application.Parts;
-using JetBrains.Metadata.Reader.API;
 using JetBrains.ProjectModel;
 using JetBrains.ReSharper.Daemon.UsageChecking;
 using JetBrains.ReSharper.Psi;
-using JetBrains.ReSharper.Psi.Caches;
 using JetBrains.ReSharper.Psi.Modules;
 using JetBrains.Util;
 
@@ -22,11 +19,12 @@ namespace JetBrains.ReSharper.Plugins.Unity.CSharp.Feature.Services.SerializeRef
         ElementId? IUnityElementIdProvider.GetElementId(IDeclaredElement? element, ITypeElement? ownerType, int index)
             => GetElementIdInternal(element, ownerType, index);
 
-        ElementId? IUnityElementIdProvider.GetElementId(IMetadataEntity? metadataEntity, IPsiAssemblyFile assemblyFile)
-            => GetElementIdInternal(metadataEntity, assemblyFile);
+        ElementId IUnityElementIdProvider.GetCompiledTypeElementId(string fullyQualifiedName, IPsiModule module)
+            => GetCompiledTypeElementIdInternal(fullyQualifiedName, module);
 
-        ElementId? IUnityElementIdProvider.GetElementId(IMetadataType metadataType, IPsiAssemblyFile assemblyFile)
-            => GetElementIdInternal(metadataType, assemblyFile);
+        ElementId IUnityElementIdProvider.GetCompiledTypeParameterElementId(string ownerFullyQualifiedName, string name,
+            uint index, IPsiModule module)
+            => GetCompiledTypeParameterElementIdInternal(ownerFullyQualifiedName, name, index, module);
 
         protected virtual ElementId? GetElementIdInternal(IDeclaredElement? element, ITypeElement? ownerType, int index)
         {
@@ -61,58 +59,21 @@ namespace JetBrains.ReSharper.Plugins.Unity.CSharp.Feature.Services.SerializeRef
             return null;
         }
 
-        protected virtual ElementId? GetElementIdInternal(IMetadataEntity? metadataEntity, IPsiAssemblyFile assemblyFile)
+        // The IDs that the metadata entities gave: the full name of the type info, the name and the number of the type parameter
+        protected virtual ElementId GetCompiledTypeElementIdInternal(string fullyQualifiedName, IPsiModule module)
         {
-            if (metadataEntity == null)
-                return null;
-            
-            switch (metadataEntity)
-            {
-                case IMetadataTypeInfo metadataTypeInfo:
-                    return GetElementId(new TypeElementIdWrapper(metadataTypeInfo.FullyQualifiedName, assemblyFile.Module,
-                        true, null));
-                case IMetadataTypeParameter metadataTypeParameter:
-                {
-                    var typeOwnerFullyQualifiedName = metadataTypeParameter.TypeOwner.FullyQualifiedName;
-                    var ownerWrapper = new TypeElementIdWrapper(typeOwnerFullyQualifiedName,
-                        assemblyFile.Module, true, null);
-                    return GetElementId(new TypeElementIdWrapper(
-                        metadataTypeParameter.Name + ":" + metadataTypeParameter.Index,
-                        assemblyFile.Module, true, ownerWrapper));
-                }
-                default:
-                    throw new NotImplementedException(
-                        $"Unknown {nameof(IMetadataEntity)} type: {metadataEntity.GetType()}");
-            }
+            return GetElementId(new TypeElementIdWrapper(fullyQualifiedName, module, true, null));
         }
 
-        protected virtual ElementId? GetElementIdInternal(IMetadataType metadataType, IPsiAssemblyFile assemblyFile)
+        protected virtual ElementId GetCompiledTypeParameterElementIdInternal(string ownerFullyQualifiedName, string name,
+            uint index, IPsiModule module)
         {
-            switch (metadataType)
-            {
-                case IMetadataClassType classType:
-                    return GetElementId(new TypeElementIdWrapper(classType.Type.FullyQualifiedName, assemblyFile.Module,
-                        true, null));
-                case IMetadataTypeParameterReferenceType parameterReferenceType:
-                {
-                    var typeOwnerFullyQualifiedName = parameterReferenceType.TypeParameter.TypeOwner.FullyQualifiedName;
-                    var ownerWrapper = new TypeElementIdWrapper(typeOwnerFullyQualifiedName,
-                        assemblyFile.Module, true, null);
-                    return GetElementId(new TypeElementIdWrapper(
-                        parameterReferenceType.TypeParameter.Name + ":" + parameterReferenceType.TypeParameter.Index,
-                        assemblyFile.Module, true, ownerWrapper));
-                }
-                default:
-                    throw new NotImplementedException(
-                        $"Unknown {nameof(IMetadataType)} type: {metadataType.GetType()}");
-            }
+            var ownerWrapper = new TypeElementIdWrapper(ownerFullyQualifiedName, module, true, null);
+            return GetElementId(new TypeElementIdWrapper(name + ":" + index, module, true, ownerWrapper));
         }
 
-        private ElementId? GetElementId(TypeElementIdWrapper? typeElementIdWrapper)
+        private ElementId GetElementId(TypeElementIdWrapper typeElementIdWrapper)
         {
-            if (typeElementIdWrapper == null)
-                return null;
-
             var hash = new Hash();
             var psiModule = typeElementIdWrapper.Module;
             if (psiModule != null)
@@ -137,9 +98,7 @@ namespace JetBrains.ReSharper.Plugins.Unity.CSharp.Feature.Services.SerializeRef
             if (owner == null)
                 return;
 
-            var elementId = GetElementId(owner);
-            if (elementId.HasValue)
-                hash.PutInt(elementId.Value.Value);
+            hash.PutInt(GetElementId(owner).Value);
         }
     }
 }

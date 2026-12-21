@@ -7,6 +7,7 @@ using JetBrains.Application.PersistentMap;
 using JetBrains.Application.Progress;
 using JetBrains.Collections.Viewable;
 using JetBrains.Lifetimes;
+using JetBrains.Metadata.Access;
 using JetBrains.Metadata.Reader.API;
 using JetBrains.Metadata.Utils;
 using JetBrains.ProjectModel;
@@ -255,13 +256,17 @@ namespace JetBrains.ReSharper.Plugins.Unity.CSharp.Feature.Services.SerializeRef
             IMetadataAssembly metadataAssembly)
         {
             var result = new UnitySerializationReferenceElementInfo();
+            var reader = new CompiledClassInfoReader(metadataAssembly, assemblyFile.Module, myProvider);
 
-            foreach (var metadataTypeInfo in metadataAssembly.GetTypes())
+            // All type definitions in the order of the table, as IMetadataAssembly.GetTypes gave them
+            var metadataAccess = metadataAssembly.MetadataAccess;
+            foreach (var typeToken in metadataAccess.GetTypeDefs())
             {
-                if (metadataTypeInfo.IsModuleType())
+                var type = new MetadataTypeDefinition(metadataAccess, typeToken);
+                if (type.IsModuleType())
                     continue;
 
-                var classInfoAdapter = metadataTypeInfo.ToAdapter(assemblyFile, myProvider);
+                var classInfoAdapter = reader.CreateAdapter(type);
                 SerializeReferenceTypesUtils.CollectClassData(classInfoAdapter, result.TypeToInterfaces,
                     result.TypeParameterResolves);
             }

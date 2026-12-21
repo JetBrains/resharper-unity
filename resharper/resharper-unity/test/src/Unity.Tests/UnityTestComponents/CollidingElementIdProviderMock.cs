@@ -1,11 +1,10 @@
 #nullable enable
 using System;
 using JetBrains.Application.Parts;
-using JetBrains.Metadata.Reader.API;
 using JetBrains.ProjectModel;
 using JetBrains.ReSharper.Daemon.UsageChecking;
 using JetBrains.ReSharper.Psi;
-using JetBrains.ReSharper.Psi.Caches;
+using JetBrains.ReSharper.Psi.Modules;
 
 namespace JetBrains.ReSharper.Plugins.Tests.UnityTestComponents
 {
@@ -24,18 +23,12 @@ namespace JetBrains.ReSharper.Plugins.Tests.UnityTestComponents
             return base.GetElementIdInternal(element, ownerType, index);
         }
 
-        protected override ElementId? GetElementIdInternal(IMetadataEntity? metadataEntity, IPsiAssemblyFile assemblyFile)
+        protected override ElementId GetCompiledTypeParameterElementIdInternal(string ownerFullyQualifiedName, string name,
+            uint index, IPsiModule module)
         {
-            if (ForceCollisions && metadataEntity is IMetadataTypeParameter)
+            if (ForceCollisions)
                 return ourFixedTypeParamId;
-            return base.GetElementIdInternal(metadataEntity, assemblyFile);
-        }
-
-        protected override ElementId? GetElementIdInternal(IMetadataType metadataType, IPsiAssemblyFile assemblyFile)
-        {
-            if (ForceCollisions && metadataType is IMetadataTypeParameterReferenceType)
-                return ourFixedTypeParamId;
-            return base.GetElementIdInternal(metadataType, assemblyFile);
+            return base.GetCompiledTypeParameterElementIdInternal(ownerFullyQualifiedName, name, index, module);
         }
     }
 }
