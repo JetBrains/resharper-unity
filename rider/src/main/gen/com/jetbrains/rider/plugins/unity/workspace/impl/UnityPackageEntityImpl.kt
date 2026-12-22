@@ -58,7 +58,7 @@ internal class UnityPackageEntityImpl(private val dataSource: UnityPackageEntity
             set(value) {
                 checkModificationAllowed()
                 getEntityData(true).descriptor = value
-                addChangedProperty("descriptor")
+                propertyChanged()
             }
 
         override fun getEntityClass(): Class<UnityPackageEntity> = UnityPackageEntity::class.java
