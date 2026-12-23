@@ -1,6 +1,17 @@
+load("@community//build:dist_plugin_products.bzl", "dist_plugin_products")
 load("@community//build:jps_module.bzl", "jps_module")
 load("@community//platform/build-scripts/bazel-rules:ij_plugin.bzl", "ij_plugin")
 load("@rules_jvm//:jvm.bzl", "jvm_library")
+
+### auto-generated section `products intellij.rider.plugins.unity.debugger.textureVisualizer` start
+dist_plugin_products(
+    name = "intellij.rider.plugins.unity.debugger.textureVisualizer",
+    bundled = [
+        "RIDER_FRONTENDS",
+        "Rider",
+    ],
+)
+### auto-generated section `products intellij.rider.plugins.unity.debugger.textureVisualizer` end
 
 ### auto-generated section `build intellij.rider.plugins.unity.debugger.textureVisualizer` start
 jvm_library(
